@@ -474,8 +474,20 @@ public class RunDataClient {
 		icon=client.icon;
 		iconLast=client.iconLast;
 		batched=client.batched;
-		if (client.userData==null || client.userData.length==0) userData=null; else userData=Arrays.copyOf(client.userData,client.userData.length);
-		if (client.userDataInUse==null || client.userDataInUse.length==0) userDataInUse=null; else userDataInUse=Arrays.copyOf(client.userDataInUse,client.userDataInUse.length);
+		if (client.userData==null || client.userData.length==0) userData=null; else {
+			if (userData!=null && userData.length==client.userData.length) {
+				for (int i=0;i<userData.length;i++) userData[i]=client.userData[i];
+			} else {
+				userData=Arrays.copyOf(client.userData,client.userData.length);
+			}
+		}
+		if (client.userDataInUse==null || client.userDataInUse.length==0) userDataInUse=null; else {
+			if (userDataInUse!=null && userDataInUse.length==client.userDataInUse.length) {
+				for (int i=0;i<userDataInUse.length;i++) userDataInUse[i]=client.userDataInUse[i];
+			} else {
+				userDataInUse=Arrays.copyOf(client.userDataInUse,client.userDataInUse.length);
+			}
+		}
 		if (client.userDataStrings==null || client.userDataStrings.size()==0) {
 			userDataStrings=null;
 		} else {
