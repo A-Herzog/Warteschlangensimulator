@@ -547,7 +547,7 @@
   SymbolSpiegeln	CDATA	#IMPLIED
 >
 
-<!ELEMENT ModellElementQuelle (ModellElementName | ModellElementBeschreibung | ModellElementGroesse | ModellElementBoxSchriftGross | ModellElementBoxSchriftKlein | ModellElementMaximalerDurchsatzSekunden | ModellElementEbene | ModellElementHintergrundfarbe | ModellElementStationsbild | ModellElementVerbindung | ModellElementVerteilung | ModellElementAusdruck | ModellElementZeitplan | ModellElementAnkunftsbedingung | ModellElementAnkunftsschwellenwert | ModellElementAnkunftssignal | ModellElementIntervallAnzahl | ModellElementIntervallAnzahlEinstellungen | ModellElementIntervallVerteilung | ModellElementIntervallVerteilungEinstellungen | ModellElemenZahlenwerte | ModellElementBatch | ModellElementStartZeitpunkt | ModellElementZusatzbedingung | ModellElementVariablenzuweisung | ModellElementZuweisungTextEintrag)*>
+<!ELEMENT ModellElementQuelle (ModellElementName | ModellElementBeschreibung | ModellElementGroesse | ModellElementBoxSchriftGross | ModellElementBoxSchriftKlein | ModellElementMaximalerDurchsatzSekunden | ModellElementEbene | ModellElementHintergrundfarbe | ModellElementStationsbild | ModellElementVerbindung | ModellElementVerteilung | ModellElementAusdruck | ModellElementZeitplan | ModellElementAnkunftsbedingung | ModellElementAnkunftsschwellenwert | ModellElementAnkunftssignal | ModellElementIntervallAnzahl | ModellElementIntervallAnzahlEinstellungen | ModellElementIntervallVerteilung | ModellElementIntervallVerteilungEinstellungen | ModellElemenZahlenwerte | ModellElementBatch | ModellElementStartZeitpunkt | ModellElementZusatzbedingung | ModellElementVariablenzuweisung | ModellElementZuweisungTextEintrag | ModellElementKundenStatistikAktiv)*>
 <!ATTLIST ModellElementQuelle
   id			CDATA	#REQUIRED
   geschuetzt	CDATA	#IMPLIED
@@ -563,6 +563,7 @@
 <!ATTLIST ModellElementStartZeitpunkt
   Zeitbasis	CDATA	#IMPLIED
 >
+<!ELEMENT ModellElementKundenStatistikAktiv (#PCDATA)>
 
 <!ELEMENT ModellElementAnkunftsbedingung (#PCDATA)>
 <!ATTLIST ModellElementAnkunftsbedingung
@@ -624,7 +625,7 @@
   statistik		CDATA	#IMPLIED
   SymbolSpiegeln	CDATA	#IMPLIED
 >
-<!ELEMENT ModellElementMehrfachQuelleDaten (ModellElementQuelleAktiv | ModellElementName | ModellElementVerteilung | ModellElementAusdruck | ModellElementZeitplan | ModellElementAnkunftsbedingung | ModellElementAnkunftsschwellenwert | ModellElementAnkunftssignal | ModellElementIntervallAnzahl | ModellElementIntervallAnzahlEinstellungen | ModellElementIntervallVerteilung | ModellElementIntervallVerteilungEinstellungen | ModellElemenZahlenwerte | ModellElementBatch | ModellElementStartZeitpunkt | ModellElementZusatzbedingung | ModellElementVariablenzuweisung | ModellElementZuweisungTextEintrag)*>
+<!ELEMENT ModellElementMehrfachQuelleDaten (ModellElementQuelleAktiv | ModellElementName | ModellElementVerteilung | ModellElementAusdruck | ModellElementZeitplan | ModellElementAnkunftsbedingung | ModellElementAnkunftsschwellenwert | ModellElementAnkunftssignal | ModellElementIntervallAnzahl | ModellElementIntervallAnzahlEinstellungen | ModellElementIntervallVerteilung | ModellElementIntervallVerteilungEinstellungen | ModellElemenZahlenwerte | ModellElementBatch | ModellElementStartZeitpunkt | ModellElementZusatzbedingung | ModellElementVariablenzuweisung | ModellElementZuweisungTextEintrag | ModellElementKundenStatistikAktiv)*>
 <!ELEMENT ModellElementQuelleAktiv (#PCDATA)>
 <!ELEMENT ModellElementMehrfachQuelleModus (#PCDATA)>
 <!ELEMENT ModellElementMehrfachQuelleMaximaleAnzahl (#PCDATA)>
@@ -844,7 +845,7 @@
   statistik		CDATA	#IMPLIED
   SymbolSpiegeln	CDATA	#IMPLIED
 >
-<!ELEMENT ModellElementZerteilenDaten (ModellElementQuelleAktiv | ModellElementName | ModellElementBatch | ModellElementVariablenzuweisung | ModellElementZuweisungTextEintrag)*>
+<!ELEMENT ModellElementZerteilenDaten (ModellElementQuelleAktiv | ModellElementName | ModellElementBatch | ModellElementVariablenzuweisung | ModellElementZuweisungTextEintrag | ModellElementKundenStatistikAktiv)*>
 <!ELEMENT ModellElementZerteilenKundendatenKopieren (#PCDATA)>
 
 <!ELEMENT ModellElementDuplizieren (ModellElementName | ModellElementBeschreibung | ModellElementGroesse | ModellElementBoxSchriftGross | ModellElementBoxSchriftKlein | ModellElementMaximalerDurchsatzSekunden | ModellElementEbene | ModellElementHintergrundfarbe | ModellElementStationsbild | ModellElementVerbindung)*>
@@ -3346,7 +3347,7 @@
   MirrorSymbol	CDATA	#IMPLIED
 >
 
-<!ELEMENT ModelElementSource (ModelElementName | ModelElementDescription | ModelElementSize | ModelElementBoxFontLarge | ModelElementBoxFontSmall | ModelElementMaximumThroughputSeconds | ModelElementLayer | ModelElementBackgroundColor | ModelElementStationimage | ModelElementConnection | ModelElementDistribution | ModelElementExpression | ModelElementSchedule | ModelElementArrivalCondition | ModelElementArrivalThreshold | ModelElementArrivalSignal | ModelElementCountPerInterval | ModelElementCountPerIntervalSetup | ModelElementInterArrivalPerInterval | ModelElementInterArrivalPerIntervalSetup | ModelElementDataStream | ModelElementBatchData | ModelElementStartTime | ModelElementAdditionalCondition | ModelElementAssignmentData | ModelElementAssignmentTextRecord)*>
+<!ELEMENT ModelElementSource (ModelElementName | ModelElementDescription | ModelElementSize | ModelElementBoxFontLarge | ModelElementBoxFontSmall | ModelElementMaximumThroughputSeconds | ModelElementLayer | ModelElementBackgroundColor | ModelElementStationimage | ModelElementConnection | ModelElementDistribution | ModelElementExpression | ModelElementSchedule | ModelElementArrivalCondition | ModelElementArrivalThreshold | ModelElementArrivalSignal | ModelElementCountPerInterval | ModelElementCountPerIntervalSetup | ModelElementInterArrivalPerInterval | ModelElementInterArrivalPerIntervalSetup | ModelElementDataStream | ModelElementBatchData | ModelElementStartTime | ModelElementAdditionalCondition | ModelElementAssignmentData | ModelElementAssignmentTextRecord | ModelElementClientStatisticActive)*>
 <!ATTLIST ModelElementSource
   id		CDATA	#REQUIRED
   protected	CDATA	#IMPLIED
@@ -3363,6 +3364,7 @@
   TimeBase	CDATA	#IMPLIED
 >
 <!ELEMENT ModelElementAdditionalCondition (#PCDATA)>
+<!ELEMENT ModelElementClientStatisticActive (#PCDATA)>
 
 <!ELEMENT ModelElementArrivalCondition (#PCDATA)>
 <!ATTLIST ModelElementArrivalCondition
@@ -3423,7 +3425,7 @@
   statistics	CDATA	#IMPLIED
   MirrorSymbol	CDATA	#IMPLIED
 >
-<!ELEMENT ModelElementMultiSourceData (ModelElementSourceActive | ModelElementName | ModelElementDistribution | ModelElementExpression | ModelElementSchedule | ModelElementArrivalCondition | ModelElementArrivalSignal | ModelElementCountPerInterval | ModelElementCountPerIntervalSetup | ModelElementInterArrivalPerInterval | ModelElementInterArrivalPerIntervalSetup | ModelElementDataStream | ModelElementBatchData | ModelElementStartTime | ModelElementAdditionalCondition | ModelElementAssignmentData | ModelElementAssignmentTextRecord)*>
+<!ELEMENT ModelElementMultiSourceData (ModelElementSourceActive | ModelElementName | ModelElementDistribution | ModelElementExpression | ModelElementSchedule | ModelElementArrivalCondition | ModelElementArrivalSignal | ModelElementCountPerInterval | ModelElementCountPerIntervalSetup | ModelElementInterArrivalPerInterval | ModelElementInterArrivalPerIntervalSetup | ModelElementDataStream | ModelElementBatchData | ModelElementStartTime | ModelElementAdditionalCondition | ModelElementAssignmentData | ModelElementAssignmentTextRecord | ModelElementClientStatisticActive)*>
 <!ELEMENT ModelElementSourceActive (#PCDATA)>
 <!ELEMENT ModelElementMultiSourceMode (#PCDATA)>
 <!ELEMENT ModelElementMultiSourceMaximumArrival (#PCDATA)>
@@ -3642,7 +3644,7 @@
   statistics	CDATA	#IMPLIED
   MirrorSymbol	CDATA	#IMPLIED
 >
-<!ELEMENT ModelElementSplitData (ModelElementSourceActive | ModelElementName | ModelElementBatchData | ModelElementAssignmentData | ModelElementAssignmentTextRecord)*>
+<!ELEMENT ModelElementSplitData (ModelElementSourceActive | ModelElementName | ModelElementBatchData | ModelElementAssignmentData | ModelElementAssignmentTextRecord | ModelElementClientStatisticActive)*>
 <!ELEMENT ModelElementSplitCopyClientData (#PCDATA)>
 
 <!ELEMENT ModelElementDuplicate (ModelElementName | ModelElementDescription | ModelElementSize | ModelElementBoxFontLarge | ModelElementBoxFontSmall | ModelElementMaximumThroughputSeconds | ModelElementLayer | ModelElementBackgroundColor | ModelElementStationimage | ModelElementConnection)*>

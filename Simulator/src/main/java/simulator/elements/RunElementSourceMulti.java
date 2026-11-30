@@ -232,6 +232,9 @@ public class RunElementSourceMulti extends RunElement implements StateChangeList
 				records[index].writeStringsToClient(newClient);
 				data.recordData[index].setData.writeNumbersToClient(simData,newClient,name);
 
+				/* Statistikerfassung an/aus */
+				if (!records[index].isRecordInStatistics()) newClient.inStatistics=false;
+
 				/* Notify-System über Kundenankunft informieren */
 				newClient.nextStationID=id;
 				simData.runData.fireClientMoveNotify(simData,newClient,false);

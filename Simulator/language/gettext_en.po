@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 13:07+0100\n"
+"POT-Creation-Date: 2026-11-25 10:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14135,6 +14135,9 @@ msgstr "Condition"
 
 msgid "ModelDescription.ClientIcon.Icon"
 msgstr "New icon for clients"
+
+msgid "ModelDescription.ClientTypeNotInStatistics"
+msgstr "Clients of this type are not included in the statistics."
 
 msgid "ModelDescription.Conveyor.CapacityAvailable"
 msgstr "Available Capacity"
@@ -36280,6 +36283,12 @@ msgstr "Time unit as at inter-arrival times"
 msgid "Surface.Source.Dialog.Tab.StartingTime.UnitLocal"
 msgstr "Time unit"
 
+msgid "Surface.Source.Dialog.Tab.Statistics"
+msgstr "Statistics"
+
+msgid "Surface.Source.Dialog.Tab.Statistics.RecordInStatistics"
+msgstr "Record clients to statistic"
+
 msgid "Surface.Source.Dialog.Threshold"
 msgstr "Arrivales by threshold value"
 
@@ -36513,6 +36522,9 @@ msgstr "IntervalDuration"
 
 msgid "Surface.Source.XML.IntervalExpression.Setup"
 msgstr "ModelElementCountPerIntervalSetup"
+
+msgid "Surface.Source.XML.RecordInStatistics"
+msgstr "ModelElementClientStatisticActive"
 
 msgid "Surface.Source.XML.Root"
 msgstr "ModelElementSource"

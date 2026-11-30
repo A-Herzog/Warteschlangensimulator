@@ -131,6 +131,9 @@ public class RunElementSourceRecord {
 	/** Werte die an die in {@link #stringKeys} adressierten Kundentextdatenfelder-Schlüssel zugewiesen werden sollen */
 	private String[] stringValues;
 
+	/** Sollen die Kunden dieses Typs in der Statistik erfasst werden? */
+	private boolean recordInStatistics;
+
 	/** Optionaler, zusätzlicher Index dieses Datensatzes (z.B. für Mehrfachquellen) */
 	private int index;
 
@@ -357,6 +360,9 @@ public class RunElementSourceRecord {
 		}
 		stringKeys=keys.toArray(String[]::new);
 		stringValues=values.toArray(String[]::new);
+
+		/* Statistik */
+		recordInStatistics=record.isRecordInStatistics();
 
 		return RunModelCreatorStatus.ok;
 	}
@@ -912,6 +918,14 @@ public class RunElementSourceRecord {
 	 */
 	public void writeStringsToClient(final RunDataClient client) {
 		for (int i=0;i<stringKeys.length;i++) client.setUserDataString(stringKeys[i],stringValues[i]);
+	}
+
+	/**
+	 * Sollen die Kunden dieses Typs in der Statistik erfasst werden?
+	 * @return	Sollen die Kunden dieses Typs in der Statistik erfasst werden?
+	 */
+	public boolean isRecordInStatistics() {
+		return recordInStatistics;
 	}
 
 	/**

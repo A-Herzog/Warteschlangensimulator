@@ -501,7 +501,7 @@ public enum Images {
 	MODELPROPERTIES_SIMULATION("action_go.gif"),
 
 	/** Symbol "Modelleigenschaften - Seite 'Statistik'" */
-	MODELPROPERTIES_STATISTICS("sum.png"),
+	MODELPROPERTIES_STATISTICS("sum2.png"),
 
 	/** Symbol "Modelleigenschaften - Seite 'Statistik'" - Button "In der Statistik zu erfassende Stationen" */
 	MODELPROPERTIES_STATISTICS_STATIONS("station.png"),
@@ -1504,6 +1504,9 @@ public enum Images {
 
 	/** Symbol "Modelleditor - Gruppe 'Eingang/Ausgang' - Element 'Quelle' - Dialogseite 'Zuweisung von Texten'" */
 	MODELEDITOR_ELEMENT_SOURCE_PAGE_SET_TEXTS("font.png"),
+
+	/** Symbol "Modelleditor - Gruppe 'Eingang/Ausgang' - Element 'Quelle' - Dialogseite 'Statistik'" */
+	MODELEDITORELEMENT_SOURCE_PAGE_STATISTICS("sum2.png"),
 
 	/** Symbol "Modelleditor - Gruppe 'Eingang/Ausgang' - Element 'Mehrfachquelle'" */
 	MODELEDITOR_ELEMENT_SOURCE_MULTI("Source.png"),

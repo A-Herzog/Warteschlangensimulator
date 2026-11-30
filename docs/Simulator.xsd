@@ -783,7 +783,8 @@
 	<xs:element ref="ModellElementStartZeitpunkt"/>
 	<xs:element name="ModellElementZusatzbedingung" type="xs:string"/>
 	<xs:element ref="ModellElementVariablenzuweisung"/>
-	<xs:element ref="ModellElementZuweisungTextEintrag"/>	
+	<xs:element ref="ModellElementZuweisungTextEintrag"/>
+	<xs:element name="ModellElementKundenStatistikAktiv" type="xs:string"/>
   </xs:choice></xs:sequence>
 </xs:extension></xs:complexContent></xs:complexType></xs:element>
 <xs:element name="ModellElementZeitplan"><xs:complexType><xs:simpleContent>
@@ -874,6 +875,7 @@
 	<xs:element name="ModellElementZusatzbedingung" type="xs:string"/>
 	<xs:element ref="ModellElementVariablenzuweisung"/>
 	<xs:element ref="ModellElementZuweisungTextEintrag"/>
+	<xs:element name="ModellElementKundenStatistikAktiv" type="xs:string"/>
   </xs:choice></xs:sequence>
 </xs:complexType></xs:element>
 
@@ -1082,6 +1084,7 @@
 	<xs:element ref="ModellElementBatch"/>
 	<xs:element ref="ModellElementVariablenzuweisung"/>
 	<xs:element ref="ModellElementZuweisungTextEintrag"/>
+	<xs:element name="ModellElementKundenStatistikAktiv" type="xs:string"/>
   </xs:choice></xs:sequence>
 </xs:complexType></xs:element>
 
@@ -3406,6 +3409,7 @@
     <xs:element name="ModelElementAdditionalCondition" type="xs:string"/>	
 	<xs:element ref="ModelElementAssignmentData"/>
 	<xs:element ref="ModelElementAssignmentTextRecord"/>
+	<xs:element name="ModelElementClientStatisticActive" type="xs:string"/>
   </xs:choice></xs:sequence>
 </xs:extension></xs:complexContent></xs:complexType></xs:element>
 <xs:element name="ModelElementSchedule"><xs:complexType><xs:simpleContent>
@@ -3496,6 +3500,7 @@
 	<xs:element name="ModelElementAdditionalCondition" type="xs:string"/>	
 	<xs:element ref="ModelElementAssignmentData"/>
 	<xs:element ref="ModelElementAssignmentTextRecord"/>
+	<xs:element name="ModelElementClientStatisticActive" type="xs:string"/>
   </xs:choice></xs:sequence>
 </xs:complexType></xs:element>
 
@@ -3704,6 +3709,7 @@
 	<xs:element ref="ModelElementBatchData"/>
 	<xs:element ref="ModelElementAssignmentData"/>
 	<xs:element ref="ModelElementAssignmentTextRecord"/>
+	<xs:element name="ModelElementClientStatisticActive" type="xs:string"/>
   </xs:choice></xs:sequence>
 </xs:complexType></xs:element>
 

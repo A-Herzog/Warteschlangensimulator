@@ -189,6 +189,9 @@ public class RunElementSource extends RunElement implements StateChangeListener,
 				data.recordData.setData.writeNumbersToClient(simData,newClient,name);
 				record.writeStringsToClient(newClient);
 
+				/* Statistikerfassung an/aus */
+				if (!record.isRecordInStatistics()) newClient.inStatistics=false;
+
 				/* Notify-System über Kundenankunft informieren */
 				newClient.nextStationID=id;
 				simData.runData.fireClientMoveNotify(simData,newClient,false);

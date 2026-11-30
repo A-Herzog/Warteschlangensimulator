@@ -283,6 +283,11 @@ public final class ModelElementSourceRecordPanel extends JPanel {
 	/** Tabelle zur Bearbeitung der Zuweisung von Texten */
 	private VariablesTextsTableModel modelText;
 
+	/* Dialogseite "Statistik" */
+
+	/** Sollen die Kunden dieses Typs in der Statistik erfasst werden? */
+	private final JCheckBox recordInStatistics;
+
 	/**
 	 * Konstruktor der Klasse <code>ModelElementSourceRecordPanel</code>
 	 * @param readOnly	Gibt an, ob die Daten nur angezeigt (<code>true</code>) oder auch bearbeitet werden dürfen (<code>false</code>)
@@ -844,6 +849,15 @@ public final class ModelElementSourceRecordPanel extends JPanel {
 
 		tabs.add(Language.tr("Surface.Source.Dialog.Tab.SetTexts"),panelText=new JPanel(new BorderLayout(0,5)));
 
+		/* Statistik */
+
+		tabs.add(Language.tr("Surface.Source.Dialog.Tab.Statistics"),tab=new JPanel(new BorderLayout(0,5)));
+		tab.add(panel=new JPanel(),BorderLayout.NORTH);
+		panel.setLayout(new BoxLayout(panel,BoxLayout.PAGE_AXIS));
+
+		panel.add(sub=new JPanel(new FlowLayout(FlowLayout.LEFT)));
+		sub.add(recordInStatistics=new JCheckBox(Language.tr("Surface.Source.Dialog.Tab.Statistics.RecordInStatistics")));
+
 		/* Icons */
 
 		int index=0;
@@ -856,6 +870,7 @@ public final class ModelElementSourceRecordPanel extends JPanel {
 		}
 		tabs.setIconAt(index++,Images.MODELEDITOR_ELEMENT_SOURCE_PAGE_SET_NUMBERS.getIcon());
 		tabs.setIconAt(index++,Images.MODELEDITOR_ELEMENT_SOURCE_PAGE_SET_TEXTS.getIcon());
+		tabs.setIconAt(index++,Images.MODELEDITORELEMENT_SOURCE_PAGE_STATISTICS.getIcon());
 	}
 
 	/**
@@ -1087,6 +1102,9 @@ public final class ModelElementSourceRecordPanel extends JPanel {
 		data=VariablesTextsTableModel.buildTable(record.getStringRecord(),readOnly,helpRunnable);
 		panelText.add((JScrollPane)data[0],BorderLayout.CENTER);
 		modelText=(VariablesTextsTableModel)data[1];
+
+		/* Statistik */
+		recordInStatistics.setSelected(record.isRecordInStatistics());
 
 		/* Start */
 		checkData(false);
@@ -1717,6 +1735,9 @@ public final class ModelElementSourceRecordPanel extends JPanel {
 
 		/* Zuweisungen (Texte) */
 		modelText.storeData();
+
+		/* Statistik */
+		record.setRecordInStatistics(recordInStatistics.isSelected());
 	}
 
 	/**

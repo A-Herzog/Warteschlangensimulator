@@ -312,6 +312,11 @@ public final class ModelElementSourceRecord implements Cloneable {
 	private final ModelElementAssignStringRecord stringRecord;
 
 	/**
+	 * Sollen die Kunden dieses Typs in der Statistik erfasst werden?
+	 */
+	private boolean recordInStatistics;
+
+	/**
 	 * Listener, die aufgerufen werden, wenn es eine Änderung im Datensatz gibt.
 	 * @see #fireChanged()
 	 */
@@ -366,6 +371,8 @@ public final class ModelElementSourceRecord implements Cloneable {
 
 		setRecord=new ModelElementSetRecord();
 		stringRecord=new ModelElementAssignStringRecord();
+
+		recordInStatistics=true;
 
 		changeListener=new ArrayList<>();
 	}
@@ -1022,6 +1029,24 @@ public final class ModelElementSourceRecord implements Cloneable {
 	}
 
 	/**
+	 * Sollen die Kunden dieses Typs in der Statistik erfasst werden?
+	 * @return	Sollen die Kunden dieses Typs in der Statistik erfasst werden?
+	 * @see #setRecordInStatistics(boolean)
+	 */
+	public boolean isRecordInStatistics() {
+		return recordInStatistics;
+	}
+
+	/**
+	 * Gibt an, ob die Kunden dieses Typs in der Statistik erfasst werden sollen?
+	 * @param recordInStatistics	Sollen die Kunden dieses Typs in der Statistik erfasst werden?
+	 * @see #isRecordInStatistics()
+	 */
+	public void setRecordInStatistics(boolean recordInStatistics) {
+		this.recordInStatistics=recordInStatistics;
+	}
+
+	/**
 	 * Überprüft, ob der Datensatz mit dem angegebenen Datensatz inhaltlich identisch ist.
 	 * @param record	Datensatz mit dem dieser Datensatz verglichen werden soll.
 	 * @return	Gibt <code>true</code> zurück, wenn die beiden Datensätze identisch sind.
@@ -1113,6 +1138,8 @@ public final class ModelElementSourceRecord implements Cloneable {
 
 		if (!record.stringRecord.equalsModelElementAssignStringRecord(stringRecord)) return false;
 
+		if (record.recordInStatistics!=recordInStatistics) return false;
+
 		return true;
 	}
 
@@ -1157,6 +1184,8 @@ public final class ModelElementSourceRecord implements Cloneable {
 
 		setRecord.copyDataFrom(record.setRecord);
 		stringRecord.copyDataFrom(record.stringRecord);
+
+		recordInStatistics=record.recordInStatistics;
 	}
 
 	/**
@@ -1329,6 +1358,11 @@ public final class ModelElementSourceRecord implements Cloneable {
 
 		setRecord.saveToXML(doc,node);
 		stringRecord.saveToXML(doc,node);
+
+		if (!recordInStatistics) {
+			node.appendChild(sub=doc.createElement(Language.trPrimary("Surface.Source.XML.RecordInStatistics")));
+			sub.setTextContent("0");
+		}
 	}
 
 	/**
@@ -1580,6 +1614,12 @@ public final class ModelElementSourceRecord implements Cloneable {
 			return null;
 		}
 
+		if (Language.trAll("Surface.Source.XML.RecordInStatistics",name)) {
+			final String recordInStatisticsString=content.trim();
+			if (recordInStatisticsString.equals("0")) recordInStatistics=false;
+			return null;
+		}
+
 		return null;
 	}
 
@@ -1825,6 +1865,11 @@ public final class ModelElementSourceRecord implements Cloneable {
 		for (String line: stringRecord.getDescription()) {
 			info.append(line);
 			info.append("\n");
+		}
+
+		/* Statistikerfassung */
+		if (!recordInStatistics) {
+			info.append(Language.tr("ModelDescription.ClientTypeNotInStatistics"));
 		}
 
 		/* Ergebnis ausgeben */

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 13:07+0100\n"
+"POT-Creation-Date: 2026-11-25 10:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14156,6 +14156,9 @@ msgstr "Bedingung"
 
 msgid "ModelDescription.ClientIcon.Icon"
 msgstr "Neues Icon für die Kunden"
+
+msgid "ModelDescription.ClientTypeNotInStatistics"
+msgstr "Kunden dieses Typs werden nicht in der Statistik erfasst."
 
 msgid "ModelDescription.Conveyor.CapacityAvailable"
 msgstr "Verfügbare Kapazität"
@@ -36332,6 +36335,12 @@ msgstr "Zeiteinheit wie bei Zwischenankunftszeiten"
 msgid "Surface.Source.Dialog.Tab.StartingTime.UnitLocal"
 msgstr "Zeiteinheit"
 
+msgid "Surface.Source.Dialog.Tab.Statistics"
+msgstr "Statistik"
+
+msgid "Surface.Source.Dialog.Tab.Statistics.RecordInStatistics"
+msgstr "Kunden in Statistik erfassen"
+
 msgid "Surface.Source.Dialog.Threshold"
 msgstr "Ankünfte über Schwellenwert auslösen"
 
@@ -36565,6 +36574,9 @@ msgstr "Intervalldauer"
 
 msgid "Surface.Source.XML.IntervalExpression.Setup"
 msgstr "ModellElementIntervallAnzahlEinstellungen"
+
+msgid "Surface.Source.XML.RecordInStatistics"
+msgstr "ModellElementKundenStatistikAktiv"
 
 msgid "Surface.Source.XML.Root"
 msgstr "ModellElementQuelle"
