@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 10:30+0100\n"
+"POT-Creation-Date: 2026-11-29 00:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21129,6 +21129,9 @@ msgstr "At station id=%d for outgoing edge %d no value was specified."
 msgid "Simulation.Creator.NotClientTypesForAllDecideConnections"
 msgstr "At element id=%d not for all outgoing edges client types are defined."
 
+msgid "Simulation.Creator.OnlyOneCollisionMode"
+msgstr "At station id=%d, two collision modes were activated simultaneously."
+
 msgid "Simulation.Creator.OnlyOneEdgeIn"
 msgstr "Element id=%d has only one input edge."
 
@@ -31238,8 +31241,20 @@ msgstr "Average delay time"
 msgid "Surface.Delay.Collision"
 msgstr "Collision"
 
+msgid "Surface.Delay.Dialog.CollisionIndex"
+msgstr "Client data field to be matched"
+
 msgid "Surface.Delay.Dialog.CollisionMode"
 msgstr "Having multiple clients at the station at the same time leads to a collision"
+
+msgid "Surface.Delay.Dialog.CollisionMode.Off"
+msgstr "off"
+
+msgid "Surface.Delay.Dialog.CollisionMode.On"
+msgstr "on"
+
+msgid "Surface.Delay.Dialog.CollisionMode.OnByClientData"
+msgstr "on; match client data field"
 
 msgid "Surface.Delay.Dialog.CollisionMode.Tooltip"
 msgstr "If multiple clients are at the station at the same time, they are all directed out via the \"collision\" edge."
@@ -31309,6 +31324,9 @@ msgstr "Delays client passing this element according to a given distribution."
 
 msgid "Surface.Delay.XML.ClientsList"
 msgstr "ModelElementDelayClientsList"
+
+msgid "Surface.Delay.XML.CollisionIndex"
+msgstr "ModelElementDelayCollisionClientDataIndex"
 
 msgid "Surface.Delay.XML.CollisionMode"
 msgstr "ModelElementDelayCollisionMode"

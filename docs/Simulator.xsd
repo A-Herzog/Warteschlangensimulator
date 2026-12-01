@@ -999,6 +999,7 @@
   <xs:sequence minOccurs="0" maxOccurs="unbounded"><xs:choice>
     <xs:element name="ModellElementVerzoegerungKundenliste" type="xs:string"/>
 	<xs:element name="ModellElementVerzoegerungKollisionsmodus" type="xs:string"/>
+	<xs:element name="ModellElementVerzoegerungKollisionClientDataIndex" type="xs:string"/>
     <xs:element name="ModellElementVerzoegerungKosten" type="xs:string"/>
 	<xs:element ref="ModellElementVerteilung"/>
     <xs:element ref="ModellElementAusdruck"/>
@@ -3624,6 +3625,7 @@
   <xs:sequence minOccurs="0" maxOccurs="unbounded"><xs:choice>
     <xs:element name="ModelElementDelayClientsList" type="xs:string"/>
 	<xs:element name="ModelElementDelayCollisionMode" type="xs:string"/>
+	<xs:element name="ModelElementDelayCollisionClientDataIndex" type="xs:string"/>
     <xs:element name="ModelElementDelayCosts" type="xs:string"/>
 	<xs:element ref="ModelElementDistribution"/>
     <xs:element ref="ModelElementExpression"/>

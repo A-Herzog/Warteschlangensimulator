@@ -31,6 +31,9 @@ this list slows down the simulation, even if it is not accessed.
 If the resources of the delay station are to be limited (e.g., if the clients are data packets in a shared medium) and all clients at
 the station are to be assumed to be corrupted by a "collision" (and routed out through a separate outgoing edge), collision mode can
 be enabled. In this case, the station must have two outgoing edges.
+Optionally, one can configure the system so that packets can only collide if they have the same value
+(e.g., the same transmission frequency) in a configurable client data field. If customer data matching
+is enabled and the values for two clients are different, they will not interact with each other or cause a collision.
 </p>
 
 <h2>Load client types</h2>

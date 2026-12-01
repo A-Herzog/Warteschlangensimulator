@@ -2022,6 +2022,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[5035] = "Durations by client types";
     t[5036] = "JSRunner.Templates.ChangeInterArrival.Info";
     t[5037] = "Inter-arrival times at station %s";
+    t[5044] = "Simulation.Creator.OnlyOneCollisionMode";
+    t[5045] = "At station id=%d, two collision modes were activated simultaneously.";
     t[5048] = "Surface.AnimationTrafficLights.XML.Condition";
     t[5049] = "ModelElementAnimationTrafficLightsCondition";
     t[5054] = "Surface.Rectangle.Dialog.Rotation";
@@ -4014,14 +4016,14 @@ public class Messages_en extends java.util.ResourceBundle {
     t[10185] = "The specified transfer time \"%s\" is invalid.\nA non-negative number has to be specified.";
     t[10188] = "Surface.HoldJS.XML.Condition.TimeType";
     t[10189] = "TimeType";
-    t[10190] = "ExternalConnect.Dialog.ExamplesLink.Hint";
-    t[10191] = "Opens the folder containing the example scripts in the file manager";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_2 (java.lang.String[] t) {
+    t[10190] = "ExternalConnect.Dialog.ExamplesLink.Hint";
+    t[10191] = "Opens the folder containing the example scripts in the file manager";
     t[10196] = "Surface.UserStatistic.Table.Edit";
     t[10197] = "Edit record";
     t[10198] = "Statistics.Frequency";
@@ -6020,14 +6022,14 @@ public class Messages_en extends java.util.ResourceBundle {
     t[15459] = "The change rate in the third and the fourth round for the genetic algorithm \"%s\" is invalid.\nA number between 0 (exclusive) and 1 (inclusive) has to be specified.";
     t[15460] = "Examples.Restaurant";
     t[15461] = "Restaurant as queueing system";
-    t[15462] = "Surface.LogicIf.XML.Root";
-    t[15463] = "ModelElementLogicIf";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_3 (java.lang.String[] t) {
+    t[15462] = "Surface.LogicIf.XML.Root";
+    t[15463] = "ModelElementLogicIf";
     t[15464] = "Main.Toolbar.ParameterSeries";
     t[15465] = "Parameter series";
     t[15468] = "Statistic.Viewer.Chart.InMinutes";
@@ -8026,14 +8028,14 @@ public class Messages_en extends java.util.ResourceBundle {
     t[20623] = "Minimal number";
     t[20624] = "ExpressionBuilder.SimulationCharacteristics.SquaredCoefficientOfVariationOfTheNumber";
     t[20625] = "Squared coefficient of variation of the number";
-    t[20626] = "Surface.HoldJS.Infotext";
-    t[20627] = "This station holds and forwards arriving clients by using a script-based condition.";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_4 (java.lang.String[] t) {
+    t[20626] = "Surface.HoldJS.Infotext";
+    t[20627] = "This station holds and forwards arriving clients by using a script-based condition.";
     t[20628] = "CalculatorDialog.Tab.Distributions";
     t[20629] = "Probability distributions";
     t[20634] = "Surface.DelayJS.XML.Root";
@@ -9126,6 +9128,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[23419] = "Invalid rates sum";
     t[23426] = "Surface.Resource.Header.NeededNumber";
     t[23427] = "Needed number";
+    t[23428] = "Surface.Delay.Dialog.CollisionMode.Off";
+    t[23429] = "off";
     t[23438] = "CommandLine.Error.File.OutputAlreadyExist";
     t[23439] = "The output file %s already exists.";
     t[23446] = "Surface.SourceTable.XML.ReadOrder.BottomToTop";
@@ -10030,16 +10034,16 @@ public class Messages_en extends java.util.ResourceBundle {
     t[25823] = "The simulation did not return statistics data.";
     t[25828] = "Animation.Icon.ArrowLeft";
     t[25829] = "Arrow - left";
-    t[25830] = "Surface.Split.XML.Source";
-    t[25831] = "ModelElementSplitData";
-    t[25834] = "Surface.Tank.Dialog.Valve.Add";
-    t[25835] = "Add";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_5 (java.lang.String[] t) {
+    t[25830] = "Surface.Split.XML.Source";
+    t[25831] = "ModelElementSplitData";
+    t[25834] = "Surface.Tank.Dialog.Valve.Add";
+    t[25835] = "Add";
     t[25836] = "UserTemplates.TemplatesDialog.Mode.Model";
     t[25837] = "model-based template";
     t[25838] = "ExpressionBuilder.ClientsAtStation.CurrentNumber.ByType";
@@ -12036,16 +12040,16 @@ public class Messages_en extends java.util.ResourceBundle {
     t[31085] = "for client type \"%s\"";
     t[31094] = "Schedule.EditDialog.TimeStepEnd.Hint";
     t[31095] = "Moves to the last time slot of the schedule.";
-    t[31096] = "Surface.Action.Dialog.Edit.Tabs.Action.Assign.Expression.ErrorInfo";
-    t[31097] = "The specified assignment expression \"%s\" is invalid at character %d.";
-    t[31102] = "Batch.Parameter.XMLTag.InvalidDistributionParameterNumber";
-    t[31103] = "Invalid distribution parameter number %d. A value from 1 to 4 has to be given.";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_6 (java.lang.String[] t) {
+    t[31096] = "Surface.Action.Dialog.Edit.Tabs.Action.Assign.Expression.ErrorInfo";
+    t[31097] = "The specified assignment expression \"%s\" is invalid at character %d.";
+    t[31102] = "Batch.Parameter.XMLTag.InvalidDistributionParameterNumber";
+    t[31103] = "Invalid distribution parameter number %d. A value from 1 to 4 has to be given.";
     t[31106] = "Window.Info.PrintError.Info";
     t[31107] = "There is no application registered for printing HTML files.\nAn attempt is now made to open the HTML file for display.\nPlease then call the print function manually from there.";
     t[31110] = "Main.Menu.CheckModel";
@@ -14042,16 +14046,16 @@ public class Messages_en extends java.util.ResourceBundle {
     t[36205] = "Sets a number-based client property";
     t[36212] = "Surface.CounterMulti.Dialog.Title";
     t[36213] = "Edit multi counter";
-    t[36222] = "ExpressionBuilder.SimulationCharacteristics.Costs.TransferCurrent.Info";
-    t[36223] = "<p>Returns the average transfer time costs of all clients.</p>";
-    t[36228] = "FitDialogMultiModal.InitialDensity";
-    t[36229] = "Initial density";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_7 (java.lang.String[] t) {
+    t[36222] = "ExpressionBuilder.SimulationCharacteristics.Costs.TransferCurrent.Info";
+    t[36223] = "<p>Returns the average transfer time costs of all clients.</p>";
+    t[36228] = "FitDialogMultiModal.InitialDensity";
+    t[36229] = "Initial density";
     t[36236] = "Surface.CounterMulti.Name.Short";
     t[36237] = "Multi counter";
     t[36242] = "Surface.SourceMulti.Dialog.Title";
@@ -16048,16 +16052,16 @@ public class Messages_en extends java.util.ResourceBundle {
     t[41475] = "The specified batch means confidence level for simulation termination \"%s\" is invalid.\nA number between 0 and 1 has to be specified.";
     t[41484] = "Surface.AnimationText.Dialog.Expression.Error.Title";
     t[41485] = "Invalid expression";
-    t[41486] = "Statistics.ResultsAutocorrelation.Maximum";
-    t[41487] = "Maximum autocorrelation over all indicators";
-    t[41492] = "Surface.Source.XML.Schedule.ClientCount";
-    t[41493] = "ClientCount";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_8 (java.lang.String[] t) {
+    t[41486] = "Statistics.ResultsAutocorrelation.Maximum";
+    t[41487] = "Maximum autocorrelation over all indicators";
+    t[41492] = "Surface.Source.XML.Schedule.ClientCount";
+    t[41493] = "ClientCount";
     t[41502] = "ExpressionBuilder.SimulationCharacteristics.ClientsInSystem";
     t[41503] = "Number of clients in the system";
     t[41506] = "Surface.XML.TimeBase.Minutes";
@@ -16398,6 +16402,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[42343] = "Next scheduled events";
     t[42362] = "LoadCalculator.ModelBuilder.Button.Confirm.NoInfo";
     t[42363] = "Do not create a model, leave dialog open.";
+    t[42368] = "Surface.Delay.Dialog.CollisionMode.OnByClientData";
+    t[42369] = "on; match client data field";
     t[42372] = "Statistics.SystemData.Build.Unknown";
     t[42373] = "Unknown status";
     t[42376] = "ExpressionBuilder.ProbabilityDistributions.CauchyDistribution.RandomNumberRangeInfo";
@@ -17310,8 +17316,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[44619] = "At resource \"%s\" the expression for calcuation the time between two down times \"%s\" is invalid at character %d.";
     t[44620] = "ExternalConnect.Dialog.Mode.PluginOnly";
     t[44621] = "Via plugin interface";
-    t[44622] = "Surface.Source.XML.Signal.Count";
-    t[44623] = "Count";
+    t[44622] = "Surface.Delay.Dialog.CollisionMode.On";
+    t[44623] = "on";
     t[44624] = "Surface.SourceMulti.Dialog.Mode.All";
     t[44625] = "Activate all partial sources simultaneously";
     t[44628] = "Surface.Action.XML.Record.Active";
@@ -18052,18 +18058,18 @@ public class Messages_en extends java.util.ResourceBundle {
     t[46647] = "Delay expression for client type %s";
     t[46650] = "Surface.Text.Dialog.ShadowColor";
     t[46651] = "Shadow";
-    t[46652] = "QuickAccess.Statistics";
-    t[46653] = "Statistics";
-    t[46662] = "Dialog.InvalidFile.Title";
-    t[46663] = "Invalid file";
-    t[46664] = "Main.Menu.View.Statistics.HeatMap.NqAvg";
-    t[46665] = "Heatmap: Average number of waiting clients at a station";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_9 (java.lang.String[] t) {
+    t[46652] = "QuickAccess.Statistics";
+    t[46653] = "Statistics";
+    t[46662] = "Dialog.InvalidFile.Title";
+    t[46663] = "Invalid file";
+    t[46664] = "Main.Menu.View.Statistics.HeatMap.NqAvg";
+    t[46665] = "Heatmap: Average number of waiting clients at a station";
     t[46666] = "CommandLine.BuildCatalogImages.Description.Long";
     t[46667] = "The command expects one additional parameter:\n1. Language \"en\" or \"de\"";
     t[46668] = "Simulation.Creator.SetInternalError";
@@ -20058,18 +20064,18 @@ public class Messages_en extends java.util.ResourceBundle {
     t[52055] = "Duplicate";
     t[52064] = "Statistic.FastAccess.Template.Tab";
     t[52065] = "Add tab";
-    t[52082] = "ExpressionBuilder.SimulationCharacteristics.TransferTimesAtStations.HistogramMultiple";
-    t[52083] = "<p>Returns the fraction of clients, who had spent at the station whose ID is specified the specified range of seconds as transfer time (exclusive the lower and inclusive the upper bound).</p>";
-    t[52086] = "FileType.CSVR";
-    t[52087] = "csv files (for R)";
-    t[52090] = "Surface.PopupMenu.SimulationStatisticsData.Tab.WaitingClients.Field.Path";
-    t[52091] = "Path";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_10 (java.lang.String[] t) {
+    t[52082] = "ExpressionBuilder.SimulationCharacteristics.TransferTimesAtStations.HistogramMultiple";
+    t[52083] = "<p>Returns the fraction of clients, who had spent at the station whose ID is specified the specified range of seconds as transfer time (exclusive the lower and inclusive the upper bound).</p>";
+    t[52086] = "FileType.CSVR";
+    t[52087] = "csv files (for R)";
+    t[52090] = "Surface.PopupMenu.SimulationStatisticsData.Tab.WaitingClients.Field.Path";
+    t[52091] = "Path";
     t[52092] = "WebServer.Upload.ErrorModelChanged";
     t[52093] = "The current model has been changed in the model editor and not saved yet. A new model can not be loaded via the network at the moment.";
     t[52108] = "ExpressionBuilder.SimulationCharacteristics.StationIDsByNames";
@@ -22064,18 +22070,18 @@ public class Messages_en extends java.util.ResourceBundle {
     t[57271] = "<p>Generates a random number according to the Chi<sup>2</sup> distribution with the number of degrees of freedom according to the parameter.</p>";
     t[57276] = "Surface.Sub.Dialog.Export.Print";
     t[57277] = "Print...";
-    t[57278] = "ExpressionBuilder.SimulationCharacteristics.WaitingTimesAtStations.MaximalTime";
-    t[57279] = "<p>Returns the maximal duration over all waiting times that have occurred at the station whose ID was specified in the parameter (over all client types).</p>";
-    t[57280] = "ExpressionBuilder.BasicArithmetics.IfZero";
-    t[57281] = "If zero";
-    t[57290] = "Editor.DialogBase.Search.Table";
-    t[57291] = "Table";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_11 (java.lang.String[] t) {
+    t[57278] = "ExpressionBuilder.SimulationCharacteristics.WaitingTimesAtStations.MaximalTime";
+    t[57279] = "<p>Returns the maximal duration over all waiting times that have occurred at the station whose ID was specified in the parameter (over all client types).</p>";
+    t[57280] = "ExpressionBuilder.BasicArithmetics.IfZero";
+    t[57281] = "If zero";
+    t[57290] = "Editor.DialogBase.Search.Table";
+    t[57291] = "Table";
     t[57292] = "Statistic.FastAccess.FilterList.Edit.Dialog.Text";
     t[57293] = "Text";
     t[57298] = "CommandLine.Simulation.Description.Long";
@@ -23504,6 +23510,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[60985] = "Sets the maximum flow of valves.";
     t[60988] = "Statistic.FastAccess.Template.Parameter.Path";
     t[60989] = "Path";
+    t[60994] = "Surface.Source.XML.Signal.Count";
+    t[60995] = "Count";
     t[60996] = "Main.Menu.Edit.CopyAsImage";
     t[60997] = "Copy as image";
     t[60998] = "ScriptPopup.Runtime.LoadValue.Hint";
@@ -24068,6 +24076,12 @@ public class Messages_en extends java.util.ResourceBundle {
     t[62449] = "Load model";
     t[62452] = "Surface.Action.XML.Record.Condition.Condition";
     t[62453] = "Condition";
+  }
+  /**
+   * Part of the language array creation
+   * @param t	Language data array
+   */
+  static void clinit_part_12 (java.lang.String[] t) {
     t[62456] = "Surface.TransportSource.Dialog.DelayTimeIs.Nothing";
     t[62457] = "<do not record>";
     t[62458] = "Surface.TankFlowPanel.StopCondition.Time.ErrorInfo";
@@ -24076,12 +24090,6 @@ public class Messages_en extends java.util.ResourceBundle {
     t[62461] = "ProcessStationMinimumNQ";
     t[62464] = "Statistic.FastAccess.Template.StatisticsTranslate.de.Tooltip";
     t[62465] = "Translates the statistics xml tag to German";
-  }
-  /**
-   * Part of the language array creation
-   * @param t	Language data array
-   */
-  static void clinit_part_12 (java.lang.String[] t) {
     t[62470] = "UndoRedoSelect.CurrentStep";
     t[62471] = "Current state";
     t[62472] = "Surface.Source.Dialog.Threshold";
@@ -25488,6 +25496,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[66085] = "Average residence time of the clients";
     t[66086] = "Surface.Sub.Dialog.OkAndOpenEditor";
     t[66087] = "Ok & open editor";
+    t[66092] = "Surface.Delay.XML.CollisionIndex";
+    t[66093] = "ModelElementDelayCollisionClientDataIndex";
     t[66096] = "Surface.Line.XML.Type";
     t[66097] = "ModelElementLineType";
     t[66098] = "Statistics.DistributionOfNumberOfClientsAtStationProcessByClientTypes";
@@ -26072,6 +26082,12 @@ public class Messages_en extends java.util.ResourceBundle {
     t[67593] = "new client type";
     t[67596] = "LoadCalculator.ModelBuilder.SimEN";
     t[67597] = "Average number of clients in system according to simulation";
+  }
+  /**
+   * Part of the language array creation
+   * @param t	Language data array
+   */
+  static void clinit_part_13 (java.lang.String[] t) {
     t[67598] = "Window.Info.NoInternetConnection.Address";
     t[67599] = "The address\n%s\ncould not be opened.";
     t[67604] = "Editor.Dialog.Tab.Simulation.Precision.Welford";
@@ -26082,12 +26098,6 @@ public class Messages_en extends java.util.ResourceBundle {
     t[67615] = "Average waiting time according to simulation";
     t[67618] = "Editor.SurfaceTooltip.PasteFromTemplate";
     t[67619] = "Paste element from template";
-  }
-  /**
-   * Part of the language array creation
-   * @param t	Language data array
-   */
-  static void clinit_part_13 (java.lang.String[] t) {
     t[67624] = "Simulation.Creator.Icon.Condition";
     t[67625] = "The condition \"%s\" at element id=%d is invalid at character %d.";
     t[67636] = "ScriptPopup.SelectIDDialog.Title";
@@ -26110,6 +26120,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[67685] = "Mean utilization";
     t[67686] = "Surface.InputDDE.Dialog.Variable.ErrorInfo";
     t[67687] = "The choosen variable name \"%s\" is invalid.";
+    t[67692] = "Surface.Delay.Dialog.CollisionIndex";
+    t[67693] = "Client data field to be matched";
     t[67694] = "Surface.Source.Dialog.ArrivalStart.Error.Info";
     t[67695] = "The specified value for the start time for the first inter-arrival time \"%s\" is invalid. The value has to be a non-negative number.";
     t[67696] = "Update.Status.UpToDate";

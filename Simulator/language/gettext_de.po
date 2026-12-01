@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 10:30+0100\n"
+"POT-Creation-Date: 2026-11-29 00:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21167,6 +21167,9 @@ msgstr "An Station id=%d wurde für die auslaufende Kante %d kein Wert angegeben
 msgid "Simulation.Creator.NotClientTypesForAllDecideConnections"
 msgstr "Bei Element id=%d sind nicht für alle Ausgangsverbindungen Kundentypen hinterlegt."
 
+msgid "Simulation.Creator.OnlyOneCollisionMode"
+msgstr "An Station id=%d wurden zwei Kollisionsmodi gleichzeitig aktiviert."
+
 msgid "Simulation.Creator.OnlyOneEdgeIn"
 msgstr "Element id=%d besitzt nur eine Eingangskante."
 
@@ -31287,8 +31290,20 @@ msgstr "Mittlere Verzögerungszeit"
 msgid "Surface.Delay.Collision"
 msgstr "Kollision"
 
+msgid "Surface.Delay.Dialog.CollisionIndex"
+msgstr "Abzugleichendes Kundendatenfeld"
+
 msgid "Surface.Delay.Dialog.CollisionMode"
 msgstr "Mehrere Kunden gleichzeitig an der Station führen zu einer Kollision"
+
+msgid "Surface.Delay.Dialog.CollisionMode.Off"
+msgstr "aus"
+
+msgid "Surface.Delay.Dialog.CollisionMode.On"
+msgstr "an"
+
+msgid "Surface.Delay.Dialog.CollisionMode.OnByClientData"
+msgstr "an; Kundendatenfeld abgleichen"
 
 msgid "Surface.Delay.Dialog.CollisionMode.Tooltip"
 msgstr "Befinden sich mehrere Kunden gleichzeitig an der Station, so werde diese alle über die \"Kollision\"-Kante ausgeleitet."
@@ -31358,6 +31373,9 @@ msgstr "Verzögert die Kunden, die dieses Element durchlaufen, gemäß einer vor
 
 msgid "Surface.Delay.XML.ClientsList"
 msgstr "ModellElementVerzoegerungKundenliste"
+
+msgid "Surface.Delay.XML.CollisionIndex"
+msgstr "ModellElementVerzoegerungKollisionClientDataIndex"
 
 msgid "Surface.Delay.XML.CollisionMode"
 msgstr "ModellElementVerzoegerungKollisionsmodus"

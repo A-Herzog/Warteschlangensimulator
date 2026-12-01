@@ -49,8 +49,21 @@ public class RunElementDelayData extends RunElementData {
 
 	/**
 	 * Befinden sich momentan Kunden an der Station?
+	 * (Im einfachen Kollisionsmodus)
 	 */
 	public boolean collisionState=false;
+
+	/**
+	 * Anzahl an Kunden an der Station aufgeschlüsselt nach Eigenschaftswerten.
+	 * @see #collisionStateMap
+	 */
+	public final Map<Double,Integer> collisionStateCountMap=new HashMap<>();
+
+	/**
+	 * Befinden sich momentan Kunden mit einem bestimmten Eigenschaftswert an der Station?
+	 * (Im werteabhängigen Kollisionsmodus)
+	 */
+	public final Map<Double,Boolean> collisionStateMap=new HashMap<>();
 
 	/**
 	 * Konstruktor der Klasse <code>RunElementDelayData</code>

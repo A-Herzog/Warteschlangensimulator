@@ -169,7 +169,10 @@ public class RunModelCreatorStatus {
 		PROCESS_MIN_BATCH_LOWER_THAN_1((e,s)->RunModelFixerHelper.processMinBatchSize(e,s)),
 
 		/** An einer Bedienstation wurde eine maximale Bedien-Batchgröße angegeben, die geringer ist als die minimale Bedien-Batchgröße. */
-		PROCESS_MAX_BATCH_LOWER_THAN_MIN((e,s)->RunModelFixerHelper.processMaxBatchSize(e,s));
+		PROCESS_MAX_BATCH_LOWER_THAN_MIN((e,s)->RunModelFixerHelper.processMaxBatchSize(e,s)),
+
+		/** An einer Delay-Station wurde der allgemeine und der Kundendatenfeld abhängige Kollisionsmodus gleichzeitig aktiviert. */
+		ONLY_ONE_COLLISIION_MODE;
 
 		/**
 		 * Möglicher Fix für den jeweiligen Fehler

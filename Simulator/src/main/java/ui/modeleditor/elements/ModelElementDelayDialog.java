@@ -31,13 +31,17 @@ import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
+import javax.swing.SpinnerModel;
+import javax.swing.SpinnerNumberModel;
 
 import org.apache.commons.math3.distribution.AbstractRealDistribution;
 
 import language.Language;
 import mathtools.NumberTools;
+import simulator.runmodel.RunDataClient;
 import simulator.simparser.ExpressionCalc;
 import simulator.simparser.ExpressionCalcModelUserFunctions;
 import systemtools.MsgBox;
@@ -75,7 +79,13 @@ public class ModelElementDelayDialog extends ModelElementBaseDialog {
 	/** Soll eine Liste der Kunden an der Station geführt werden? */
 	private JCheckBox hasClientsList;
 	/** Führen mehrere Kunden an der Station zu einer Kollision? */
-	private JCheckBox collisionMode;
+	private JComboBox<String> collisionMode;
+	/** Spinner zur Auswahl des Index des Kundendatenfelds für die Kollisionserkennung */
+	private SpinnerModel collisionIndex;
+	/** Spinner-Dialogelement zur Auswahl des Index des Kundendatenfelds für die Kollisionserkennung */
+	private JSpinner collisionIndexSpinner;
+	/** Spinner-Editor zur Auswahl des Index des Kundendatenfelds für die Kollisionserkennung */
+	private JSpinner.NumberEditor collisionIndexEditor;
 
 	/**
 	 * Konstruktor der Klasse
@@ -92,8 +102,8 @@ public class ModelElementDelayDialog extends ModelElementBaseDialog {
 	 */
 	@Override
 	protected void setDialogSize() {
-		setSizeRespectingScreensize(1025,600);
-		setMinSizeRespectingScreensize(650,650);
+		setSizeRespectingScreensize(1025,800);
+		setMinSizeRespectingScreensize(650,850);
 		setMaxSizeRespectingScreensize(2000,2000);
 		pack();
 	}
@@ -103,7 +113,7 @@ public class ModelElementDelayDialog extends ModelElementBaseDialog {
 	 */
 	@Override
 	protected void setDialogSizeLater() {
-		setSizeRespectingScreensize(1025,600);
+		setSizeRespectingScreensize(1025,800);
 	}
 
 	@Override
@@ -199,9 +209,18 @@ public class ModelElementDelayDialog extends ModelElementBaseDialog {
 
 		/* Führen mehrere Kunden an der Station zu einer Kollision? */
 		bottom.add(sub=new JPanel(new FlowLayout(FlowLayout.LEFT)));
-		sub.add(collisionMode=new JCheckBox(Language.tr("Surface.Delay.Dialog.CollisionMode"),delayElement.isCollisionMode()));
+		sub.add(label=new JLabel(Language.tr("Surface.Delay.Dialog.CollisionMode")));
+		sub.add(collisionMode=new JComboBox<>(new String[] {
+				Language.tr("Surface.Delay.Dialog.CollisionMode.Off"),
+				Language.tr("Surface.Delay.Dialog.CollisionMode.On"),
+				Language.tr("Surface.Delay.Dialog.CollisionMode.OnByClientData")
+		}));
+		collisionMode.setSelectedIndex(0);
+		if (delayElement.isCollisionMode()) collisionMode.setSelectedIndex(1);
+		if (delayElement.getCollisionIndex()>=0) collisionMode.setSelectedIndex(2);
 		collisionMode.setToolTipText(Language.tr("Surface.Delay.Dialog.CollisionMode.Tooltip"));
 		collisionMode.setEnabled(!readOnly);
+		label.setLabelFor(collisionMode);
 		final JToolBar toolbar=new JToolBar();
 		sub.add(toolbar);
 		toolbar.setFloatable(false);
@@ -216,9 +235,23 @@ public class ModelElementDelayDialog extends ModelElementBaseDialog {
 			button.addActionListener(e->MsgBox.info(this,Language.tr("Surface.Delay.Dialog.CollisionMode.Warning.TwoEdges"),Language.tr("Surface.Delay.Dialog.CollisionMode.Warning.TwoEdges.Info")));
 		}
 		collisionMode.addActionListener(e->{
-			toolbar.setVisible(collisionMode.isSelected()==(delayElement.getEdgeOut2()==null));
+			toolbar.setVisible((collisionMode.getSelectedIndex()>0)==(delayElement.getEdgeOut2()==null));
+			collisionIndexEditor.setEnabled(!readOnly && collisionMode.getSelectedIndex()==2);
+			collisionIndexSpinner.setEnabled(!readOnly && collisionMode.getSelectedIndex()==2);
 		});
-		toolbar.setVisible(collisionMode.isSelected()==(delayElement.getEdgeOut2()==null));
+		toolbar.setVisible((collisionMode.getSelectedIndex()>0)==(delayElement.getEdgeOut2()==null));
+		bottom.add(sub=new JPanel(new FlowLayout(FlowLayout.LEFT)));
+		sub.add(label=new JLabel(Language.tr("Surface.Delay.Dialog.CollisionIndex")+":"));
+		collisionIndexSpinner=new JSpinner(collisionIndex=new SpinnerNumberModel(Math.max(0,delayElement.getCollisionIndex()),0,RunDataClient.MAX_USER_DATA_INDEX,1));
+		collisionIndexEditor=new JSpinner.NumberEditor(collisionIndexSpinner);
+		collisionIndexEditor.getFormat().setGroupingUsed(false);
+		collisionIndexEditor.getTextField().setColumns(5);
+		collisionIndexSpinner.setEditor(collisionIndexEditor);
+		collisionIndexEditor.setEnabled(!readOnly && delayElement.getCollisionIndex()>=0);
+		collisionIndexSpinner.setEnabled(!readOnly && delayElement.getCollisionIndex()>=0);
+		collisionIndex.setValue(Math.max(0,delayElement.getCollisionIndex()));
+		label.setLabelFor(collisionIndexSpinner);
+		sub.add(collisionIndexSpinner);
 
 		/* GUI aufbauen */
 		distributions.start();
@@ -289,6 +322,7 @@ public class ModelElementDelayDialog extends ModelElementBaseDialog {
 		for(Map.Entry<String,String> entry: distributions.getExpressions().entrySet()) delayElement.setDelayTime(entry.getKey(),null,entry.getValue());
 		delayElement.setCosts(textCosts.getText());
 		delayElement.setHasClientsList(hasClientsList.isSelected());
-		delayElement.setCollisionMode(collisionMode.isSelected());
+		delayElement.setCollisionMode(collisionMode.getSelectedIndex()==1);
+		if (collisionMode.getSelectedIndex()==2) delayElement.setCollisionIndex((Integer)collisionIndex.getValue());
 	}
 }

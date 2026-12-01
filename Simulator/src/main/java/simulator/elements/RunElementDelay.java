@@ -22,10 +22,12 @@ import java.util.Map;
 import org.apache.commons.math3.distribution.AbstractRealDistribution;
 
 import language.Language;
+import mathtools.NumberTools;
 import mathtools.TimeTools;
 import mathtools.distribution.tools.DistributionTools;
 import parser.MathCalcError;
 import simulator.builder.RunModelCreatorStatus;
+import simulator.builder.RunModelCreatorStatus.Status;
 import simulator.coreelements.RunElementPassThrough;
 import simulator.editmodel.EditModel;
 import simulator.events.StationLeaveEvent;
@@ -55,8 +57,10 @@ public class RunElementDelay extends RunElementPassThrough implements DelayWithC
 	private String costs;
 	/** Soll eine Liste der Kunden an der Station geführt werden? */
 	private boolean hasClientsList;
-	/** Alle Kunden verwerfen, wenn mehrere gleichzeitig da sind. */
+	/** Alle Kunden verwerfen, wenn mehrere gleichzeitig da sind. (Im einfachen Kollisionsmodus) */
 	private boolean collisionMode;
+	/** Index des Kundendatenfeldes, das für die Kollisionserkennung verwendet werden soll. (Im wertabhängigen Kollisionsmodus) */
+	private int collisionModeIndex;
 
 	/**
 	 * Konstruktor der Klasse
@@ -74,11 +78,16 @@ public class RunElementDelay extends RunElementPassThrough implements DelayWithC
 
 		/* Führen mehrere Kunden an der Station zu einer Kollision? */
 		delay.collisionMode=delayElement.isCollisionMode();
+		delay.collisionModeIndex=delayElement.getCollisionIndex();
+
+		if (delay.collisionMode && delay.collisionModeIndex>=0) {
+			String.format(Language.tr("Simulation.Creator.OnlyOneCollisionMode"),delayElement.getId());
+		}
 
 		/* Auslaufende Kante */
 		final String edgeError=delay.buildEdgeOut(delayElement);
 		if (edgeError!=null) return edgeError;
-		if (delay.collisionMode) {
+		if (delay.collisionMode || delay.collisionModeIndex>=0) {
 			final String edge2Error=delay.buildEdgeOut2(delayElement);
 			if (edge2Error!=null) return edge2Error;
 		} else {
@@ -149,7 +158,10 @@ public class RunElementDelay extends RunElementPassThrough implements DelayWithC
 		/* Auslaufende Kante */
 		final RunModelCreatorStatus edgeError=testEdgeOut(delayElement);
 		if (edgeError!=null) return edgeError;
-		if (delayElement.isCollisionMode()) {
+		if (delayElement.isCollisionMode() && delayElement.getCollisionIndex()>=0) {
+			return new RunModelCreatorStatus(String.format(Language.tr("Simulation.Creator.OnlyOneCollisionMode"),element.getId()),Status.ONLY_ONE_COLLISIION_MODE);
+		}
+		if (delayElement.isCollisionMode() || delayElement.getCollisionIndex()>=0) {
 			final RunModelCreatorStatus edge2Error=testEdge2Out(delayElement.getEdgeOut2(),delayElement);
 			if (edge2Error!=null) return edge2Error;
 		} else {
@@ -174,8 +186,16 @@ public class RunElementDelay extends RunElementPassThrough implements DelayWithC
 	public void processArrival(final SimulationData simData, final RunDataClient client) {
 		final RunElementDelayData data=getData(simData);
 
-		/* Befinden sich bereits Kunden an der Station und interessiert uns das (=Kollisionsmodus aktiv)? */
-		data.collisionState=collisionMode && (data.clientsAtStation>1); /* Der aktuell eintreffende Kunde wird hier bereits mitgezählt. */
+		/* Befinden sich bereits Kunden an der Station und interessiert uns das (=einfacher Kollisionsmodus aktiv)? */
+		if (collisionMode) {
+			data.collisionState=(data.clientsAtStation>1); /* Der aktuell eintreffende Kunde wird hier bereits mitgezählt. */
+		}
+		/* Befinden sich bereits Kunden an der Station und interessiert uns das (=werteabhängiger Kollisionsmodus aktiv)? */
+		if (collisionModeIndex>=0) {
+			final Double value=NumberTools.fastBoxedValue(client.getUserData(collisionModeIndex));
+			final int count=data.collisionStateCountMap.compute(value,(k,v)->(v==null)?1:(v+1));
+			data.collisionStateMap.put(value,count>1);
+		}
 
 		/* Verzögerung bestimmen */
 		double value;
@@ -249,7 +269,16 @@ public class RunElementDelay extends RunElementPassThrough implements DelayWithC
 		}
 
 		/* Ist der Kollisionsstatus gesetzt, Kunden über zweiten Ausgang leiten */
-		if (data.collisionState) {
+		boolean isCollision=false;
+		if (collisionMode) {
+			isCollision=data.collisionState;
+		}
+		if (collisionModeIndex>=0) {
+			final Double value=NumberTools.fastBoxedValue(client.getUserData(collisionModeIndex));
+			isCollision=data.collisionStateMap.get(value);
+			data.collisionStateCountMap.compute(value,(k,v)->v-1);
+		}
+		if (isCollision) {
 			super.processLeaveCancel(simData,client);
 		} else {
 			super.processLeave(simData,client);

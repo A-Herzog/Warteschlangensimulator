@@ -39,6 +39,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
 import language.Language;
+import mathtools.NumberTools;
 import mathtools.distribution.tools.DistributionTools;
 import simulator.editmodel.EditModel;
 import simulator.editmodel.FullTextSearch;
@@ -226,6 +227,13 @@ public class ModelElementDelay extends ModelElementMultiInDoubleOutBox implement
 	private boolean collisionMode;
 
 	/**
+	 * Kundendatenfeld abhängiger Kollisionsmodus
+	 * @see #getCollisionIndex()
+	 * @see #setCollisionIndex(int)
+	 */
+	private int collisionIndex;
+
+	/**
 	 * Konstruktor der Klasse <code>ModelElementDelay</code>
 	 * @param model	Modell zu dem dieses Element gehören soll (kann später nicht mehr geändert werden)
 	 * @param surface	Zeichenfläche zu dem dieses Element gehören soll (kann später nicht mehr geändert werden)
@@ -241,6 +249,7 @@ public class ModelElementDelay extends ModelElementMultiInDoubleOutBox implement
 		costs="";
 		hasClientsList=false;
 		collisionMode=false;
+		collisionIndex=-1;
 	}
 
 	/**
@@ -420,17 +429,40 @@ public class ModelElementDelay extends ModelElementMultiInDoubleOutBox implement
 	/**
 	 * Führen mehrere Kunden an der Station zu einer Kollision?
 	 * @return	Führen mehrere Kunden an der Station zu einer Kollision?
+	 * @see #setCollisionMode(boolean)
 	 */
 	public boolean isCollisionMode() {
 		return collisionMode;
 	}
 
 	/**
-	 * Stellt ein, ob mehrere Kunden an der Station zu einer Kollision führen sollen
+	 * Stellt ein, ob mehrere Kunden an der Station zu einer Kollision führen sollen.
 	 * @param collisionMode	Führen mehrere Kunden an der Station zu einer Kollision?
+	 * @see #isCollisionMode()
 	 */
 	public void setCollisionMode(final boolean collisionMode) {
 		this.collisionMode=collisionMode;
+		if (collisionMode) collisionIndex=-1;
+		fireChanged();
+	}
+
+	/**
+	 * Liefert den Kundendatenfeldindex, der für die Kollisionserkennung verwendet werden soll.
+	 * @return	Kundendatenfeldindex, der für die Kollisionserkennung verwendet werden soll (oder &lt;0, wenn die Funktion aus ist)
+	 * @see #setCollisionIndex(int)
+	 */
+	public int getCollisionIndex() {
+		return collisionIndex;
+	}
+
+	/**
+	 * Stellt den Kundendatenfeldindex, der für die Kollisionserkennung verwendet werden soll, ein.
+	 * @param collisionIndex	Kundendatenfeldindex, der für die Kollisionserkennung verwendet werden soll (oder &lt;0, wenn die Funktion aus ist)
+	 * @see #getCollisionIndex()
+	 */
+	public void setCollisionIndex(final int collisionIndex) {
+		this.collisionIndex=collisionIndex;
+		if (collisionIndex>=0) collisionMode=false;
 		fireChanged();
 	}
 
@@ -498,6 +530,8 @@ public class ModelElementDelay extends ModelElementMultiInDoubleOutBox implement
 
 		if (collisionMode!=otherDelay.collisionMode) return false;
 
+		if (collisionIndex!=otherDelay.collisionIndex) return false;
+
 		return true;
 	}
 
@@ -536,6 +570,8 @@ public class ModelElementDelay extends ModelElementMultiInDoubleOutBox implement
 			hasClientsList=copySource.hasClientsList;
 
 			collisionMode=copySource.collisionMode;
+
+			collisionIndex=copySource.collisionIndex;
 		}
 	}
 
@@ -771,6 +807,11 @@ public class ModelElementDelay extends ModelElementMultiInDoubleOutBox implement
 			sub.setTextContent("1");
 		}
 
+		if (collisionIndex>=0) {
+			node.appendChild(sub=doc.createElement(Language.trPrimary("Surface.Delay.XML.CollisionIndex")));
+			sub.setTextContent(""+collisionIndex);
+		}
+
 		if (distributionGlobal!=null) {
 			node.appendChild(sub=doc.createElement(Language.trPrimary("Surface.Delay.XML.Distribution")));
 			sub.setTextContent(DistributionTools.distributionToString(distributionGlobal));
@@ -832,6 +873,15 @@ public class ModelElementDelay extends ModelElementMultiInDoubleOutBox implement
 
 		if (Language.trAll("Surface.Delay.XML.CollisionMode",name)) {
 			collisionMode=content.trim().equals("1");
+			collisionIndex=-1;
+			return null;
+		}
+
+		if (Language.trAll("Surface.Delay.XML.CollisionIndex",name)) {
+			final Integer index=NumberTools.getNotNegativeInteger(content);
+			if (index==null) return String.format(Language.tr("Surface.XML.ElementSubError"),name,node.getParentNode().getNodeName());
+			collisionIndex=index;
+			collisionMode=false;
 			return null;
 		}
 
