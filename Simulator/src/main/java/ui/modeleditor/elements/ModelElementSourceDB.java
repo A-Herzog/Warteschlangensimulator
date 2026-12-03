@@ -626,7 +626,8 @@ public class ModelElementSourceDB extends ModelElementBox implements ElementWith
 
 	@Override
 	protected void addEdgeOutFixes(final List<RunModelFixer> fixer) {
-		findEdgesTo(QuickFixNextElements.source,fixer);
+		final int count=findEdgesTo(QuickFixNextElements.source,fixer);
+		if (count==0) findEdgesTo(QuickFixNextElements.source2,fixer);
 	}
 
 	@Override

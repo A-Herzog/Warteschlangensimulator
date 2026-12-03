@@ -48,6 +48,13 @@ public class QuickFixNextElements {
 	};
 
 	/**
+	 * Weitere sinnvolle Folgestationen für Quellen - nur wenn Teil 1 nichts gebracht hat
+	 */
+	public static final Class<?>[] source2=new Class<?>[]{
+		ModelElementDispose.class
+	};
+
+	/**
 	 * Sinnvolle Folgestationen für Bedienstationen (und Verzögerungsstationen)
 	 */
 	public static final Class<?>[] process=new Class<?>[]{

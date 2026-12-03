@@ -639,10 +639,11 @@ public class ModelElementPosition extends ModelElement {
 	 * Sucht mögliche Folgeelemente und bietet als Korrekturen das Hinzufügen von Kanten zu diesen Elementen an.
 	 * @param types	Typen der Elemente zu denen das hinzufügen von Kanten angeboten werden soll
 	 * @param fixer	Liste der Korrektoren die erweitert werden soll
+	 * @return	Gibt an, wie viele Fix-Optionen erstellt wurden.
 	 * @see #addEdgeOutFixes(List)
 	 */
-	protected final void findEdgesTo(Class<?>[] types, final List<RunModelFixer> fixer) {
-		if (types==null || types.length==0) return;
+	protected final int findEdgesTo(Class<?>[] types, final List<RunModelFixer> fixer) {
+		if (types==null || types.length==0) return 0;
 		int count=0;
 		for (ModelElement element: surface.getElements()) {
 			for (Class<?> cls: types) {
@@ -663,10 +664,11 @@ public class ModelElementPosition extends ModelElement {
 					});
 					fixer.add(fix);
 					count++;
-					if (count>=MAX_EDGE_FIX_OPTIONS) return;
+					if (count>=MAX_EDGE_FIX_OPTIONS) return count;
 				}
 			}
 		}
+		return count;
 	}
 
 	/**

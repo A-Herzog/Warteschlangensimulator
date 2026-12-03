@@ -253,7 +253,7 @@ public class EditorPanelRepair {
 			}
 		}
 		if (source.isEmpty()) return RepairState.NOT_CHANGED;
-		if (process.isEmpty() && delay.isEmpty()) return RepairState.NOT_CHANGED;
+		if (process.isEmpty() && delay.isEmpty() && dispose.isEmpty()) return RepairState.NOT_CHANGED;
 
 		RepairState state=RepairState.NOT_CHANGED;
 
@@ -274,24 +274,37 @@ public class EditorPanelRepair {
 
 		/* Quelle hat keinen Ausgang? */
 		for (ModelElementBox s: source) if ((s instanceof ModelElementEdgeOut) && ((ModelElementEdgeOut)s).getEdgeOut()==null) {
-			if (process.size()+delay.size()!=1) continue; /* Unklar, wohin wir verbinden wollen. */
-			if (!MsgBox.confirm(owner,Language.tr("Window.Check.AutoFixConnection.Title"),String.format(Language.tr("Window.Check.AutoFixConnection.InfoSourceProcess"),s.getId()),Language.tr("Window.Check.AutoFixConnection.YesInfo"),Language.tr("Window.Check.AutoFixConnection.NoInfo"))) return RepairState.USER_CANCELED;
-			ModelElementEdge edge=null;
-			if (!process.isEmpty()) {
-				edge=new ModelElementEdge(model,model.surface,s,process.get(0));
-				s.addEdgeOut(edge);
-				process.get(0).addEdgeIn(edge);
-			} else {
-				if (!delay.isEmpty()) {
-					edge=new ModelElementEdge(model,model.surface,s,delay.get(0));
+			if (process.size()+delay.size()==1) {
+				if (!MsgBox.confirm(owner,Language.tr("Window.Check.AutoFixConnection.Title"),String.format(Language.tr("Window.Check.AutoFixConnection.InfoSourceProcess"),s.getId()),Language.tr("Window.Check.AutoFixConnection.YesInfo"),Language.tr("Window.Check.AutoFixConnection.NoInfo"))) return RepairState.USER_CANCELED;
+				ModelElementEdge edge=null;
+				if (!process.isEmpty()) {
+					edge=new ModelElementEdge(model,model.surface,s,process.get(0));
 					s.addEdgeOut(edge);
-					delay.get(0).addEdgeIn(edge);
+					process.get(0).addEdgeIn(edge);
+				} else {
+					if (!delay.isEmpty()) {
+						edge=new ModelElementEdge(model,model.surface,s,delay.get(0));
+						s.addEdgeOut(edge);
+						delay.get(0).addEdgeIn(edge);
+					}
 				}
+				if (edge!=null) {
+					model.surface.add(edge);
+					state=RepairState.FIXED;
+				}
+				continue;
 			}
-			if (edge!=null) {
+			if (process.size()==0 && delay.size()==0 && dispose.size()==1) {
+				if (!MsgBox.confirm(owner,Language.tr("Window.Check.AutoFixConnection.Title"),String.format(Language.tr("Window.Check.AutoFixConnection.InfoSourceDispose"),s.getId()),Language.tr("Window.Check.AutoFixConnection.YesInfo"),Language.tr("Window.Check.AutoFixConnection.NoInfo"))) return RepairState.USER_CANCELED;
+				final ModelElementEdge edge=new ModelElementEdge(model,model.surface,s,dispose.get(0));
+				s.addEdgeOut(edge);
+				dispose.get(0).addEdgeIn(edge);
 				model.surface.add(edge);
 				state=RepairState.FIXED;
+				continue;
 			}
+			/* Unklar, wohin wir verbinden wollen. */
+			continue;
 		}
 
 		/* Verzögerungstation hat keinen Ausgang? */

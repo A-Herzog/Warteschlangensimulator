@@ -568,7 +568,8 @@ public class ModelElementSourceMulti extends ModelElementBox implements ElementW
 
 	@Override
 	protected void addEdgeOutFixes(final List<RunModelFixer> fixer) {
-		findEdgesTo(QuickFixNextElements.source,fixer);
+		final int count=findEdgesTo(QuickFixNextElements.source,fixer);
+		if (count==0) findEdgesTo(QuickFixNextElements.source2,fixer);
 	}
 
 	@Override
