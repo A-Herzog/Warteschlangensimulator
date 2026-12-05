@@ -1744,6 +1744,7 @@ public class SetupData extends SetupBase {
 		canceledSimulationStatistics=CanceledSimulationStatistics.ASK;
 		spellCheckingLanguages="de-DE;en-US";
 		if (spellCheckMode==null) spellCheckMode=new HashSet<>();
+		spellCheckMode.addAll(Arrays.asList(ScriptEditorAreaBuilder.TextAreaMode.values()));
 		mouseWheelZoomFixMousePosition=true;
 		if (userDefinedCalculationFunctions==null) userDefinedCalculationFunctions=new ArrayList<>();
 		if (userDefinedJSFunctions==null) userDefinedJSFunctions=new ArrayList<>();
@@ -2842,9 +2843,12 @@ public class SetupData extends SetupBase {
 				continue;
 			}
 
-			if (name.equals("spellcheckingmode")) {
-				ScriptEditorAreaBuilder.TextAreaMode mode=ScriptEditorAreaBuilder.TextAreaMode.getFromString(e.getTextContent());
-				if (mode!=null) spellCheckMode.add(mode);
+			if (name.equals("spellcheckingmodes")) {
+				spellCheckMode.clear();
+				for (var modeString: e.getTextContent().split(";")) {
+					final var mode=ScriptEditorAreaBuilder.TextAreaMode.getFromString(modeString);
+					if (mode!=null) spellCheckMode.add(mode);
+				}
 				continue;
 			}
 
@@ -3665,9 +3669,9 @@ public class SetupData extends SetupBase {
 		root.appendChild(node=doc.createElement("SpellCheckingLanguages"));
 		node.setTextContent(spellCheckingLanguages);
 
-		for (ScriptEditorAreaBuilder.TextAreaMode mode: spellCheckMode) {
-			root.appendChild(node=doc.createElement("SpellCheckingMode"));
-			node.setTextContent(mode.name);
+		if (spellCheckMode.size()!=ScriptEditorAreaBuilder.TextAreaMode.values().length) {
+			root.appendChild(node=doc.createElement("SpellCheckingModes"));
+			node.setTextContent(String.join(";",spellCheckMode.stream().map(mode->mode.name).toArray(String[]::new)));
 		}
 
 		if (!mouseWheelZoomFixMousePosition) {
