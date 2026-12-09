@@ -722,8 +722,19 @@ public final class XMLTools {
 		if (db==null) return null;
 
 		Element root=null;
-		InputSource is=new InputSource(new StringReader(text));
-		try {root=db.parse(is).getDocumentElement();} catch (SAXException | IOException e) {lastError=errorXMLProcess; return null;}
+		final InputSource is=new InputSource(new StringReader(text.trim()));
+		try {
+			root=db.parse(is).getDocumentElement();
+		} catch (SAXException | IOException e) {
+			try {
+				final InputSource is2=new InputSource(new StringReader(text.trim()));
+				is2.setEncoding(StandardCharsets.UTF_8.displayName());
+				root=db.parse(is2).getDocumentElement();
+			} catch (SAXException | IOException e2) {
+				lastError=errorXMLProcess;
+				return null;
+			}
+		}
 
 		return root;
 	}
@@ -892,9 +903,20 @@ public final class XMLTools {
 
 		Element root=null;
 		removeLeadingBlankLines(stream);
-		try {root=db.parse(stream,"").getDocumentElement();} catch (SAXException | IOException e) {
-			lastError=errorXMLProcess;
-			return null;
+		try {
+			root=db.parse(stream,"").getDocumentElement();
+		} catch (SAXException | IOException e) {
+			try {
+				stream.reset();
+				removeLeadingBlankLines(stream);
+				try (InputStreamReader streamReader=new InputStreamReader(stream,StandardCharsets.UTF_8)) {
+					InputSource source=new InputSource(streamReader);
+					root=db.parse(source).getDocumentElement();
+				}
+			} catch (SAXException | IOException e2) {
+				lastError=errorXMLProcess;
+				return null;
+			}
 		}
 
 		return root;
