@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:36+0100\n"
+"POT-Creation-Date: 2026-12-06 00:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39262,6 +39262,30 @@ msgstr "Belegt"
 
 msgid "SystemInfo.Program"
 msgstr "Programm"
+
+msgid "SystemInfo.Simulation.ClientCount"
+msgstr "Maximal zulässige Anzahl an Kunden im System..."
+
+msgid "SystemInfo.Simulation.ClientCount.PerThread"
+msgstr "Maximalzahl pro Thread"
+
+msgid "SystemInfo.Simulation.ClientCount.PerThread.ErrorInfo"
+msgstr "Die Maximalzahl pro Thread ist ungültig. Es muss eine positive Ganzzahl angegeben werden."
+
+msgid "SystemInfo.Simulation.ClientCount.PerThread.ErrorTitle"
+msgstr "Unzulässige Maximalzahl pro Thread"
+
+msgid "SystemInfo.Simulation.ClientCount.Title"
+msgstr "Maximal zulässige Anzahl an Kunden im System"
+
+msgid "SystemInfo.Simulation.ClientCount.Total"
+msgstr "Maximalzahl insgesamt"
+
+msgid "SystemInfo.Simulation.ClientCount.Total.ErrorInfo"
+msgstr "Die Maximalzahl insgesamt ist ungültig. Es muss eine positive Ganzzahl angegeben werden."
+
+msgid "SystemInfo.Simulation.ClientCount.Total.ErrorTitle"
+msgstr "Unzulässige maximalzahl insgesamt"
 
 msgid "SystemInfo.System"
 msgstr "Java-Laufzeitumgebung"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:36+0100\n"
+"POT-Creation-Date: 2026-12-06 00:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39209,6 +39209,30 @@ msgstr "Used"
 
 msgid "SystemInfo.Program"
 msgstr "Program"
+
+msgid "SystemInfo.Simulation.ClientCount"
+msgstr "Maximum allowed number of clients in system..."
+
+msgid "SystemInfo.Simulation.ClientCount.PerThread"
+msgstr "Per thread maximum number"
+
+msgid "SystemInfo.Simulation.ClientCount.PerThread.ErrorInfo"
+msgstr "The per thread maximum number is invalid. A positive integer has to be specified."
+
+msgid "SystemInfo.Simulation.ClientCount.PerThread.ErrorTitle"
+msgstr "Invalid per thread maximum number"
+
+msgid "SystemInfo.Simulation.ClientCount.Title"
+msgstr "Maximum allowed number of clients in system"
+
+msgid "SystemInfo.Simulation.ClientCount.Total"
+msgstr "Total maximum number"
+
+msgid "SystemInfo.Simulation.ClientCount.Total.ErrorInfo"
+msgstr "The total maximum number is invalid. A positive integer has to be specified."
+
+msgid "SystemInfo.Simulation.ClientCount.Total.ErrorTitle"
+msgstr "Invalid total maximum number"
 
 msgid "SystemInfo.System"
 msgstr "Java runtime environment"

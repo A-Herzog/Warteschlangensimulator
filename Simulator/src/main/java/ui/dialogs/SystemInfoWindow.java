@@ -57,6 +57,7 @@ import javax.swing.WindowConstants;
 
 import language.Language;
 import mathtools.NumberTools;
+import parser.CalcSystem;
 import scripting.java.ClassLoaderCache;
 import scripting.java.DynamicFactory;
 import scripting.java.JavaCodeCache;
@@ -692,6 +693,9 @@ public class SystemInfoWindow extends JFrame {
 
 		menu.add(check=new JCheckBoxMenuItem(Language.tr("SystemInfo.Tools.Simulation.SimulationProgressAnimation"),setup.simulationProgressAnimation));
 		check.addActionListener(e->{setup.simulationProgressAnimation=!setup.simulationProgressAnimation; setup.saveSetup();});
+
+		menu.add(item=new JMenuItem(Language.tr("SystemInfo.Simulation.ClientCount"),Images.MODELPROPERTIES_CLIENTS.getIcon()));
+		item.addActionListener(e->new SystemInfoClientCountDialog(this));
 
 		/* Trainingsdaten für Folgestationen */
 

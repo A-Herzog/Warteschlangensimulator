@@ -133,6 +133,22 @@ public class SimulationData extends SimData {
 	public Runnable pauseAnimationCallback;
 
 	/**
+	 * Anzahl an Kunden im System, bei deren Überschreitung der Simulationsthread abgebrochen wird
+	 * (im Fall einer Multi-Core-Simulation; pro Thread)
+	 * @see #testMaxAllowedClientsInSystem()
+	 * @see RunDataClients#DEFAULT_MAX_CLIENTS_IN_SYSTEM_MULTI_CORE
+	 */
+	public final int maxClientsInSystemMultiCore;
+
+	/**
+	 * Anzahl an Kunden im System, bei deren Überschreitung der Simulationsthread abgebrochen wird
+	 * (im Fall einer Single-Core-Simulation)
+	 * @see #testMaxAllowedClientsInSystem()
+	 * @see RunDataClients#DEFAULT_MAX_CLIENTS_IN_SYSTEM_SINGLE_CORE
+	 */
+	public final int maxClientsInSystemSingleCore;
+
+	/**
 	 * Konstruktor der Klasse <code>SimulationData</code>
 	 * @param threadNr		Gibt die Nummer des Threads an, für den das <code>SimDat</code>-Objekt erstellt wird.
 	 * @param threadCount	Anzahl der Rechenthreads
@@ -146,6 +162,10 @@ public class SimulationData extends SimData {
 		/* schneller: super(new LongRunMultiPriorityQueueEventManager(4),new HashMapEventCache(),threadNr,threadCount); */
 		/* ganz schnell: */
 		super(new LongRunMultiSortedArrayListEventManager(4),new AssociativeEventCache(128),threadNr,threadCount,runModel.scaleToSimTime);
+
+		final SetupData setup=SetupData.getSetup();
+		maxClientsInSystemSingleCore=setup.maxClientsInSystemTotal;
+		maxClientsInSystemMultiCore=setup.maxClientsInSystemPerThread;
 
 		loggingIDs=null;
 		logArrival=true;
@@ -564,7 +584,7 @@ public class SimulationData extends SimData {
 	public boolean testMaxAllowedClientsInSystem() {
 		final int count=runData.clients.getClientsInSystem();
 		if (maxAllowed<=0)  {
-			maxAllowed=FastMath.max(RunDataClients.MAX_CLIENTS_IN_SYSTEM_MULTI_CORE,RunDataClients.MAX_CLIENTS_IN_SYSTEM_SINGLE_CORE/threadCount);
+			maxAllowed=FastMath.max(maxClientsInSystemMultiCore,maxClientsInSystemSingleCore/threadCount);
 			if (logging instanceof CallbackLogger) {
 				maxAllowed=RunDataClients.MAX_CLIENTS_IN_SYSTEM_ANIMATION;
 			}

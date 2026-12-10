@@ -42,6 +42,7 @@ import mathtools.NumberTools;
 import scripting.java.SimDynamicSetup;
 import simulator.editmodel.EditModel;
 import simulator.editmodel.EditModelProcessor;
+import simulator.runmodel.RunDataClients;
 import simulator.simparser.ExpressionCalcUserFunctionsManager;
 import statistics.StatisticsDataPerformanceIndicator;
 import systemtools.GUITools;
@@ -1504,6 +1505,23 @@ public class SetupData extends SetupBase {
 	public boolean touchSupport;
 
 	/**
+	 * Maximal zulässige Anzahl an Kunden im System (in Summe über alle Threads)
+	 */
+	public int maxClientsInSystemTotal;
+
+	/**
+	 * Maximal zulässige Anzahl an Kunden im System pro Thread
+	 */
+	public int maxClientsInSystemPerThread;
+
+	/**
+	 * Erzwingen, dass Funktionen mit leeren Parametern dennoch ein
+	 * auf den Namen folgendes "()" hat. Ansonsten sind auch Funktionen,
+	 * die wie Variablen angesprochen werden, zulässig.
+	 */
+	public boolean enforceFunctionParameters;
+
+	/**
 	 * Letzter Fehler
 	 * (Hier wird die Setup-Datei als Logdatei für solche Ereignisse verwendet.)
 	 */
@@ -1756,6 +1774,9 @@ public class SetupData extends SetupBase {
 		collectNextStationData=true;
 		simulationProgressAnimation=true;
 		touchSupport=false;
+		maxClientsInSystemTotal=RunDataClients.DEFAULT_MAX_CLIENTS_IN_SYSTEM_SINGLE_CORE;
+		maxClientsInSystemPerThread=RunDataClients.DEFAULT_MAX_CLIENTS_IN_SYSTEM_MULTI_CORE;
+		enforceFunctionParameters=false;
 		lastError=null;
 	}
 
@@ -2891,6 +2912,23 @@ public class SetupData extends SetupBase {
 				touchSupport=loadBoolean(e.getTextContent(),false);
 				continue;
 			}
+
+			if (name.equals("maxclientsinsystemtotal")) {
+				final Long L=NumberTools.getPositiveLong(e.getTextContent());
+				maxClientsInSystemTotal=(L!=null && L>=1000)?L.intValue():RunDataClients.DEFAULT_MAX_CLIENTS_IN_SYSTEM_SINGLE_CORE;
+				continue;
+			}
+
+			if (name.equals("maxclientsinsystemthread")) {
+				final Long L=NumberTools.getPositiveLong(e.getTextContent());
+				maxClientsInSystemPerThread=(L!=null && L>=1000)?L.intValue():RunDataClients.DEFAULT_MAX_CLIENTS_IN_SYSTEM_MULTI_CORE;
+				continue;
+			}
+
+			if (name.equals("enforcefunctionparameters")) {
+				enforceFunctionParameters=loadBoolean(e.getTextContent(),false);
+				continue;
+			}
 		}
 
 		if (useLastFiles) {
@@ -3711,6 +3749,21 @@ public class SetupData extends SetupBase {
 
 		if (touchSupport) {
 			root.appendChild(node=doc.createElement("TouchSupport"));
+			node.setTextContent("1");
+		}
+
+		if (maxClientsInSystemTotal!=RunDataClients.DEFAULT_MAX_CLIENTS_IN_SYSTEM_SINGLE_CORE) {
+			root.appendChild(node=doc.createElement("MaxClientsInSystemTotal"));
+			node.setTextContent(""+maxClientsInSystemTotal);
+		}
+
+		if (maxClientsInSystemPerThread!=RunDataClients.DEFAULT_MAX_CLIENTS_IN_SYSTEM_MULTI_CORE) {
+			root.appendChild(node=doc.createElement("MaxClientsInSystemThread"));
+			node.setTextContent(""+maxClientsInSystemPerThread);
+		}
+
+		if (enforceFunctionParameters) {
+			root.appendChild(node=doc.createElement("EnforceFunctionParameters"));
 			node.setTextContent("1");
 		}
 
