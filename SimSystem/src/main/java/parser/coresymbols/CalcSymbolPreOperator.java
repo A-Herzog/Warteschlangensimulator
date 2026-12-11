@@ -114,6 +114,13 @@ public abstract class CalcSymbolPreOperator extends CalcSymbolFunction {
 	 */
 	protected boolean allValuesConst=false;
 
+
+	/**
+	 * Array für leere Liste von Parameterwerten zur schnellen Wiederverwendung
+	 * @see #getParameterValues(CalcSystem)
+	 */
+	private static final double[] emptyParameterValues=new double[0];
+
 	/**
 	 * Berechnet die Werte der Parameter der Funktion
 	 * @param calc	Rechensystem (zum Abfragen der aktuellen Werte von Variablen usw.)
@@ -121,11 +128,19 @@ public abstract class CalcSymbolPreOperator extends CalcSymbolFunction {
 	 * @throws	MathCalcError	Fehler während der Berechnung
 	 */
 	protected final double[] getParameterValues(final CalcSystem calc) throws MathCalcError {
+		final int symbolsLength=symbols.length;
+
 		double[] values;
-		if (lastValues==null || lastValues.length!=symbols.length) {
-			values=new double[symbols.length];
-			lastValues=values;
-			allValuesConst=false;
+		if (lastValues==null || lastValues.length!=symbolsLength) {
+			if (symbolsLength==0) {
+				values=emptyParameterValues;
+				lastValues=emptyParameterValues;
+				allValuesConst=true;
+			} else {
+				values=new double[symbolsLength];
+				lastValues=values;
+				allValuesConst=false;
+			}
 		} else {
 			values=lastValues;
 		}
@@ -149,7 +164,7 @@ public abstract class CalcSymbolPreOperator extends CalcSymbolFunction {
 	public double getValue(final CalcSystem calc) throws MathCalcError {
 		calcSystem=calc;
 
-		if (symbols==null) throw error();
+		if (symbols==null || (!parametersSet && CalcSystem.enforceFunctionParameters)) throw error();
 
 		final double[] values=getParameterValues(calc);
 		return calc(values);
@@ -166,7 +181,7 @@ public abstract class CalcSymbolPreOperator extends CalcSymbolFunction {
 	public double getValueOrDefault(final CalcSystem calc, final double fallbackValue) {
 		calcSystem=calc;
 
-		if (symbols==null) return fallbackValue;
+		if (symbols==null || (!parametersSet && CalcSystem.enforceFunctionParameters)) return fallbackValue;
 
 		double[] values;
 		if (lastValues==null || lastValues.length!=symbols.length) {

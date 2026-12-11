@@ -694,6 +694,9 @@ public class SystemInfoWindow extends JFrame {
 		menu.add(check=new JCheckBoxMenuItem(Language.tr("SystemInfo.Tools.Simulation.SimulationProgressAnimation"),setup.simulationProgressAnimation));
 		check.addActionListener(e->{setup.simulationProgressAnimation=!setup.simulationProgressAnimation; setup.saveSetup();});
 
+		menu.add(check=new JCheckBoxMenuItem(Language.tr("SystemInfo.Tools.Simulation.EnforceFunctionParameters"),setup.enforceFunctionParameters));
+		check.addActionListener(e->{setup.enforceFunctionParameters=!setup.enforceFunctionParameters; setup.saveSetup(); CalcSystem.enforceFunctionParameters=setup.enforceFunctionParameters;});
+
 		menu.add(item=new JMenuItem(Language.tr("SystemInfo.Simulation.ClientCount"),Images.MODELPROPERTIES_CLIENTS.getIcon()));
 		item.addActionListener(e->new SystemInfoClientCountDialog(this));
 

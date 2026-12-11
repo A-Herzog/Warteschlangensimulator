@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 00:22+0100\n"
+"POT-Creation-Date: 2026-12-09 11:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39302,6 +39302,9 @@ msgstr "Record used follow up stations"
 
 msgid "SystemInfo.Tools.Simulation"
 msgstr "Simulation"
+
+msgid "SystemInfo.Tools.Simulation.EnforceFunctionParameters"
+msgstr "Enforce parentheses around parameters in arithmetic expressions"
 
 msgid "SystemInfo.Tools.Simulation.LoadBalancer"
 msgstr "Use thread load balancer"

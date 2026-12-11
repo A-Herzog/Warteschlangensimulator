@@ -35,6 +35,13 @@ import parser.coresymbols.CalcSymbolPreOperator;
  */
 public class CalcSystem extends CalcSystemBase {
 	/**
+	 * Erzwingen, dass Funktionen mit leeren Parametern dennoch ein
+	 * auf den Namen folgendes "()" hat. Ansonsten sind auch Funktionen,
+	 * die wie Variablen angesprochen werden, zulässig.
+	 */
+	public static boolean enforceFunctionParameters=false;
+
+	/**
 	 * Wurzelknoten in dem Baum der Rechensymbole
 	 */
 	protected CalcSymbol root;

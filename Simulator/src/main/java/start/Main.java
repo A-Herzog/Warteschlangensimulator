@@ -32,6 +32,7 @@ import language.Messages_Java11;
 import mathtools.Table;
 import mathtools.distribution.swing.JDistributionEditorPanel;
 import mathtools.distribution.swing.JDistributionEditorPanelRecord;
+import parser.CalcSystem;
 import simulator.simparser.ExpressionCalcUserFunctionsManager;
 import systemtools.BaseDialog;
 import systemtools.GUITools;
@@ -108,6 +109,9 @@ public class Main {
 		final SetupData setup=SetupData.getSetup();
 
 		SplashScreenHelper.setProgress(0.6,"Loading language");
+
+		/* Expression-Parser */
+		CalcSystem.enforceFunctionParameters=setup.enforceFunctionParameters;
 
 		/* Sprache */
 		Language.init(setup.language);
