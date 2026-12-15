@@ -18,6 +18,7 @@ package simulator.elements;
 import java.util.HashMap;
 import java.util.Map;
 
+import mathtools.NumberTools;
 import simulator.coreelements.RunElement;
 import simulator.coreelements.RunElementData;
 import simulator.runmodel.SimulationData;
@@ -79,11 +80,13 @@ public class RunElementDropDuplicatesData extends RunElementData {
 		/* Alte Einträge entfernen */
 		cleanDB(currentTime);
 
+		final Double value=NumberTools.fastBoxedValue(clientDataValue);
+
 		/* Ist der Datensatz bereits in der Map? */
-		final boolean isDuplicate=map.containsKey(clientDataValue);
+		final boolean isDuplicate=map.containsKey(value);
 
 		/* In jedem Fall Map mit neuer Zeit aktualisieren. */
-		map.put(clientDataValue,currentTime);
+		map.put(value,currentTime);
 
 		return isDuplicate;
 	}
