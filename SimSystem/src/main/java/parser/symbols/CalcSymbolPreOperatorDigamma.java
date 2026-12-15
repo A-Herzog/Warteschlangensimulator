@@ -61,7 +61,7 @@ public class CalcSymbolPreOperatorDigamma extends CalcSymbolPreOperator {
 		if (z<=0) throw new IllegalArgumentException("z must be > 0");
 
 		/* Euler-Mascheroni-Konstante */
-		if (z==1.0) return 0.577215664901532d;
+		if (z==1.0) return -0.577215664901532d;
 
 		/* Rekursion, bis z > 5 */
 		int n = 0;

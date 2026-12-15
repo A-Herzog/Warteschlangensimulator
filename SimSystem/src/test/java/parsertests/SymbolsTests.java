@@ -1053,7 +1053,7 @@ class SymbolsTests {
 		assertTrue(calc.parse()<0);
 		try {
 			d=calc.calc();
-			assertEquals(0.577215664901532d,d);
+			assertEquals(-0.577215664901532d,d);
 		} catch (MathCalcError e) {
 			assertTrue(false);
 		}
@@ -1086,7 +1086,7 @@ class SymbolsTests {
 
 		calc=new CalcSystem("digamma(a)",new String[]{"a"});
 		assertTrue(calc.parse()<0);
-		assertEquals(0.577215664901532d,calc.calcOrDefault(new double[]{1},-1));
+		assertEquals(-0.577215664901532d,calc.calcOrDefault(new double[]{1},-1));
 
 		calc=new CalcSystem("digamma(a)",new String[]{"a"});
 		assertTrue(calc.parse()<0);
