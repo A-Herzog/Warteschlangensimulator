@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE Modell SYSTEM "https://a-herzog.github.io/Warteschlangensimulator/Simulator.dtd">
+<Modell xmlns="https://a-herzog.github.io" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://a-herzog.github.io https://a-herzog.github.io/Warteschlangensimulator/Simulator.xsd">
+  <!-- Diese Datei wurde mit Warteschlangensimulator erstellt. Download-Adresse: https://github.com/A-Herzog/Warteschlangensimulator -->
+  <ModellVersion>6.1.0</ModellVersion>
+  <ModellName>Mehrere parallele Sender, mehrere Frequenzen, mehrere Empfänger</ModellName>
+  <ModellBeschreibung>Die Sender senden Datenpakete, die jeweils von einem oder mehreren Gateways empfangen werden können.
+Jeder Sender wählt für jede Sendung dabei eine von mehreren möglichen Sendefrequenzen aus.
+Ein Paket wird vom Gateway erfolgreich empfangen, wenn es während der Sendezeitdauer kein weiteres
+Paket, welches dieses Gateway wahrnehmen kann, auf derselben Frequenz gibt.</ModellBeschreibung>
+  <ModellAutor>Alexander Herzog</ModellAutor>
+  <ModellKunden Aktiv="1">10000000</ModellKunden>
+  <ModellAufwaermphase>0.01</ModellAufwaermphase>
+  <ModellAbbruchzeit Aktiv="0">10:00:00:00</ModellAbbruchzeit>
+  <ModellElemente>
+    <ModellElementQuelle id="1">
+      <ModellElementName>Sender 1</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="50" y="100"/>
+      <ModellElementVerbindung Element="4" Typ="Auslaufend"/>
+      <ModellElementVerteilung Zeitbasis="Sekunden">Exponentialverteilung (5)</ModellElementVerteilung>
+      <ModellElementBatch Groesse="1"/>
+      <ModellElementStartZeitpunkt Zeitbasis="Sekunden">10</ModellElementStartZeitpunkt>
+      <ModellElementVariablenzuweisung Variable="ClientData(1)">ClientNumber()</ModellElementVariablenzuweisung>
+      <ModellElementVariablenzuweisung Variable="ClientData(2)">randomIntRange(1;Frequencies)</ModellElementVariablenzuweisung>
+    </ModellElementQuelle>
+    <ModellElementQuelle id="2">
+      <ModellElementName>Sender 2</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="50" y="200"/>
+      <ModellElementVerbindung Element="5" Typ="Auslaufend"/>
+      <ModellElementVerteilung Zeitbasis="Sekunden">Exponentialverteilung (5)</ModellElementVerteilung>
+      <ModellElementBatch Groesse="1"/>
+      <ModellElementStartZeitpunkt>10.5</ModellElementStartZeitpunkt>
+      <ModellElementVariablenzuweisung Variable="ClientData(1)">ClientNumber()</ModellElementVariablenzuweisung>
+      <ModellElementVariablenzuweisung Variable="ClientData(2)">randomIntRange(1;Frequencies)</ModellElementVariablenzuweisung>
+    </ModellElementQuelle>
+    <ModellElementQuelle id="3">
+      <ModellElementName>Sender 3</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="50" y="300"/>
+      <ModellElementVerbindung Element="6" Typ="Auslaufend"/>
+      <ModellElementVerteilung Zeitbasis="Sekunden">Exponentialverteilung (5)</ModellElementVerteilung>
+      <ModellElementBatch Groesse="1"/>
+      <ModellElementStartZeitpunkt>10</ModellElementStartZeitpunkt>
+      <ModellElementVariablenzuweisung Variable="ClientData(1)">ClientNumber()</ModellElementVariablenzuweisung>
+      <ModellElementVariablenzuweisung Variable="ClientData(2)">randomIntRange(1;Frequencies)</ModellElementVariablenzuweisung>
+    </ModellElementQuelle>
+    <ModellElementZaehler id="34">
+      <ModellElementName>Success</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="850" y="200"/>
+      <ModellElementVerbindung Element="35" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="96" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="113" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="13" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>PackageGatewayState</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementTeleportZiel id="36">
+      <ModellElementName>Collision</ModellElementName>
+      <ModellElementGroesse h="30" w="30" x="800" y="410"/>
+      <ModellElementVerbindung Element="97" Typ="Auslaufend"/>
+    </ModellElementTeleportZiel>
+    <ModellElementZaehler id="95">
+      <ModellElementName>Collision</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="900" y="400"/>
+      <ModellElementVerbindung Element="97" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="99" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>PackageGatewayState</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementKante id="97">
+      <ModellElementVerbindung Element1="36" Element2="95" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementEnde id="98">
+      <ModellElementGroesse h="50" w="100" x="1050" y="400"/>
+      <ModellElementVerbindung Element="99" Typ="Einlaufend"/>
+    </ModellElementEnde>
+    <ModellElementKante id="99">
+      <ModellElementVerbindung Element1="95" Element2="98" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementZaehler id="101">
+      <ModellElementName>Success</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="1200" y="150"/>
+      <ModellElementVerbindung Element="14" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="107" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>PackageState</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementZaehler id="104">
+      <ModellElementName>Duplicate</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="1200" y="250"/>
+      <ModellElementVerbindung Element="19" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="108" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>PackageState</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementEnde id="105">
+      <ModellElementGroesse h="50" w="100" x="1350" y="200"/>
+      <ModellElementVerbindung Element="107" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="108" Typ="Einlaufend"/>
+    </ModellElementEnde>
+    <ModellElementKante id="107">
+      <ModellElementVerbindung Element1="101" Element2="105" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="108">
+      <ModellElementVerbindung Element1="104" Element2="105" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementVerzoegerung id="110">
+      <ModellElementName>Gateway 1</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="550" y="100"/>
+      <ModellElementVerbindung Element="28" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="73" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="35" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="114" Typ="Auslaufend"/>
+      <ModellElementVerzoegerungKollisionClientDataIndex>2</ModellElementVerzoegerungKollisionClientDataIndex>
+      <ModellElementVerteilung Typ="Bedienzeit" Zeitbasis="Sekunden">Exponentialverteilung (2)</ModellElementVerteilung>
+    </ModellElementVerzoegerung>
+    <ModellElementVerzoegerung id="111">
+      <ModellElementName>Gateway 2</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="550" y="200"/>
+      <ModellElementVerbindung Element="69" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="96" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="116" Typ="Auslaufend"/>
+      <ModellElementVerzoegerungKollisionClientDataIndex>2</ModellElementVerzoegerungKollisionClientDataIndex>
+      <ModellElementVerteilung Typ="Bedienzeit" Zeitbasis="Sekunden">Exponentialverteilung (2)</ModellElementVerteilung>
+    </ModellElementVerzoegerung>
+    <ModellElementVerzoegerung id="112">
+      <ModellElementName>Gateway 3</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="550" y="300"/>
+      <ModellElementVerbindung Element="6" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="113" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="118" Typ="Auslaufend"/>
+      <ModellElementVerzoegerungKollisionClientDataIndex>2</ModellElementVerzoegerungKollisionClientDataIndex>
+      <ModellElementVerteilung Typ="Bedienzeit" Zeitbasis="Sekunden">Exponentialverteilung (2)</ModellElementVerteilung>
+    </ModellElementVerzoegerung>
+    <ModellElementDuplizieren id="27">
+      <ModellElementGroesse h="50" w="100" x="300" y="100"/>
+      <ModellElementVerbindung Element="4" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="28" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="69" Typ="Auslaufend"/>
+    </ModellElementDuplizieren>
+    <ModellElementKante id="28">
+      <ModellElementName>Original</ModellElementName>
+      <ModellElementVerbindung Element1="27" Element2="110" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="69">
+      <ModellElementName>Kopie 1</ModellElementName>
+      <ModellElementVerbindung Element1="27" Element2="111" Typ="Kante"/>
+      <ModellElementVerbindungsdarstellungsart>Direkt</ModellElementVerbindungsdarstellungsart>
+    </ModellElementKante>
+    <ModellElementEcke id="71">
+      <ModellElementGroesse h="10" w="10" x="490" y="220"/>
+      <ModellElementVerbindung Element="5" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="73" Typ="Auslaufend"/>
+    </ModellElementEcke>
+    <ModellElementKante id="73">
+      <ModellElementVerbindung Element1="71" Element2="110" Typ="Kante"/>
+      <ModellElementVerbindungsdarstellungsart>Direkt</ModellElementVerbindungsdarstellungsart>
+    </ModellElementKante>
+    <ModellElementTeleportStart id="26">
+      <ModellElementGroesse h="30" w="30" x="700" y="160"/>
+      <ModellElementVerbindung Element="114" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Collision</ModellElementTeleportStartZuZiel>
+    </ModellElementTeleportStart>
+    <ModellElementKante id="35">
+      <ModellElementVerbindung Element1="110" Element2="34" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="96">
+      <ModellElementVerbindung Element1="111" Element2="34" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="113">
+      <ModellElementVerbindung Element1="112" Element2="34" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="114">
+      <ModellElementName>Kollision</ModellElementName>
+      <ModellElementVerbindung Element1="110" Element2="26" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementTeleportStart id="115">
+      <ModellElementGroesse h="30" w="30" x="705" y="260"/>
+      <ModellElementVerbindung Element="116" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Collision</ModellElementTeleportStartZuZiel>
+    </ModellElementTeleportStart>
+    <ModellElementKante id="116">
+      <ModellElementName>Kollision</ModellElementName>
+      <ModellElementVerbindung Element1="111" Element2="115" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementTeleportStart id="117">
+      <ModellElementGroesse h="30" w="30" x="705" y="360"/>
+      <ModellElementVerbindung Element="118" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Collision</ModellElementTeleportStartZuZiel>
+    </ModellElementTeleportStart>
+    <ModellElementKante id="118">
+      <ModellElementName>Kollision</ModellElementName>
+      <ModellElementVerbindung Element1="112" Element2="117" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementDuplikateAusleiten id="11">
+      <ModellElementGroesse h="50" w="100" x="1000" y="200"/>
+      <ModellElementVerbindung Element="13" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="14" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="19" Typ="Auslaufend"/>
+      <ModellElementDuplikateAusleitenKundenDatenIndex>1</ModellElementDuplikateAusleitenKundenDatenIndex>
+      <ModellElementDuplikateAusleitenSpeicherzeit Zeiteinheit="Stunden">1</ModellElementDuplikateAusleitenSpeicherzeit>
+    </ModellElementDuplikateAusleiten>
+    <ModellElementKante id="13">
+      <ModellElementVerbindung Element1="34" Element2="11" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="14">
+      <ModellElementVerbindung Element1="11" Element2="101" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="19">
+      <ModellElementName>Duplikate</ModellElementName>
+      <ModellElementVerbindung Element1="11" Element2="104" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="4">
+      <ModellElementName>Ankünfte (Sender 1)</ModellElementName>
+      <ModellElementVerbindung Element1="1" Element2="27" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="5">
+      <ModellElementName>Ankünfte (Sender 2)</ModellElementName>
+      <ModellElementVerbindung Element1="2" Element2="71" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="6">
+      <ModellElementName>Ankünfte (Sender 3)</ModellElementName>
+      <ModellElementVerbindung Element1="3" Element2="112" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementText id="7">
+      <ModellElementGroesse h="23" w="601" x="50" y="50"/>
+      <ModellElementTextzeile>Mehrere parallele Sender, mehrere Frequenzen, mehrere Empfänger</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">18</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="8">
+      <ModellElementGroesse h="45" w="279" x="200" y="350"/>
+      <ModellElementTextzeile>Sender 1 kann von Gateway 1 und 2 empfangen werden.</ModellElementTextzeile>
+      <ModellElementTextzeile>Sender 2 kann von Gateway 1 empfangen werden.</ModellElementTextzeile>
+      <ModellElementTextzeile>Sender 3 kann von Gateway 3 empfangen werden.</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1">11</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementAnimationText id="9">
+      <ModellElementName>Anzahl an Frequenzen</ModellElementName>
+      <ModellElementGroesse h="30" w="91" x="550" y="370"/>
+      <ModellElementSchriftgrosse>14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,255</ModellElementFarbe>
+      <ModellElementAnimationsmodus Art="Zahlenwert">Frequencies</ModellElementAnimationsmodus>
+    </ModellElementAnimationText>
+    <ModellElementAnimationTortenDiagramm id="10">
+      <ModellElementGroesse h="100" w="105" x="800" y="520"/>
+      <ModellElementLinienBreite>0</ModellElementLinienBreite>
+      <ModellElementLinienFarbe>0,0,0</ModellElementLinienFarbe>
+      <ModellElementSegmentBeschriftung>GrosseSegmente</ModellElementSegmentBeschriftung>
+      <ModellElementSegmentDarstellung>Ringsegment</ModellElementSegmentDarstellung>
+      <ModellElementDiagrammElement Segmentfarbe="0,180,0">Part(34)</ModellElementDiagrammElement>
+      <ModellElementDiagrammElement Segmentfarbe="255,0,0">Part(95)</ModellElementDiagrammElement>
+    </ModellElementAnimationTortenDiagramm>
+    <ModellElementText id="12">
+      <ModellElementGroesse h="19" w="197" x="800" y="500"/>
+      <ModellElementTextzeile>Erfolgsquote auf Paketbasis</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementAnimationTortenDiagramm id="15">
+      <ModellElementGroesse h="100" w="105" x="1050" y="520"/>
+      <ModellElementLinienBreite>0</ModellElementLinienBreite>
+      <ModellElementLinienFarbe>0,0,0</ModellElementLinienFarbe>
+      <ModellElementSegmentBeschriftung>GrosseSegmente</ModellElementSegmentBeschriftung>
+      <ModellElementSegmentDarstellung>Ringsegment</ModellElementSegmentDarstellung>
+      <ModellElementDiagrammElement Segmentfarbe="0,180,0">Counter(101)/(NumberOut(1)+NumberOut(2)+NumberOut(3))</ModellElementDiagrammElement>
+      <ModellElementDiagrammElement Segmentfarbe="255,0,0">1-Counter(101)/(NumberOut(1)+NumberOut(2)+NumberOut(3))</ModellElementDiagrammElement>
+    </ModellElementAnimationTortenDiagramm>
+    <ModellElementText id="16">
+      <ModellElementGroesse h="19" w="295" x="1050" y="500"/>
+      <ModellElementTextzeile>Erfolgsquote auf Datenübertragungsbasis</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="17">
+      <ModellElementGroesse h="152" w="692" x="50" y="450"/>
+      <ModellElementTextzeile>Die Sender senden Datenpakete, die jeweils von einem oder mehreren Gateways empfangen werden können.</ModellElementTextzeile>
+      <ModellElementTextzeile>Jeder Sender wählt für jede Sendung dabei eine von mehreren möglichen Sendefrequenzen aus.</ModellElementTextzeile>
+      <ModellElementTextzeile>Ein Paket wird vom Gateway erfolgreich empfangen, wenn es während der Sendezeitdauer kein weiteres</ModellElementTextzeile>
+      <ModellElementTextzeile>Paket, welches dieses Gateway wahrnehmen kann, auf derselben Frequenz gibt.</ModellElementTextzeile>
+      <ModellElementTextzeile/>
+      <ModellElementTextzeile>Es wird erfasst wie viele Pakete insgesamt erfolgreich empfangen werden konnten und wie viele</ModellElementTextzeile>
+      <ModellElementTextzeile>Datenpakete (d.h. ein mehrfach erfolgreich empfangendes Paket wird nur einmal gezählt)</ModellElementTextzeile>
+      <ModellElementTextzeile>erfolgreich empfangen werden konnten.</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="18">
+      <ModellElementGroesse h="45" w="217" x="1050" y="635"/>
+      <ModellElementTextzeile>Wird ein Datenpaket mehrfach (über mehrere</ModellElementTextzeile>
+      <ModellElementTextzeile>Gateways) empfangen, so wird es hier</ModellElementTextzeile>
+      <ModellElementTextzeile>dennoch nur einmal als erfolgreich erfasst.</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1">11</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="20">
+      <ModellElementGroesse h="45" w="192" x="800" y="635"/>
+      <ModellElementTextzeile>Wird ein Paket von mehreren Gateways</ModellElementTextzeile>
+      <ModellElementTextzeile>erfolgreich empfangen, so wird es hier</ModellElementTextzeile>
+      <ModellElementTextzeile>auch mehrfach gezählt.</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1">11</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+  </ModellElemente>
+  <Ressourcen UntergeordnetePrioritaet="Zufaellig"/>
+  <KundentypenDaten>
+    <KundenDaten Icon="icon_package" Name="Node3_s31b_lb_6"/>
+    <KundenDaten Icon="icon_package" Name="Sender 1"/>
+    <KundenDaten Icon="icon_package" Name="Sender 2"/>
+    <KundenDaten Icon="icon_package" Name="Sender 3"/>
+  </KundentypenDaten>
+  <InitialeVariable Name="Frequencies">3</InitialeVariable>
+  <ModellKantenNormal Breite="1" Farbe="0,0,0" Typ="0"/>
+  <ModellKantenSelektiert Breite="1" Typ="0"/>
+  <ModellElementVerbindungsdarstellungsart>Abgerundet abgewinkelt</ModellElementVerbindungsdarstellungsart>
+  <ModellElementVerbindungspfeil>Mittel</ModellElementVerbindungspfeil>
+</Modell>

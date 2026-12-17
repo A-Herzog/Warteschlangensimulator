@@ -14874,6 +14874,8 @@ public class Messages_de extends java.util.ResourceBundle {
     t[38349] = "Schieberegler";
     t[38352] = "Main.Menu.View.FindAndReplace";
     t[38353] = "Suchen und ersetzen...";
+    t[38356] = "Examples.MultiFrequencyMultiGateway";
+    t[38357] = "Mehrere Sender, mehrere Empf\u00e4nger";
     t[38358] = "SettingsDialog.FontSizes.Larger";
     t[38359] = "Gr\u00f6\u00dfer";
     t[38360] = "ExpressionBuilder.SimulationCharacteristics.ClientData.WaitingTime.Info";
@@ -16050,14 +16052,14 @@ public class Messages_de extends java.util.ResourceBundle {
     t[41445] = "Bedingung";
     t[41446] = "Surface.SourceMulti.Dialog.Mode";
     t[41447] = "Modus";
-    t[41450] = "Editor.Dialog.Tab.Simulation.UseTime";
-    t[41451] = "Simulation nach bestimmter Zeit beenden";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_8 (java.lang.String[] t) {
+    t[41450] = "Editor.Dialog.Tab.Simulation.UseTime";
+    t[41451] = "Simulation nach bestimmter Zeit beenden";
     t[41452] = "LoadCalculator.ModelBuilder.Button.Confirm.YesInfo";
     t[41453] = "Modell erstellen und Dialog schlie\u00dfen.";
     t[41454] = "Dialog.Button.DeleteProtection";
@@ -18056,14 +18058,14 @@ public class Messages_de extends java.util.ResourceBundle {
     t[46605] = "Ausgabe der Zahlenwerte als Zeitangaben";
     t[46606] = "Distribution.Power";
     t[46607] = "Potenzverteilung";
-    t[46610] = "Surface.MultiSourceTable.Info.ArrivalCount";
-    t[46611] = "Anzahl an Ank\u00fcnften";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_9 (java.lang.String[] t) {
+    t[46610] = "Surface.MultiSourceTable.Info.ArrivalCount";
+    t[46611] = "Anzahl an Ank\u00fcnften";
     t[46612] = "Surface.PopupMenu.SimulationStatisticsData.Tab.WaitingClients.Times.Waiting";
     t[46613] = "Bisherige Wartezeit";
     t[46614] = "Optimizer.Tab.Optimization.Kernel.Parameters.Tab.Serial.ChangeRate3.ErrorTitle";
@@ -20062,14 +20064,14 @@ public class Messages_de extends java.util.ResourceBundle {
     t[51997] = "Datei nach Ende erneut von vorne einlesen.";
     t[52002] = "QuickAccess.ModelElements.Hint";
     t[52003] = "W\u00e4hlt das Element im aktuellen Modell aus";
-    t[52004] = "Surface.CounterCondition.Panel.ClientTypes";
-    t[52005] = "Nur bestimmte Kundentypen erfassen";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_10 (java.lang.String[] t) {
+    t[52004] = "Surface.CounterCondition.Panel.ClientTypes";
+    t[52005] = "Nur bestimmte Kundentypen erfassen";
     t[52006] = "Surface.DecideJS.XML.Script.Language";
     t[52007] = "Sprache";
     t[52012] = "Surface.Input.Dialog.Mode.Loop";
@@ -22068,14 +22070,14 @@ public class Messages_de extends java.util.ResourceBundle {
     t[57191] = "<p>Liefert die Standardabweichung der Anzahl an Kunden im System.</p>";
     t[57204] = "Surface.LoadTimes.Mode.PostProcessing";
     t[57205] = "Nachbearbeitungszeit";
-    t[57238] = "ModelDescription.InputDDE.EOFMode.Loop";
-    t[57239] = "Wieder am Dateianfang beginnen";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_11 (java.lang.String[] t) {
+    t[57238] = "ModelDescription.InputDDE.EOFMode.Loop";
+    t[57239] = "Wieder am Dateianfang beginnen";
     t[57248] = "Statistics.TransporterUtilization.StdDev";
     t[57249] = "Standardabweichung der Anzahl an fahrenden Transportern";
     t[57252] = "Surface.SourceTable.Dialog.TableMode";
@@ -24074,14 +24076,14 @@ public class Messages_de extends java.util.ResourceBundle {
     t[62397] = "Das Modell konnte erfolgreich repariert werden.";
     t[62398] = "Surface.AnimationBarChart.HistogramWizard.Count.ErrorTitle";
     t[62399] = "Ung\u00fcltige Anzahl an Histogrammbalken";
-    t[62404] = "BuildClientSourceTable.Edit.Mode.Text";
-    t[62405] = "Werte als Texteigenschaften importieren";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_12 (java.lang.String[] t) {
+    t[62404] = "BuildClientSourceTable.Edit.Mode.Text";
+    t[62405] = "Werte als Texteigenschaften importieren";
     t[62406] = "ModelDescription.TransportResourceRecord.Resources.Resource";
     t[62407] = "Ressource \"%s\": %d ben\u00f6tigt";
     t[62416] = "Surface.AnalogAssign.Dialog.Columns.Expressions";
@@ -26080,14 +26082,14 @@ public class Messages_de extends java.util.ResourceBundle {
     t[67529] = "u";
     t[67546] = "Statistic.FastAccess.FilterList.Text";
     t[67547] = "Text";
-    t[67550] = "ModelGenerator.UseWaitingTimeTolerance";
-    t[67551] = "Kunden sind nur bereit begrenzt lange zu warten";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_13 (java.lang.String[] t) {
+    t[67550] = "ModelGenerator.UseWaitingTimeTolerance";
+    t[67551] = "Kunden sind nur bereit begrenzt lange zu warten";
     t[67552] = "Simulation.Log.EndOfSimulation.ClientAtStoppStation.Warning";
     t[67553] = "Die Simulation wurde abgebrochen, da ein Kunde vom Typ %s an der Notausgangstation id=%d eingetroffen ist.";
     t[67556] = "Statistics.ClientMovement.Visualization.Title";

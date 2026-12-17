@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE Model SYSTEM "https://a-herzog.github.io/Warteschlangensimulator/Simulator.dtd">
+<Model xmlns="https://a-herzog.github.io" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://a-herzog.github.io https://a-herzog.github.io/Warteschlangensimulator/Simulator.xsd">
+  <!-- This file was created using Warteschlangensimulator. Download address: https://github.com/A-Herzog/Warteschlangensimulator -->
+  <ModelVersion>6.1.0</ModelVersion>
+  <ModelName>Multiple parallel transmitters, multiple frequencies, multiple receivers</ModelName>
+  <ModelDescription>The transmitters send data packets, each of which can be received by one or more gateways.
+For each transmission, each transmitter selects one of several possible transmission frequencies.
+A packet is successfully received by the gateway if, during the transmission period, there
+is no other packet on the same frequency that the gateway can detect.</ModelDescription>
+  <ModelAuthor>Alexander Herzog</ModelAuthor>
+  <ModelClients Active="1">10000000</ModelClients>
+  <ModelWarmUpPhase>0.01</ModelWarmUpPhase>
+  <ModelTerminationTime Active="0">10:00:00:00</ModelTerminationTime>
+  <ModelElements>
+    <ModelElementSource id="1">
+      <ModelElementName>Sender 1</ModelElementName>
+      <ModelElementSize h="50" w="100" x="50" y="100"/>
+      <ModelElementConnection Element="4" Type="Out"/>
+      <ModelElementDistribution TimeBase="Seconds">Exponential distribution (5)</ModelElementDistribution>
+      <ModelElementBatchData Size="1"/>
+      <ModelElementStartTime TimeBase="Seconds">10</ModelElementStartTime>
+      <ModelElementAssignmentData Variable="ClientData(1)">ClientNumber()</ModelElementAssignmentData>
+      <ModelElementAssignmentData Variable="ClientData(2)">randomIntRange(1;Frequencies)</ModelElementAssignmentData>
+    </ModelElementSource>
+    <ModelElementSource id="2">
+      <ModelElementName>Sender 2</ModelElementName>
+      <ModelElementSize h="50" w="100" x="50" y="200"/>
+      <ModelElementConnection Element="5" Type="Out"/>
+      <ModelElementDistribution TimeBase="Seconds">Exponential distribution (5)</ModelElementDistribution>
+      <ModelElementBatchData Size="1"/>
+      <ModelElementStartTime>10.5</ModelElementStartTime>
+      <ModelElementAssignmentData Variable="ClientData(1)">ClientNumber()</ModelElementAssignmentData>
+      <ModelElementAssignmentData Variable="ClientData(2)">randomIntRange(1;Frequencies)</ModelElementAssignmentData>
+    </ModelElementSource>
+    <ModelElementSource id="3">
+      <ModelElementName>Sender 3</ModelElementName>
+      <ModelElementSize h="50" w="100" x="50" y="300"/>
+      <ModelElementConnection Element="6" Type="Out"/>
+      <ModelElementDistribution TimeBase="Seconds">Exponential distribution (5)</ModelElementDistribution>
+      <ModelElementBatchData Size="1"/>
+      <ModelElementStartTime>10</ModelElementStartTime>
+      <ModelElementAssignmentData Variable="ClientData(1)">ClientNumber()</ModelElementAssignmentData>
+      <ModelElementAssignmentData Variable="ClientData(2)">randomIntRange(1;Frequencies)</ModelElementAssignmentData>
+    </ModelElementSource>
+    <ModelElementCounter id="34">
+      <ModelElementName>Success</ModelElementName>
+      <ModelElementSize h="50" w="100" x="850" y="200"/>
+      <ModelElementConnection Element="35" Type="In"/>
+      <ModelElementConnection Element="96" Type="In"/>
+      <ModelElementConnection Element="113" Type="In"/>
+      <ModelElementConnection Element="13" Type="Out"/>
+      <ModelElementCounterGroup>PackageGatewayState</ModelElementCounterGroup>
+    </ModelElementCounter>
+    <ModelElementTeleportDestination id="36">
+      <ModelElementName>Collision</ModelElementName>
+      <ModelElementSize h="30" w="30" x="800" y="410"/>
+      <ModelElementConnection Element="97" Type="Out"/>
+    </ModelElementTeleportDestination>
+    <ModelElementCounter id="95">
+      <ModelElementName>Collision</ModelElementName>
+      <ModelElementSize h="50" w="100" x="900" y="400"/>
+      <ModelElementConnection Element="97" Type="In"/>
+      <ModelElementConnection Element="99" Type="Out"/>
+      <ModelElementCounterGroup>PackageGatewayState</ModelElementCounterGroup>
+    </ModelElementCounter>
+    <ModelElementEdge id="97">
+      <ModelElementConnection Element1="36" Element2="95" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementDispose id="98">
+      <ModelElementSize h="50" w="100" x="1050" y="400"/>
+      <ModelElementConnection Element="99" Type="In"/>
+    </ModelElementDispose>
+    <ModelElementEdge id="99">
+      <ModelElementConnection Element1="95" Element2="98" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementCounter id="101">
+      <ModelElementName>Success</ModelElementName>
+      <ModelElementSize h="50" w="100" x="1200" y="150"/>
+      <ModelElementConnection Element="14" Type="In"/>
+      <ModelElementConnection Element="107" Type="Out"/>
+      <ModelElementCounterGroup>PackageState</ModelElementCounterGroup>
+    </ModelElementCounter>
+    <ModelElementCounter id="104">
+      <ModelElementName>Duplicate</ModelElementName>
+      <ModelElementSize h="50" w="100" x="1200" y="250"/>
+      <ModelElementConnection Element="19" Type="In"/>
+      <ModelElementConnection Element="108" Type="Out"/>
+      <ModelElementCounterGroup>PackageState</ModelElementCounterGroup>
+    </ModelElementCounter>
+    <ModelElementDispose id="105">
+      <ModelElementSize h="50" w="100" x="1350" y="200"/>
+      <ModelElementConnection Element="107" Type="In"/>
+      <ModelElementConnection Element="108" Type="In"/>
+    </ModelElementDispose>
+    <ModelElementEdge id="107">
+      <ModelElementConnection Element1="101" Element2="105" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="108">
+      <ModelElementConnection Element1="104" Element2="105" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementDelay id="110">
+      <ModelElementName>Gateway 1</ModelElementName>
+      <ModelElementSize h="50" w="100" x="550" y="100"/>
+      <ModelElementConnection Element="28" Type="In"/>
+      <ModelElementConnection Element="73" Type="In"/>
+      <ModelElementConnection Element="35" Type="Out"/>
+      <ModelElementConnection Element="114" Type="Out"/>
+      <ModelElementDelayCollisionClientDataIndex>2</ModelElementDelayCollisionClientDataIndex>
+      <ModelElementDistribution TimeBase="Seconds" Type="ProcessTime">Exponential distribution (2)</ModelElementDistribution>
+    </ModelElementDelay>
+    <ModelElementDelay id="111">
+      <ModelElementName>Gateway 2</ModelElementName>
+      <ModelElementSize h="50" w="100" x="550" y="200"/>
+      <ModelElementConnection Element="69" Type="In"/>
+      <ModelElementConnection Element="96" Type="Out"/>
+      <ModelElementConnection Element="116" Type="Out"/>
+      <ModelElementDelayCollisionClientDataIndex>2</ModelElementDelayCollisionClientDataIndex>
+      <ModelElementDistribution TimeBase="Seconds" Type="ProcessTime">Exponential distribution (2)</ModelElementDistribution>
+    </ModelElementDelay>
+    <ModelElementDelay id="112">
+      <ModelElementName>Gateway 3</ModelElementName>
+      <ModelElementSize h="50" w="100" x="550" y="300"/>
+      <ModelElementConnection Element="6" Type="In"/>
+      <ModelElementConnection Element="113" Type="Out"/>
+      <ModelElementConnection Element="118" Type="Out"/>
+      <ModelElementDelayCollisionClientDataIndex>2</ModelElementDelayCollisionClientDataIndex>
+      <ModelElementDistribution TimeBase="Seconds" Type="ProcessTime">Exponential distribution (2)</ModelElementDistribution>
+    </ModelElementDelay>
+    <ModelElementDuplicate id="27">
+      <ModelElementSize h="50" w="100" x="300" y="100"/>
+      <ModelElementConnection Element="4" Type="In"/>
+      <ModelElementConnection Element="28" Type="Out"/>
+      <ModelElementConnection Element="69" Type="Out"/>
+    </ModelElementDuplicate>
+    <ModelElementEdge id="28">
+      <ModelElementName>Original</ModelElementName>
+      <ModelElementConnection Element1="27" Element2="110" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="69">
+      <ModelElementName>Copy 1</ModelElementName>
+      <ModelElementConnection Element1="27" Element2="111" Type="Edge"/>
+      <ModelElementConnectionDrawStyle>Direct</ModelElementConnectionDrawStyle>
+    </ModelElementEdge>
+    <ModelElementVertex id="71">
+      <ModelElementSize h="10" w="10" x="490" y="220"/>
+      <ModelElementConnection Element="5" Type="In"/>
+      <ModelElementConnection Element="73" Type="Out"/>
+    </ModelElementVertex>
+    <ModelElementEdge id="73">
+      <ModelElementConnection Element1="71" Element2="110" Type="Edge"/>
+      <ModelElementConnectionDrawStyle>Direct</ModelElementConnectionDrawStyle>
+    </ModelElementEdge>
+    <ModelElementTeleportOrigin id="26">
+      <ModelElementSize h="30" w="30" x="700" y="160"/>
+      <ModelElementConnection Element="114" Type="In"/>
+      <ModelElementTeleportOriginToTarget>Collision</ModelElementTeleportOriginToTarget>
+    </ModelElementTeleportOrigin>
+    <ModelElementEdge id="35">
+      <ModelElementConnection Element1="110" Element2="34" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="96">
+      <ModelElementConnection Element1="111" Element2="34" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="113">
+      <ModelElementConnection Element1="112" Element2="34" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="114">
+      <ModelElementName>Collision</ModelElementName>
+      <ModelElementConnection Element1="110" Element2="26" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementTeleportOrigin id="115">
+      <ModelElementSize h="30" w="30" x="705" y="260"/>
+      <ModelElementConnection Element="116" Type="In"/>
+      <ModelElementTeleportOriginToTarget>Collision</ModelElementTeleportOriginToTarget>
+    </ModelElementTeleportOrigin>
+    <ModelElementEdge id="116">
+      <ModelElementName>Collision</ModelElementName>
+      <ModelElementConnection Element1="111" Element2="115" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementTeleportOrigin id="117">
+      <ModelElementSize h="30" w="30" x="705" y="360"/>
+      <ModelElementConnection Element="118" Type="In"/>
+      <ModelElementTeleportOriginToTarget>Collision</ModelElementTeleportOriginToTarget>
+    </ModelElementTeleportOrigin>
+    <ModelElementEdge id="118">
+      <ModelElementName>Collision</ModelElementName>
+      <ModelElementConnection Element1="112" Element2="117" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementDropDuplicates id="11">
+      <ModelElementSize h="50" w="100" x="1000" y="200"/>
+      <ModelElementConnection Element="13" Type="In"/>
+      <ModelElementConnection Element="14" Type="Out"/>
+      <ModelElementConnection Element="19" Type="Out"/>
+      <ModelElementDropDuplicatesClientDataIndex>1</ModelElementDropDuplicatesClientDataIndex>
+      <ModelElementDropDuplicatesStorageTime TimeBase="Hours">1</ModelElementDropDuplicatesStorageTime>
+    </ModelElementDropDuplicates>
+    <ModelElementEdge id="13">
+      <ModelElementConnection Element1="34" Element2="11" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="14">
+      <ModelElementConnection Element1="11" Element2="101" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="19">
+      <ModelElementName>Duplicates</ModelElementName>
+      <ModelElementConnection Element1="11" Element2="104" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="4">
+      <ModelElementName>Arrivals (Sender 1)</ModelElementName>
+      <ModelElementConnection Element1="1" Element2="27" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="5">
+      <ModelElementName>Arrivals (Sender 2)</ModelElementName>
+      <ModelElementConnection Element1="2" Element2="71" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementEdge id="6">
+      <ModelElementName>Arrivals (Sender 3)</ModelElementName>
+      <ModelElementConnection Element1="3" Element2="112" Type="Edge"/>
+    </ModelElementEdge>
+    <ModelElementText id="7">
+      <ModelElementSize h="23" w="608" x="50" y="50"/>
+      <ModelElementTextLine>Multiple parallel transmitters, multiple frequencies, multiple receivers</ModelElementTextLine>
+      <ModelElementFontSize Symbols="1" bold="1">18</ModelElementFontSize>
+      <ModelElementColor>0,0,0</ModelElementColor>
+    </ModelElementText>
+    <ModelElementText id="8">
+      <ModelElementSize h="45" w="255" x="200" y="350"/>
+      <ModelElementTextLine>Transmitter 1 can be received by Gateways 1 and 2.</ModelElementTextLine>
+      <ModelElementTextLine>Transmitter 2 can be received by Gateway 1.</ModelElementTextLine>
+      <ModelElementTextLine>Transmitter 3 can be received by Gateway 3.</ModelElementTextLine>
+      <ModelElementFontSize Symbols="1">11</ModelElementFontSize>
+      <ModelElementColor>0,0,0</ModelElementColor>
+    </ModelElementText>
+    <ModelElementAnimationText id="9">
+      <ModelElementName>Number of frequencies</ModelElementName>
+      <ModelElementSize h="30" w="97" x="550" y="370"/>
+      <ModelElementFontSize>14</ModelElementFontSize>
+      <ModelElementColor>0,0,255</ModelElementColor>
+      <ModelElementAnimationMode Type="Number">Frequencies</ModelElementAnimationMode>
+    </ModelElementAnimationText>
+    <ModelElementAnimationPieDiagram id="10">
+      <ModelElementSize h="100" w="105" x="800" y="520"/>
+      <ModelElementLineWidth>0</ModelElementLineWidth>
+      <ModelElementLineColor>0,0,0</ModelElementLineColor>
+      <ModelElementSegmentLabel>BigSegments</ModelElementSegmentLabel>
+      <ModelElementSegmentDisplay>RingSegment</ModelElementSegmentDisplay>
+      <ModelElementDiagramElement SegmentColor="0,180,0">Part(34)</ModelElementDiagramElement>
+      <ModelElementDiagramElement SegmentColor="255,0,0">Part(95)</ModelElementDiagramElement>
+    </ModelElementAnimationPieDiagram>
+    <ModelElementText id="12">
+      <ModelElementSize h="19" w="182" x="800" y="500"/>
+      <ModelElementTextLine>Success rate per package</ModelElementTextLine>
+      <ModelElementFontSize Symbols="1" bold="1">14</ModelElementFontSize>
+      <ModelElementColor>0,0,0</ModelElementColor>
+    </ModelElementText>
+    <ModelElementAnimationPieDiagram id="15">
+      <ModelElementSize h="100" w="105" x="1050" y="520"/>
+      <ModelElementLineWidth>0</ModelElementLineWidth>
+      <ModelElementLineColor>0,0,0</ModelElementLineColor>
+      <ModelElementSegmentLabel>BigSegments</ModelElementSegmentLabel>
+      <ModelElementSegmentDisplay>RingSegment</ModelElementSegmentDisplay>
+      <ModelElementDiagramElement SegmentColor="0,180,0">Counter(101)/(NumberOut(1)+NumberOut(2)+NumberOut(3))</ModelElementDiagramElement>
+      <ModelElementDiagramElement SegmentColor="255,0,0">1-Counter(101)/(NumberOut(1)+NumberOut(2)+NumberOut(3))</ModelElementDiagramElement>
+    </ModelElementAnimationPieDiagram>
+    <ModelElementText id="16">
+      <ModelElementSize h="19" w="254" x="1050" y="500"/>
+      <ModelElementTextLine>Success rate based on data transfer</ModelElementTextLine>
+      <ModelElementFontSize Symbols="1" bold="1">14</ModelElementFontSize>
+      <ModelElementColor>0,0,0</ModelElementColor>
+    </ModelElementText>
+    <ModelElementText id="17">
+      <ModelElementSize h="152" w="613" x="50" y="450"/>
+      <ModelElementTextLine>The transmitters send data packets, each of which can be received by one or more gateways.</ModelElementTextLine>
+      <ModelElementTextLine>For each transmission, each transmitter selects one of several possible transmission frequencies.</ModelElementTextLine>
+      <ModelElementTextLine>A packet is successfully received by the gateway if, during the transmission period, there</ModelElementTextLine>
+      <ModelElementTextLine>is no other packet on the same frequency that the gateway can detect.</ModelElementTextLine>
+      <ModelElementTextLine/>
+      <ModelElementTextLine>The system records the total number of packets that were successfully received</ModelElementTextLine>
+      <ModelElementTextLine>and the number of data packets (i.e., a packet that was successfully received</ModelElementTextLine>
+      <ModelElementTextLine>multiple times is counted only once) that were successfully received.</ModelElementTextLine>
+      <ModelElementFontSize Symbols="1">14</ModelElementFontSize>
+      <ModelElementColor>0,0,0</ModelElementColor>
+    </ModelElementText>
+    <ModelElementText id="18">
+      <ModelElementSize h="45" w="199" x="1050" y="635"/>
+      <ModelElementTextLine>If a data packet is received multiple times</ModelElementTextLine>
+      <ModelElementTextLine>(via multiple gateways), it is still recorded</ModelElementTextLine>
+      <ModelElementTextLine>here only once as successful.</ModelElementTextLine>
+      <ModelElementFontSize Symbols="1">11</ModelElementFontSize>
+      <ModelElementColor>0,0,0</ModelElementColor>
+    </ModelElementText>
+    <ModelElementText id="20">
+      <ModelElementSize h="45" w="186" x="800" y="635"/>
+      <ModelElementTextLine>If a packet is successfully received by</ModelElementTextLine>
+      <ModelElementTextLine>multiple gateways, it is counted</ModelElementTextLine>
+      <ModelElementTextLine>multiple times here as well.</ModelElementTextLine>
+      <ModelElementFontSize Symbols="1">11</ModelElementFontSize>
+      <ModelElementColor>0,0,0</ModelElementColor>
+    </ModelElementText>
+  </ModelElements>
+  <Resources SecondaryPriority="Random"/>
+  <ClientTypeData>
+    <ClientData Icon="icon_package" Name="Node3_s31b_lb_6"/>
+    <ClientData Icon="icon_package" Name="Sender 1"/>
+    <ClientData Icon="icon_package" Name="Sender 2"/>
+    <ClientData Icon="icon_package" Name="Sender 3"/>
+  </ClientTypeData>
+  <InitialVariable Name="Frequencies">3</InitialVariable>
+  <ModelEdgesNormal Color="0,0,0" Type="0" Width="1"/>
+  <ModelEdgesSelected Type="0" Width="1"/>
+  <ModelElementConnectionDrawStyle>Angled around</ModelElementConnectionDrawStyle>
+  <ModelElementConnectionArrowStyle>Medium</ModelElementConnectionArrowStyle>
+</Model>

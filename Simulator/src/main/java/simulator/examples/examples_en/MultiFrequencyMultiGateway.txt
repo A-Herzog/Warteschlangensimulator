@@ -1,0 +1,4 @@
+The transmitters send data packets, each of which can be received by one or more gateways.
+For each transmission, each transmitter selects one of several possible transmission frequencies.
+A packet is successfully received by the gateway if, during the transmission period, there
+is no other packet on the same frequency that the gateway can detect.

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 11:44+0100\n"
+"POT-Creation-Date: 2026-12-15 08:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6029,6 +6029,9 @@ msgstr "Verwendung von fabriknahen Zentrallagern"
 
 msgid "Examples.MinimumWaitingTimes"
 msgstr "Lastdifferenzierung über Mindestwartezeiten"
+
+msgid "Examples.MultiFrequencyMultiGateway"
+msgstr "Mehrere Sender, mehrere Empfänger"
 
 msgid "Examples.MultiServiceSpeed"
 msgstr "Verschieden schnelle Bediener an einer Bedienstation"

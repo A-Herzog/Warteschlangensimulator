@@ -1,0 +1,4 @@
+Die Sender senden Datenpakete, die jeweils von einem oder mehreren Gateways empfangen werden können.
+Jeder Sender wählt für jede Sendung dabei eine von mehreren möglichen Sendefrequenzen aus.
+Ein Paket wird vom Gateway erfolgreich empfangen, wenn es während der Sendezeitdauer kein weiteres
+Paket, welches dieses Gateway wahrnehmen kann, auf derselben Frequenz gibt.
