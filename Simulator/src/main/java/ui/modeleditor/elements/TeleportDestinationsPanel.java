@@ -301,7 +301,10 @@ public class TeleportDestinationsPanel extends JPanel {
 					if (updateDataRunning) return;
 					for (int i=0;i<Math.min(destinations.size(),destinationsComboBoxes.size());i++) {
 						final JComboBox<String> c=destinationsComboBoxes.get(i);
-						if (c.getItemCount()==0) destinations.set(i,""); else destinations.set(i,destinationNames.get(c.getSelectedIndex()));
+						if (c.getItemCount()==0) destinations.set(i,""); else {
+							final int index=c.getSelectedIndex();
+							if (index>=0) destinations.set(i,destinationNames.get(index)); else destinations.set(i,"");
+						}
 					}
 					fireDataChanged();
 				});
