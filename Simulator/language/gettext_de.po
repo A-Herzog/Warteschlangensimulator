@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 08:40+0100\n"
+"POT-Creation-Date: 2026-12-16 00:05+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -9332,6 +9332,12 @@ msgstr "ID der Station"
 
 msgid "ExpressionBuilder.SimulationCharacteristics.StationInputOutput"
 msgstr "Ankünfte und Abgänge an Station"
+
+msgid "ExpressionBuilder.SimulationCharacteristics.StationInputOutput.DropDuplicatesValue"
+msgstr "Duplikate erkennen"
+
+msgid "ExpressionBuilder.SimulationCharacteristics.StationInputOutput.DropDuplicatesValue.Info"
+msgstr "<p>Liefert 1, wenn bereits ein Kunde mit dem Kundendatenfeldinhalt value die über id adressierte Duplikate ausleiten Station passiert hat, sonst 0.</p>"
 
 msgid "ExpressionBuilder.SimulationCharacteristics.StationInputOutput.NumberIn"
 msgstr "Ankünfte an Station"

@@ -90,4 +90,17 @@ public class RunElementDropDuplicatesData extends RunElementData {
 
 		return isDuplicate;
 	}
+
+	/**
+	 * Ist bereits ein Eintrag mit dem entsprechenden Wert in der Map?<br>
+	 * (Zur Abfrage über einen Rechenbefehl. Führt keinen Listenclean aus und fügt auch keinen Datensatz zur Liste hinzu.)
+	 * @param clientDataValue	Kundendatenwert
+	 * @return	Liefert <code>true</code>, wenn es sich um ein Duplikat handelt.
+	 */
+	public boolean isDuplicateNoCleanCheckOnly(final double clientDataValue) {
+		final Double value=NumberTools.fastBoxedValue(clientDataValue);
+
+		/* Ist der Datensatz bereits in der Map? */
+		return map.containsKey(value);
+	}
 }

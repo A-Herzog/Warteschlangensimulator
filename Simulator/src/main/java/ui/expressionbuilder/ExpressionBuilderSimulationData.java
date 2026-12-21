@@ -2229,7 +2229,12 @@ public class ExpressionBuilderSimulationData {
 					Language.tr("ExpressionBuilder.SimulationCharacteristics.StationInputOutput.ThroughputMaxInterval")+" (ThroughputMaxInterval)",
 					"ThroughputMaxInterval(id)",
 					Language.tr("ExpressionBuilder.SimulationCharacteristics.StationInputOutput.ThroughputMaxInterval.Info"));
-
+			addTreeNode(
+					sub,
+					filterUpper,
+					Language.tr("ExpressionBuilder.SimulationCharacteristics.StationInputOutput.DropDuplicatesValue")+" (DropDuplicatesValue)",
+					"DropDuplicatesValue(id;value)",
+					Language.tr("ExpressionBuilder.SimulationCharacteristics.StationInputOutput.DropDuplicatesValue.Info"));
 
 			if (sub.getChildCount()>0) group.add(sub);
 		}

@@ -14316,8 +14316,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[36879] = "The variable name specified for assignment \"%s\" is invalid.";
     t[36882] = "Surface.Batch.XML.TimeType";
     t[36883] = "ModelElementBatchTimeType";
-    t[36892] = "Statistic.FastAccess.Load.ErrorTitel";
-    t[36893] = "Load failed";
+    t[36892] = "ExpressionBuilder.SimulationCharacteristics.StationInputOutput.DropDuplicatesValue.Info";
+    t[36893] = "Returns 1 if a client with the specified client data field value has already passed through the duplicate detection station with the specified id; otherwise, returns 0.";
     t[36900] = "Simulation.Creator.CheckboxNoVariable";
     t[36901] = "At station id=%d no name was specified for the variable to be changed.";
     t[36902] = "Surface.SourceDB.Tooltip";
@@ -20642,8 +20642,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[53491] = "Invalid assignment expression";
     t[53492] = "Surface.Match.Dialog.OptionProperty.Number.Error.Title";
     t[53493] = "No index specified";
-    t[53502] = "ScriptPopup.Clients.ProcessTime.Hint";
-    t[53503] = "Gets the process time of a waiting client";
+    t[53502] = "ExpressionBuilder.SimulationCharacteristics.StationInputOutput.DropDuplicatesValue";
+    t[53503] = "Detect duplicates";
     t[53510] = "Simulation.Log.SubConnect.Info";
     t[53511] = "Client: %s, station: %s";
     t[53512] = "ModelGenerator.ClosedModel.Decide";
@@ -23732,6 +23732,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[61493] = "Excel tables";
     t[61494] = "Surface.XML.Schedule.RepeatSchedule.Zero";
     t[61495] = "0";
+    t[61496] = "ScriptPopup.Clients.ProcessTime.Hint";
+    t[61497] = "Gets the process time of a waiting client";
     t[61504] = "ExpressionBuilder.Repeats";
     t[61505] = "Simulation repeats";
     t[61516] = "ExpressionBuilder.ClientsInSystemQueue.MinimalNumber";
@@ -24074,14 +24076,14 @@ public class Messages_en extends java.util.ResourceBundle {
     t[62391] = "Automatic release after holding time";
     t[62396] = "Window.Check.Fixed";
     t[62397] = "The model was successfully repaired.";
-    t[62398] = "Surface.AnimationBarChart.HistogramWizard.Count.ErrorTitle";
-    t[62399] = "Invalid number of histogram bars";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_12 (java.lang.String[] t) {
+    t[62398] = "Surface.AnimationBarChart.HistogramWizard.Count.ErrorTitle";
+    t[62399] = "Invalid number of histogram bars";
     t[62404] = "BuildClientSourceTable.Edit.Mode.Text";
     t[62405] = "Import values as text properties";
     t[62406] = "ModelDescription.TransportResourceRecord.Resources.Resource";
@@ -25856,6 +25858,8 @@ public class Messages_en extends java.util.ResourceBundle {
     t[66961] = "Gets the type of a waiting client";
     t[66964] = "LoadCalculator.MinimumNumberOfAgents";
     t[66965] = "Minimum number of agents: %s";
+    t[66976] = "Statistic.FastAccess.Load.ErrorTitel";
+    t[66977] = "Load failed";
     t[66984] = "JDistributionEditor.Info.Tooltip";
     t[66985] = "Displays further information on the selected distribution type";
     t[66988] = "Git.List.Tab.LocalFolder.LocalFolder.Info.FolderDoesNotExist";
@@ -26078,16 +26082,16 @@ public class Messages_en extends java.util.ResourceBundle {
     t[67509] = "Requesting current version number.";
     t[67512] = "Git.List.Title";
     t[67513] = "Git configurations";
-    t[67528] = "Main.Menu.Help.RecommendedLiterature.Mnemonic.LiteratureGutenschwager";
-    t[67529] = "u";
-    t[67546] = "Statistic.FastAccess.FilterList.Text";
-    t[67547] = "Text";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_13 (java.lang.String[] t) {
+    t[67528] = "Main.Menu.Help.RecommendedLiterature.Mnemonic.LiteratureGutenschwager";
+    t[67529] = "u";
+    t[67546] = "Statistic.FastAccess.FilterList.Text";
+    t[67547] = "Text";
     t[67550] = "ModelGenerator.UseWaitingTimeTolerance";
     t[67551] = "Clients are only willing to wait for a limited time";
     t[67552] = "Simulation.Log.EndOfSimulation.ClientAtStoppStation.Warning";

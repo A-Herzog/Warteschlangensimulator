@@ -14316,8 +14316,8 @@ public class Messages_de extends java.util.ResourceBundle {
     t[36879] = "Der f\u00fcr die Zuweisung angegebene Variablenname \"%s\" ist ung\u00fcltig.";
     t[36882] = "Surface.Batch.XML.TimeType";
     t[36883] = "ModellElementZusammenfassenZeittyp";
-    t[36892] = "Statistic.FastAccess.Load.ErrorTitel";
-    t[36893] = "Laden fehlgeschlagen";
+    t[36892] = "ExpressionBuilder.SimulationCharacteristics.StationInputOutput.DropDuplicatesValue.Info";
+    t[36893] = "<p>Liefert 1, wenn bereits ein Kunde mit dem Kundendatenfeldinhalt value die \u00fcber id adressierte Duplikate ausleiten Station passiert hat, sonst 0.</p>";
     t[36900] = "Simulation.Creator.CheckboxNoVariable";
     t[36901] = "An Station id=%d wurde kein Name f\u00fcr die zu \u00e4ndernde Variable angegeben.";
     t[36902] = "Surface.SourceDB.Tooltip";
@@ -20642,8 +20642,8 @@ public class Messages_de extends java.util.ResourceBundle {
     t[53491] = "Ung\u00fcltiger Zuweisungsausdruck";
     t[53492] = "Surface.Match.Dialog.OptionProperty.Number.Error.Title";
     t[53493] = "Kein Index angegeben";
-    t[53502] = "ScriptPopup.Clients.ProcessTime.Hint";
-    t[53503] = "Liefert die bisherige Bedienzeit eines wartenden Kunden";
+    t[53502] = "ExpressionBuilder.SimulationCharacteristics.StationInputOutput.DropDuplicatesValue";
+    t[53503] = "Duplikate erkennen";
     t[53510] = "Simulation.Log.SubConnect.Info";
     t[53511] = "Kunde: %s, Station: %s";
     t[53512] = "ModelGenerator.ClosedModel.Decide";
@@ -23732,6 +23732,8 @@ public class Messages_de extends java.util.ResourceBundle {
     t[61493] = "Excel-Tabellen";
     t[61494] = "Surface.XML.Schedule.RepeatSchedule.Zero";
     t[61495] = "0";
+    t[61496] = "ScriptPopup.Clients.ProcessTime.Hint";
+    t[61497] = "Liefert die bisherige Bedienzeit eines wartenden Kunden";
     t[61504] = "ExpressionBuilder.Repeats";
     t[61505] = "Wiederholungen der Simulation";
     t[61516] = "ExpressionBuilder.ClientsInSystemQueue.MinimalNumber";
@@ -24074,14 +24076,14 @@ public class Messages_de extends java.util.ResourceBundle {
     t[62391] = "Automatische Freigabe nach Haltezeit";
     t[62396] = "Window.Check.Fixed";
     t[62397] = "Das Modell konnte erfolgreich repariert werden.";
-    t[62398] = "Surface.AnimationBarChart.HistogramWizard.Count.ErrorTitle";
-    t[62399] = "Ung\u00fcltige Anzahl an Histogrammbalken";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_12 (java.lang.String[] t) {
+    t[62398] = "Surface.AnimationBarChart.HistogramWizard.Count.ErrorTitle";
+    t[62399] = "Ung\u00fcltige Anzahl an Histogrammbalken";
     t[62404] = "BuildClientSourceTable.Edit.Mode.Text";
     t[62405] = "Werte als Texteigenschaften importieren";
     t[62406] = "ModelDescription.TransportResourceRecord.Resources.Resource";
@@ -25856,6 +25858,8 @@ public class Messages_de extends java.util.ResourceBundle {
     t[66961] = "Liefert den Namen des Typs eines wartenden Kunden";
     t[66964] = "LoadCalculator.MinimumNumberOfAgents";
     t[66965] = "Mindestens ben\u00f6tigte Agenten: %s";
+    t[66976] = "Statistic.FastAccess.Load.ErrorTitel";
+    t[66977] = "Laden fehlgeschlagen";
     t[66984] = "JDistributionEditor.Info.Tooltip";
     t[66985] = "Zeigt weitere Informationen zu dem gew\u00e4hlten Verteilungstyp an";
     t[66988] = "Git.List.Tab.LocalFolder.LocalFolder.Info.FolderDoesNotExist";
@@ -26078,16 +26082,16 @@ public class Messages_de extends java.util.ResourceBundle {
     t[67509] = "Aktuelle Versionsnummer wird abgefragt.";
     t[67512] = "Git.List.Title";
     t[67513] = "Git-Konfigurationen";
-    t[67528] = "Main.Menu.Help.RecommendedLiterature.Mnemonic.LiteratureGutenschwager";
-    t[67529] = "u";
-    t[67546] = "Statistic.FastAccess.FilterList.Text";
-    t[67547] = "Text";
   }
   /**
    * Part of the language array creation
    * @param t	Language data array
    */
   static void clinit_part_13 (java.lang.String[] t) {
+    t[67528] = "Main.Menu.Help.RecommendedLiterature.Mnemonic.LiteratureGutenschwager";
+    t[67529] = "u";
+    t[67546] = "Statistic.FastAccess.FilterList.Text";
+    t[67547] = "Text";
     t[67550] = "ModelGenerator.UseWaitingTimeTolerance";
     t[67551] = "Kunden sind nur bereit begrenzt lange zu warten";
     t[67552] = "Simulation.Log.EndOfSimulation.ClientAtStoppStation.Warning";

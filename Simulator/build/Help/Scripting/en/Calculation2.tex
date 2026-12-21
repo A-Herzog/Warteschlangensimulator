@@ -791,6 +791,10 @@ Gets the maximum measured throughput measured in arrivals per second at station 
 \cmd{DurchsatzMaxIntervall(id)} or \cmd{ThroughputMaxInterval(id)}:\\
 Gets the interval length in seconds used to record the maximum throughput at station \cm{id}.
 
+\item
+\cmd{DropDuplicatesValue(id,value)}:\\
+Returns 1 if a client with the specified client data field \cm{value} has already passed through the duplicate detection station with the specified \cm{id}; otherwise, returns 0.
+
 \end{itemize}  
 
 

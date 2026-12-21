@@ -339,6 +339,7 @@ public class ExpressionCalc extends CalcSystem {
 		functions.add(new CalcSymbolSimDataCounterMin());
 		functions.add(new CalcSymbolSimDataCounterMax());
 		functions.add(new CalcSymbolSimDataCounterStd());
+		functions.add(new CalcSymbolSimDataDropDuplicates());
 
 		functions.add(new CalcSymbolResourceCount());
 		functions.add(new CalcSymbolResourceCount_avg());
