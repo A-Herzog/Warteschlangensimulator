@@ -19,6 +19,7 @@ import simulator.coreelements.RunElement;
 import simulator.coreelements.RunElementData;
 import simulator.runmodel.RunDataClient;
 import simulator.runmodel.SimulationData;
+import simulator.simparser.ExpressionMultiEval;
 
 /**
  * Laufzeitdaten eines {@link RunElementTeleportSourceMulti}-Laufzeit-Objekts
@@ -34,13 +35,32 @@ public class RunElementTeleportSourceMultiData extends RunElementData {
 	public final RunDataClient[] newClientsList;
 
 	/**
+	 * Zusätzlich pro Ausgang zu prüfende Bedingungen
+	 * (Einträge können <code>null</code> sein)
+	 */
+	public final ExpressionMultiEval[] conditions;
+
+	/**
 	 * Konstruktor der Klasse
 	 * @param station	Station für die hier Daten vorgehalten werden sollen
 	 * @param size	Größe des {@link #newClientsList} Arrays
 	 * @param simData	Simulationsdatenobjekt
+	 * @param conditions	Zusätzlich pro Ausgang zu prüfende Bedingungen
 	 */
-	public RunElementTeleportSourceMultiData(final RunElement station, final int size, final SimulationData simData) {
+	public RunElementTeleportSourceMultiData(final RunElement station, final int size, final SimulationData simData, final String[] conditions) {
 		super(station,simData);
 		newClientsList=new RunDataClient[size];
+
+		this.conditions=new ExpressionMultiEval[size];
+
+		final String[] variableNames=simData.runModel.variableNames;
+		for (int i=0;i<size;i++) {
+			if (conditions[i]==null || conditions[i].isBlank()) {
+				this.conditions[i]=null;
+			} else {
+				this.conditions[i]=new ExpressionMultiEval(variableNames,simData.runModel.modelUserFunctions);
+				this.conditions[i].parse(conditions[i]);
+			}
+		}
 	}
 }

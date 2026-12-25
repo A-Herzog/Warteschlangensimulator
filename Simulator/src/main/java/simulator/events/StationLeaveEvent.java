@@ -176,7 +176,7 @@ public class StationLeaveEvent extends Event {
 	 * Sendet mehrere Kunden an die jeweils nächsten Stationen<br>
 	 * Es wird am Ende der Verarbeitung immer {@link RunData#fireStateChangeNotify(SimulationData)} ausgelöst.
 	 * @param simData	Simulationsdatenobjekt
-	 * @param client	Kunden die an eine neue Station gesendet werden sollen
+	 * @param client	Kunden die an eine neue Station gesendet werden sollen (einzelne Einträge dürfen <code>null</code> sein)
 	 * @param lastStation	Ausgangsstationen
 	 * @param nextStation	Nächste Stationen
 	 */
@@ -184,6 +184,8 @@ public class StationLeaveEvent extends Event {
 
 		/* Erst Move...*/
 		for (int i=0;i<client.length;i++) {
+			if (client[i]==null) continue;
+
 			client[i].lastStationID=(lastStation==null)?-1:lastStation.id;
 			client[i].nextStationID=nextStation[i].id;
 
@@ -201,6 +203,8 @@ public class StationLeaveEvent extends Event {
 
 		/* ...dann Arrival */
 		for (int i=0;i<client.length;i++) {
+			if (client[i]==null) continue;
+
 			/* Zwischenankunftszeiten in der Statistik erfassen */
 			simData.runData.logStationArrival(simData.currentTime,simData,nextStation[i],null,client[i]);
 

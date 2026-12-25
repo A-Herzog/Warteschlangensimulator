@@ -101,7 +101,7 @@ public class ModelElementDecideAndTeleportDialog extends ModelElementBaseDialog 
 
 		/* Teleportziele */
 		tabs.addTab(Language.tr("Surface.TeleportSourceMulti.Dialog.TeleportTargets"),tab=new JPanel(new BorderLayout()));
-		tab.add(teleportDestinations=new TeleportDestinationsPanel(teleportSource.getDestinations(),element.getModel(),readOnly));
+		tab.add(teleportDestinations=new TeleportDestinationsPanel(teleportSource.getDestinations(),element.getModel(),element.getSurface(),readOnly));
 
 		/* Verzweigungsregeln */
 		tabs.addTab(Language.tr("Surface.TeleportSourceMulti.Dialog.BranchingRules"),tab=new JPanel(new BorderLayout()));

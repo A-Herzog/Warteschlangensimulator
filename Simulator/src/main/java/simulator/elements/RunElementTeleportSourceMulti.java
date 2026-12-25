@@ -16,6 +16,7 @@
 package simulator.elements;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -27,6 +28,7 @@ import simulator.events.StationLeaveEvent;
 import simulator.runmodel.RunDataClient;
 import simulator.runmodel.RunModel;
 import simulator.runmodel.SimulationData;
+import simulator.simparser.ExpressionMultiEval;
 import ui.modeleditor.coreelements.ModelElement;
 import ui.modeleditor.elements.ModelElementSub;
 import ui.modeleditor.elements.ModelElementTeleportSourceMulti;
@@ -43,6 +45,8 @@ public class RunElementTeleportSourceMulti extends RunElement {
 	private int[] destinationIDs;
 	/** Teleport-Zielstationen (übersetzt aus {@link #destinationIDs}) */
 	private RunElement[] destinations;
+	/** Zusätzlich pro Ausgang zu prüfende Bedingungen */
+	private String[] conditions;
 
 	/**
 	 * Konstruktor der Klasse
@@ -63,16 +67,23 @@ public class RunElementTeleportSourceMulti extends RunElement {
 
 		final List<String> destinationStrings=sourceElement.getDestinations();
 		final List<Integer> destinationsMultiplicity=sourceElement.getDestinationsMultiplicity();
+		final List<String> destinationsConditions=sourceElement.getDestinationsConditions();
 		final List<String> destinationsResults=new ArrayList<>();
+		final List<String> destinationsResultsConditions=new ArrayList<>();
 
-		for (int i=0;i<Math.min(destinationStrings.size(),destinationsMultiplicity.size());i++) {
+		for (int i=0;i<Math.min(Math.min(destinationStrings.size(),destinationsMultiplicity.size()),destinationsConditions.size());i++) {
 			final String destination=destinationStrings.get(i);
 			final int multiplicity=destinationsMultiplicity.get(i);
+			final String condition=destinationsConditions.get(i);
 			if (multiplicity<=0) continue;
-			for (int j=0;j<multiplicity;j++) destinationsResults.add(destination);
+			for (int j=0;j<multiplicity;j++) {
+				destinationsResults.add(destination);
+				destinationsResultsConditions.add(condition);
+			}
 		}
 
 		source.destinationStrings=destinationsResults.toArray(String[]::new);
+		source.conditions=destinationsResultsConditions.toArray(String[]::new);
 		if (source.destinationStrings.length==0) return String.format(Language.tr("Simulation.Creator.NoTeleportDestination"),element.getId());
 
 		/* Namen -> IDs */
@@ -82,6 +93,15 @@ public class RunElementTeleportSourceMulti extends RunElement {
 			final int id=RunElementTeleportSource.getDestinationID(editModel,source.destinationStrings[i]);
 			if (id<0) return String.format(Language.tr("Simulation.Creator.InvalidTeleportDestination"),element.getId(),source.destinationStrings[i]);
 			source.destinationIDs[i]=id;
+		}
+
+		/* Bedingungen prüfen */
+
+		for (int i=0;i<source.conditions.length;i++) {
+			final String condition=source.conditions[i];
+			if (condition==null || condition.isBlank()) continue;
+			final int error=ExpressionMultiEval.check(condition,runModel.variableNames,runModel.modelUserFunctions);
+			if (error>=0) return String.format(Language.tr("Simulation.Creator.TeleportCondition"),condition,element.getId(),error+1);
 		}
 
 		return source;
@@ -123,7 +143,7 @@ public class RunElementTeleportSourceMulti extends RunElement {
 		RunElementTeleportSourceMultiData data;
 		data=(RunElementTeleportSourceMultiData)(simData.runData.getStationData(this));
 		if (data==null) {
-			data=new RunElementTeleportSourceMultiData(this,destinations.length,simData);
+			data=new RunElementTeleportSourceMultiData(this,destinations.length,simData,conditions);
 			simData.runData.setStationData(this,data);
 		}
 		return data;
@@ -138,17 +158,40 @@ public class RunElementTeleportSourceMulti extends RunElement {
 	@Override
 	public void processLeave(SimulationData simData, RunDataClient client) {
 		final RunElementTeleportSourceMultiData data=getData(simData);
+		final double[] variableValues=simData.runData.variableValues;
 
-		data.newClientsList[0]=client;
+		boolean originalClientUsed=false;
+		Arrays.fill(data.newClientsList,null);
 
 		/* Clone erstellen */
-		for (int i=1;i<destinations.length;i++) data.newClientsList[i]=simData.runData.clients.getClone(client,simData);
+		for (int i=0;i<destinations.length;i++) {
+			if (data.conditions[i]!=null) {
+				if (!data.conditions[i].eval(variableValues,simData,client)) continue;
+			}
+
+			if (originalClientUsed) {
+				data.newClientsList[i]=simData.runData.clients.getClone(client,simData);
+			} else {
+				data.newClientsList[i]=client;
+				originalClientUsed=true;
+			}
+		}
+
+		if (!originalClientUsed) {
+			/* Keine einzige Weiterleitung */
+			RunElementDispose.processDispose(simData,client,false,this);
+			return;
+		}
 
 		/* Logging */
 		if (simData.loggingActive) {
 			final StringBuilder sb=new StringBuilder();
-			for (int i=1;i<destinationIDs.length;i++) {sb.append(", id="); sb.append(data.newClientsList[i].hashCode());}
-			log(simData,Language.tr("Simulation.Log.TeleportMulti"),String.format(Language.tr("Simulation.Log.TeleportMulti.Info"),client.hashCode(),sb.toString(),name));
+			for (int i=0;i<data.newClientsList.length;i++) if (data.newClientsList[i]!=null) {
+				if (sb.length()>0) sb.append(", ");
+				sb.append("id=");
+				sb.append(data.newClientsList[i].hashCode());
+			}
+			log(simData,Language.tr("Simulation.Log.TeleportMulti"),String.format(Language.tr("Simulation.Log.TeleportMulti.Info"),client.logInfo(simData),name,sb.toString()));
 		}
 
 		/* Kunden zu den nächsten Stationen leiten */

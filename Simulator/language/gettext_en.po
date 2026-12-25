@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 00:05+0100\n"
+"POT-Creation-Date: 2026-12-21 10:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14976,6 +14976,9 @@ msgstr "Teleport destination"
 msgid "ModelDescription.TeleportSourceMulti.Destination"
 msgstr "Teleport destination"
 
+msgid "ModelDescription.TeleportSourceMulti.DestinationCondition"
+msgstr "Condition"
+
 msgid "ModelDescription.TeleportSourceMulti.DestinationQuantity"
 msgstr "Quantity"
 
@@ -21378,6 +21381,9 @@ msgstr "At element id=%d in a valve setup the invalid maximum flow of \"%s\" was
 msgid "Simulation.Creator.TankValveSetup.InvalidValve"
 msgstr "At element id=%d a valve setup was specified for tank id=%d, valve %d. But this valve number is invalid for this tank. The valve number for this tank has to be an integer number between 1 and %d."
 
+msgid "Simulation.Creator.TeleportCondition"
+msgstr "The condition \"%s\" at element id=%d is invalid at character %d."
+
 msgid "Simulation.Creator.TooManyEdgesOut"
 msgstr "Station id=%d has too many outgoing edges."
 
@@ -22630,7 +22636,7 @@ msgid "Simulation.Log.TeleportMulti"
 msgstr "Duplicate and teleport"
 
 msgid "Simulation.Log.TeleportMulti.Info"
-msgstr "Client: %s, station: %s, teleport destination: %s"
+msgstr "Client: %s, station: %s, client objects: %s"
 
 msgid "Simulation.Log.Throughput"
 msgstr "Throughput"
@@ -37534,14 +37540,44 @@ msgstr "ModelElementTeleportOrigin"
 msgid "Surface.TeleportSourceMulti.Dialog.BranchingRules"
 msgstr "Branching rules"
 
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCondition"
+msgstr "Condition"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCondition.ErrorInfo"
+msgstr "An entered teleport condition is invalid."
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCondition.ErrorTitle"
+msgstr "Invalid condition"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCondition.Placeholder"
+msgstr "Optional condition"
+
 msgid "Surface.TeleportSourceMulti.Dialog.DestinationCount"
 msgstr "Number of teleport destinations"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCount.ErrorInfo"
+msgstr "No teleport destinations have been selected."
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCount.ErrorTitle"
+msgstr "No destinations selected"
 
 msgid "Surface.TeleportSourceMulti.Dialog.DestinationNr"
 msgstr "Destination %d"
 
 msgid "Surface.TeleportSourceMulti.Dialog.DestinationQuantity"
 msgstr "Quantity"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationQuantity.ErrorInfo"
+msgstr "An entered teleport multiplicity is invalid."
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationQuantity.ErrorTitle"
+msgstr "Invalid multiplicity"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationValue.ErrorInfo"
+msgstr "An invalid teleport destination has been selected."
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationValue.ErrorTitle"
+msgstr "Invalid teleport destination"
 
 msgid "Surface.TeleportSourceMulti.Dialog.RemoveDestination"
 msgstr "Remove destination"
@@ -37569,6 +37605,9 @@ msgstr "Source for a timeless transport to multiple teleport transport destinati
 
 msgid "Surface.TeleportSourceMulti.XML.Destination"
 msgstr "ModelElementTeleportOriginToTarget"
+
+msgid "Surface.TeleportSourceMulti.XML.DestinationCondition"
+msgstr "Condition"
 
 msgid "Surface.TeleportSourceMulti.XML.DestinationQuantity"
 msgstr "Quantity"

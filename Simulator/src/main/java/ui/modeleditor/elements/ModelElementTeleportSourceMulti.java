@@ -70,6 +70,12 @@ public class ModelElementTeleportSourceMulti extends ModelElementBox implements 
 	private final List<Integer> destinationsMultiplicity;
 
 	/**
+	 * Optionale zusätzlich pro Ausgang zu prüfende Bedingungen
+	 * @see #getDestinationsConditions()
+	 */
+	private final List<String> conditions;
+
+	/**
 	 * IDs der einlaufenden Kanten (wird nur beim Laden und Clonen verwendet)
 	 */
 	private List<Integer> connectionIds=null;
@@ -86,6 +92,7 @@ public class ModelElementTeleportSourceMulti extends ModelElementBox implements 
 		connections=new ArrayList<>();
 		destinations=new ArrayList<>();
 		destinationsMultiplicity=new ArrayList<>();
+		conditions=new ArrayList<>();
 	}
 
 	/**
@@ -123,6 +130,14 @@ public class ModelElementTeleportSourceMulti extends ModelElementBox implements 
 	}
 
 	/**
+	 * Gibt die zusätzlich pro Ausgang zu prüfenden Bedingungen an.
+	 * @return	Die zusätzlich pro Ausgang zu prüfenden Bedingungen
+	 */
+	public List<String> getDestinationsConditions() {
+		return conditions;
+	}
+
+	/**
 	 * Überprüft, ob das Element mit dem angegebenen Element inhaltlich identisch ist.
 	 * @param element	Element mit dem dieses Element verglichen werden soll.
 	 * @return	Gibt <code>true</code> zurück, wenn die beiden Elemente identisch sind.
@@ -141,6 +156,8 @@ public class ModelElementTeleportSourceMulti extends ModelElementBox implements 
 		if (!Objects.deepEquals(destinations,otherElement.destinations)) return false;
 
 		if (!Objects.deepEquals(destinationsMultiplicity,otherElement.destinationsMultiplicity)) return false;
+
+		if (!Objects.deepEquals(conditions,otherElement.conditions)) return false;
 
 		return true;
 	}
@@ -166,6 +183,9 @@ public class ModelElementTeleportSourceMulti extends ModelElementBox implements 
 
 			destinationsMultiplicity.clear();
 			destinationsMultiplicity.addAll(copySource.destinationsMultiplicity);
+
+			conditions.clear();
+			conditions.addAll(copySource.conditions);
 		}
 	}
 
@@ -330,12 +350,13 @@ public class ModelElementTeleportSourceMulti extends ModelElementBox implements 
 			sub.setAttribute(Language.trPrimary("Surface.XML.Connection.Type"),Language.trPrimary("Surface.XML.Connection.Type.In"));
 		}
 
-		for (int i=0;i<Math.min(destinations.size(),destinationsMultiplicity.size());i++) {
+		for (int i=0;i<Math.min(Math.min(destinations.size(),destinationsMultiplicity.size()),conditions.size());i++) {
 			node.appendChild(sub=doc.createElement(Language.trPrimary("Surface.TeleportSourceMulti.XML.Destination")));
 			final int multiplicity=destinationsMultiplicity.get(i);
 			if (multiplicity<1) continue;
 			sub.setTextContent(destinations.get(i));
 			if (multiplicity!=1) sub.setAttribute(Language.trPrimary("Surface.TeleportSourceMulti.XML.DestinationQuantity"),""+multiplicity);
+			if (conditions.get(i)!=null && !conditions.get(i).isBlank()) sub.setAttribute(Language.trPrimary("Surface.TeleportSourceMulti.XML.DestinationCondition"),conditions.get(i));
 		}
 	}
 
@@ -363,13 +384,18 @@ public class ModelElementTeleportSourceMulti extends ModelElementBox implements 
 		if (Language.trAll("Surface.TeleportSourceMulti.XML.Destination",name)) {
 			if (!content.isBlank()) {
 				final String multiplicityString=Language.trAllAttribute("Surface.TeleportSourceMulti.XML.DestinationQuantity",node);
+				destinations.add(content.trim());
 				final Integer multiplicity=NumberTools.getInteger(multiplicityString);
 				if (multiplicity!=null && multiplicity>=0) {
-					destinations.add(content.trim());
 					destinationsMultiplicity.add(multiplicity);
 				} else {
-					destinations.add(content.trim());
 					destinationsMultiplicity.add(1);
+				}
+				final String condition=Language.trAllAttribute("Surface.TeleportSourceMulti.XML.DestinationCondition",node);
+				if (condition!=null && !condition.isBlank()) {
+					conditions.add(condition.trim());
+				} else {
+					conditions.add("");
 				}
 			}
 			return null;
@@ -449,18 +475,17 @@ public class ModelElementTeleportSourceMulti extends ModelElementBox implements 
 	public void buildDescription(final ModelDescriptionBuilder descriptionBuilder) {
 		super.buildDescription(descriptionBuilder);
 
-		for (int i=0;i<Math.min(destinations.size(),destinationsMultiplicity.size());i++) {
+		for (int i=0;i<Math.min(Math.min(destinations.size(),destinationsMultiplicity.size()),conditions.size());i++) {
 			final String destination=destinations.get(i);
 			if (destination==null || destination.isBlank()) continue;
 			final int multiplicity=destinationsMultiplicity.get(i);
 			if (multiplicity<=0) continue;
-			if (multiplicity==1) {
-				/* Nur Ziel ausgeben */
-				descriptionBuilder.addProperty(Language.tr("ModelDescription.TeleportSourceMulti.Destination"),destination,100000);
-			} else {
-				/* Ziel und Vielfachheit ausgeben */
-				descriptionBuilder.addProperty(Language.tr("ModelDescription.TeleportSourceMulti.Destination"),destination+" ("+Language.tr("ModelDescription.TeleportSourceMulti.DestinationQuantity")+": "+multiplicity+")",100000);
-			}
+			final String condition=conditions.get(i);
+			final var info=new StringBuilder();
+			info.append(destination);
+			if (multiplicity>1) info.append(" ("+Language.tr("ModelDescription.TeleportSourceMulti.DestinationQuantity")+": "+multiplicity+")");
+			if (condition!=null && !condition.isBlank()) info.append(" ("+Language.tr("ModelDescription.TeleportSourceMulti.DestinationCondition")+": "+condition+")");
+			descriptionBuilder.addProperty(Language.tr("ModelDescription.TeleportSourceMulti.Destination"),info.toString(),100000);
 		}
 	}
 

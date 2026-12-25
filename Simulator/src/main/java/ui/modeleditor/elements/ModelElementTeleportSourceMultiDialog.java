@@ -77,7 +77,13 @@ public class ModelElementTeleportSourceMultiDialog extends ModelElementBaseDialo
 
 	@Override
 	protected JComponent getContentPanel() {
-		return teleportDestinations=new TeleportDestinationsPanel(((ModelElementTeleportSourceMulti)element).getDestinations(),((ModelElementTeleportSourceMulti)element).getDestinationsMultiplicity(),element.getModel(),readOnly);
+		final ModelElementTeleportSourceMulti element=(ModelElementTeleportSourceMulti)this.element;
+		return teleportDestinations=new TeleportDestinationsPanel(element.getDestinations(),element.getDestinationsMultiplicity(),element.getDestinationsConditions(),element.getModel(),element.getSurface(),readOnly);
+	}
+
+	@Override
+	protected boolean checkData() {
+		return teleportDestinations.checkData();
 	}
 
 	@Override
@@ -87,10 +93,13 @@ public class ModelElementTeleportSourceMultiDialog extends ModelElementBaseDialo
 		if (element instanceof ModelElementTeleportSourceMulti) {
 			final List<String> destinations=((ModelElementTeleportSourceMulti)element).getDestinations();
 			final List<Integer> destinationsMultiplicity=((ModelElementTeleportSourceMulti)element).getDestinationsMultiplicity();
+			final List<String> destinationsConditions=((ModelElementTeleportSourceMulti)element).getDestinationsConditions();
 			destinations.clear();
 			destinations.addAll(teleportDestinations.getDestinations());
 			destinationsMultiplicity.clear();
 			destinationsMultiplicity.addAll(teleportDestinations.getDestinationsMultiplicity());
+			destinationsConditions.clear();
+			destinationsConditions.addAll(teleportDestinations.getDestinationsConditions());
 		}
 	}
 }

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 00:05+0100\n"
+"POT-Creation-Date: 2026-12-21 10:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14997,6 +14997,9 @@ msgstr "Teleportziel"
 msgid "ModelDescription.TeleportSourceMulti.Destination"
 msgstr "Teleportziel"
 
+msgid "ModelDescription.TeleportSourceMulti.DestinationCondition"
+msgstr "Bedingung"
+
 msgid "ModelDescription.TeleportSourceMulti.DestinationQuantity"
 msgstr "Anzahl"
 
@@ -21416,6 +21419,9 @@ msgstr "An Element id=%d wurde in einer Ventilkonfiguration der ungültige maxim
 msgid "Simulation.Creator.TankValveSetup.InvalidValve"
 msgstr "An Element id=%d wurde eine Ventilkonfiguration für Tank id=%d, Ventil %d angegeben. Diese Ventilnummer ist jedoch für diesen Tank nicht gültig. Für diesen Tank muss die Ventilnummer zwischen 1 und %d liegen."
 
+msgid "Simulation.Creator.TeleportCondition"
+msgstr "Die Bedingung \"%s\" von Element id=%d enthält an Position %d einen Fehler."
+
 msgid "Simulation.Creator.TooManyEdgesOut"
 msgstr "Station id=%d besitzt zu viele auslaufende Kanten."
 
@@ -22668,7 +22674,7 @@ msgid "Simulation.Log.TeleportMulti"
 msgstr "Duplizieren und Teleportieren"
 
 msgid "Simulation.Log.TeleportMulti.Info"
-msgstr "Kunde: %s, Station: %s, Teleportationsziel: %s"
+msgstr "Kunde: %s, Station: %s, Kundeobjekte: %s"
 
 msgid "Simulation.Log.Throughput"
 msgstr "Durchsatz"
@@ -37586,14 +37592,44 @@ msgstr "ModellElementTeleportStart"
 msgid "Surface.TeleportSourceMulti.Dialog.BranchingRules"
 msgstr "Verzweigungsregeln"
 
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCondition"
+msgstr "Bedingung"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCondition.ErrorInfo"
+msgstr "Eine eingegebene Teleport-Bedingung ist ungültig."
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCondition.ErrorTitle"
+msgstr "Ungültige Bedingung"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCondition.Placeholder"
+msgstr "Optionale Bedingung"
+
 msgid "Surface.TeleportSourceMulti.Dialog.DestinationCount"
 msgstr "Anzahl an Teleport-Ausgängen"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCount.ErrorInfo"
+msgstr "Es wurden keine Teleport-Ziele gewählt."
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationCount.ErrorTitle"
+msgstr "Keine Ziele gewählt"
 
 msgid "Surface.TeleportSourceMulti.Dialog.DestinationNr"
 msgstr "Ziel %d"
 
 msgid "Surface.TeleportSourceMulti.Dialog.DestinationQuantity"
 msgstr "Anzahl"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationQuantity.ErrorInfo"
+msgstr "Eine eingegebene Teleport-Vielfachheit ist ungültig."
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationQuantity.ErrorTitle"
+msgstr "Ungültige Vielfachheit"
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationValue.ErrorInfo"
+msgstr "Es wurde ein ungültgites Teleport-Ziel gewählt."
+
+msgid "Surface.TeleportSourceMulti.Dialog.DestinationValue.ErrorTitle"
+msgstr "Ungültiges Ziel"
 
 msgid "Surface.TeleportSourceMulti.Dialog.RemoveDestination"
 msgstr "Ziel entfernen"
@@ -37621,6 +37657,9 @@ msgstr "Startpunkt für einen Teleporttransport, der einen Kunden aufteilt und o
 
 msgid "Surface.TeleportSourceMulti.XML.Destination"
 msgstr "ModellElementTeleportStartZuZiel"
+
+msgid "Surface.TeleportSourceMulti.XML.DestinationCondition"
+msgstr "Bedingung"
 
 msgid "Surface.TeleportSourceMulti.XML.DestinationQuantity"
 msgstr "Anzahl"

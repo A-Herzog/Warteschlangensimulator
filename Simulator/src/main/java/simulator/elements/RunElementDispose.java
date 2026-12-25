@@ -65,29 +65,40 @@ public class RunElementDispose extends RunElement {
 
 	@Override
 	public void processArrival(final SimulationData simData, final RunDataClient client) {
+		processDispose(simData,client,stoppSimulationOnClientArrival,this);
+	}
+
+	/**
+	 * Führt die Verarbeitungsschritte, die für das Verlassen eines Kundens aus dem System notwendig sind, durch.
+	 * @param simData	Simulationsdaten
+	 * @param client	Kunde
+	 * @param stoppSimulationOnClientArrival	Soll die Simulation abgebrochen werden, wenn an dieser Station ein Kunde eintrifft?
+	 * @param element	Station, an der der Kunde das System verlässt
+	 */
+	public static void processDispose(final SimulationData simData, final RunDataClient client, final boolean stoppSimulationOnClientArrival, final RunElement element) {
 		/* Logging */
-		if (simData.loggingActive) log(simData,Language.tr("Simulation.Log.Dispose"),String.format(Language.tr("Simulation.Log.Dispose.Info"),client.logInfo(simData),name));
+		if (simData.loggingActive) element.log(simData,Language.tr("Simulation.Log.Dispose"),String.format(Language.tr("Simulation.Log.Dispose.Info"),client.logInfo(simData),element.name));
 
 		/* Ggf. Kunde aus Untermodell austragen */
-		if (parentId>=0) simData.runData.logClientLeavesStation(simData,simData.runModel.elementsFast[parentId],null,client);
+		if (element.parentId>=0) simData.runData.logClientLeavesStation(simData,simData.runModel.elementsFast[element.parentId],null,client);
 
 		/* Simulation regulär beenden */
 		boolean lastClient=false;
 		if (client.isLastClient) {
 			lastClient=true;
-			if (simData.loggingActive) log(simData,Language.tr("Simulation.Log.EndOfSimulation"),Language.tr("Simulation.Log.EndOfSimulation.FinalClientLeftSystem"));
+			if (simData.loggingActive) element.log(simData,Language.tr("Simulation.Log.EndOfSimulation"),Language.tr("Simulation.Log.EndOfSimulation.FinalClientLeftSystem"));
 			simData.doShutDown();
 		}
 
 		/* Notausgangsstation - Simulation abbrechen */
 		if (stoppSimulationOnClientArrival) {
-			if (simData.loggingActive) log(simData,Language.tr("Simulation.Log.EndOfSimulation"),Language.tr("Simulation.Log.EndOfSimulation.ClientAtStoppStation"));
-			simData.addWarning(String.format(Language.tr("Simulation.Log.EndOfSimulation.ClientAtStoppStation.Warning"),client.logInfo(simData),id));
+			if (simData.loggingActive) element.log(simData,Language.tr("Simulation.Log.EndOfSimulation"),Language.tr("Simulation.Log.EndOfSimulation.ClientAtStoppStation"));
+			simData.addWarning(String.format(Language.tr("Simulation.Log.EndOfSimulation.ClientAtStoppStation.Warning"),client.logInfo(simData),element.id));
 			simData.doShutDown();
 		}
 
 		/* Notify-System über Kundenausgang informieren */
-		client.lastStationID=id;
+		client.lastStationID=element.id;
 		client.nextStationID=-1;
 		simData.runData.fireClientMoveNotify(simData,client,false);
 

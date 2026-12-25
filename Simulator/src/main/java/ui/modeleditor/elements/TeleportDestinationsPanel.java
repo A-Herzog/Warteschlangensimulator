@@ -16,8 +16,11 @@
 package ui.modeleditor.elements;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.FlowLayout;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -34,15 +37,20 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
+import javax.swing.JTextField;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 
 import language.Language;
+import mathtools.NumberTools;
 import simulator.editmodel.EditModel;
+import simulator.simparser.ExpressionMultiEval;
 import systemtools.MsgBox;
 import ui.images.Images;
 import ui.modeleditor.ModelElementBaseDialog;
+import ui.modeleditor.ModelSurface;
 import ui.modeleditor.coreelements.ModelElement;
+import ui.quickaccess.JPlaceholderTextField;
 
 /**
  * Dieses Panel bietet die Auswahl von mehreren Teleportzielen an.
@@ -61,6 +69,16 @@ public class TeleportDestinationsPanel extends JPanel {
 	 * Nur-Lese-Status
 	 */
 	private final boolean readOnly;
+
+	/**
+	 * Editor-Modell (für den Expression-Builder)
+	 */
+	private final EditModel model;
+
+	/**
+	 * Zeichenfläche auf der sich die Stationen befinden (für den Expression-Builder)
+	 */
+	private final ModelSurface surface;
 
 	/**
 	 * Namen der möglichen Teleportziele
@@ -91,6 +109,12 @@ public class TeleportDestinationsPanel extends JPanel {
 	private List<Integer> destinationsMultiplicity;
 
 	/**
+	 * Liste der Bedingungen, die zusätzlich pro Ausgang geprüft werden sollen (kann <code>null</code> sein)
+	 * @see #updateData()
+	 */
+	private List<String> destinationsConditions;
+
+	/**
 	 * Dialogzeilen, in denen sich die Auswahlboxen für die Ziele befinden
 	 * @see #updateData()
 	 */
@@ -103,29 +127,47 @@ public class TeleportDestinationsPanel extends JPanel {
 	private List<JComboBox<String>> destinationsComboBoxes;
 
 	/**
-	 * Eingabefelder für die Vielfacherheiten der Ziele (kann <code>null</code> sein, dann gibt es keine Vielfachheiten)
+	 * Eingabefelder für die Vielfachheiten der Ziele (kann <code>null</code> sein, dann gibt es keine Vielfachheiten)
 	 * @see #updateData()
 	 */
-	private List<SpinnerModel> destinationsMultiplicitySpinners;
+	private final List<SpinnerModel> destinationsMultiplicitySpinners;
+
+	/**
+	 * Eingabefelder für die Bedingungen der Ziele (kann <code>null</code> sein, dann gibt es keine Bedingungen)
+	 * @see #updateData()
+	 * @see #checkConditions()
+	 */
+	private final List<JPlaceholderTextField> destinationsConditionsFields;
+
+	/**
+	 * Buttons für die Expression-Builder-Schaltflächen für die Bedingungen der Ziele (kann <code>null</code> sein, dann gibt es keine Bedingungen)
+	 * @see #updateData()
+	 */
+	private final List<JButton> destinationsConditionsButtons;
 
 	/**
 	 * Konstruktor der Klasse
 	 * @param destinations	Bisher gewählte Ziele (darf leer oder <code>null</code> sein)
 	 * @param model	Editor-Modell aus dem die Namen der möglichen Ziele ausgelesen werden
+	 * @param surface	Zeichenfläche auf der sich die Stationen befinden
 	 * @param readOnly	Nur-Lese-Status
 	 */
-	public TeleportDestinationsPanel(final List<String> destinations, final EditModel model, final boolean readOnly) {
-		this(destinations,null,model,readOnly);
+	public TeleportDestinationsPanel(final List<String> destinations, final EditModel model, final ModelSurface surface, final boolean readOnly) {
+		this(destinations,null,null,model,surface,readOnly);
 	}
 
 	/**
 	 * Konstruktor der Klasse
 	 * @param destinations	Bisher gewählte Ziele (darf leer oder <code>null</code> sein)
 	 * @param destinationsMultiplicity	Vielfachheiten mit denen die bisherigen Ziele angesteuert werden (darf <code>null</code> sein, dann gibt es keine Vielfachheiten; muss ansonsten von der Länge der Zieleliste entsprechen)
+	 * @param destinationsConditions	Bedingungen, die zusätzlich pro Ausgang geprüft werden sollen (darf <code>null</code> sein, dann gibt es keine Bedingungen; muss ansonsten von der Länge der Zieleliste entsprechen)
 	 * @param model	Editor-Modell aus dem die Namen der möglichen Ziele ausgelesen werden
+	 * @param surface	Zeichenfläche auf der sich die Stationen befinden
 	 * @param readOnly	Nur-Lese-Status
 	 */
-	public TeleportDestinationsPanel(final List<String> destinations, final List<Integer> destinationsMultiplicity, final EditModel model, final boolean readOnly) {
+	public TeleportDestinationsPanel(final List<String> destinations, final List<Integer> destinationsMultiplicity, final List<String> destinationsConditions, final EditModel model, final ModelSurface surface, final boolean readOnly) {
+		this.model=model;
+		this.surface=model.surface;
 		setLayout(new BorderLayout());
 		this.readOnly=readOnly;
 		destinationNames=getTeleportDestinations(model);
@@ -137,10 +179,22 @@ public class TeleportDestinationsPanel extends JPanel {
 
 		if (destinationsMultiplicity==null) {
 			this.destinationsMultiplicity=null;
+			destinationsMultiplicitySpinners=null;
 		} else {
 			this.destinationsMultiplicity=new ArrayList<>();
 			this.destinationsMultiplicity.addAll(destinationsMultiplicity);
 			destinationsMultiplicitySpinners=new ArrayList<>();
+		}
+
+		if (destinationsConditions==null) {
+			this.destinationsConditions=null;
+			destinationsConditionsFields=null;
+			destinationsConditionsButtons=null;
+		} else {
+			this.destinationsConditions=new ArrayList<>();
+			this.destinationsConditions.addAll(destinationsConditions);
+			destinationsConditionsFields=new ArrayList<>();
+			destinationsConditionsButtons=new ArrayList<>();
 		}
 
 		destinationsLines=new ArrayList<>();
@@ -235,6 +289,10 @@ public class TeleportDestinationsPanel extends JPanel {
 						final int muliplicity=(Integer)destinationsMultiplicitySpinners.get(i).getValue();
 						if (muliplicity!=destinationsMultiplicity.get(i)) {changed=true; break;}
 					}
+					if (destinationsConditionsFields!=null) {
+						final String condition=destinationsConditionsFields.get(i).getText();
+						if (!condition.equals(destinationsConditions.get(i))) {changed=true; break;}
+					}
 				}
 				if (!changed) return;
 			}
@@ -243,12 +301,15 @@ public class TeleportDestinationsPanel extends JPanel {
 			for (int i=0;i<Math.min(destinations.size(),destinationsComboBoxes.size());i++) {
 				final JComboBox<String> comboBox=destinationsComboBoxes.get(i);
 				final SpinnerModel spinner=(destinationsMultiplicitySpinners!=null)?destinationsMultiplicitySpinners.get(i):null;
+				final JTextField conditionField=(destinationsConditionsFields!=null)?destinationsConditionsFields.get(i):null;
 				if (comboBox.getItemCount()==0) {
 					destinations.set(i,"");
 					if (spinner!=null) destinationsMultiplicity.set(i,0);
+					if (conditionField!=null) destinationsConditions.set(i,conditionField.getText());
 				} else {
 					if (comboBox.getSelectedIndex()>=0) destinations.set(i,destinationNames.get(comboBox.getSelectedIndex())); else destinations.set(i,destinationNames.get(0));
 					if (spinner!=null) destinationsMultiplicity.set(i,(Integer)spinner.getValue());
+					if (conditionField!=null) destinationsConditions.set(i,conditionField.getText());
 				}
 			}
 
@@ -259,19 +320,27 @@ public class TeleportDestinationsPanel extends JPanel {
 				destinationsLines.remove(lastIndex);
 				destinationsComboBoxes.remove(lastIndex);
 				if (destinationsMultiplicitySpinners!=null) destinationsMultiplicitySpinners.remove(lastIndex);
+				if (destinationsConditionsFields!=null) destinationsConditionsFields.remove(lastIndex);
+				if (destinationsConditionsButtons!=null) destinationsConditionsButtons.remove(lastIndex);
 			}
 			while (destinations.size()>count) destinations.remove(destinations.size()-1);
 			if (destinationsMultiplicity!=null) while (destinationsMultiplicity.size()>count) destinationsMultiplicity.remove(destinationsMultiplicity.size()-1);
+			if (destinationsConditions!=null) while (destinationsConditions.size()>count) destinationsConditions.remove(destinationsConditions.size()-1);
 
 			/* Neue Einträge anlegen */
 			while (destinations.size()<count) destinations.add((destinationNames.size()>0)?destinationNames.get(0):"");
 			if (destinationsMultiplicity!=null) while (destinationsMultiplicity.size()<count) destinationsMultiplicity.add(1);
+			if (destinationsConditions!=null) while (destinationsConditions.size()<count) destinationsConditions.add("");
+
 			while (destinationsLines.size()<count) {
 				final Object[] data=ModelElementBaseDialog.getComboBoxPanel(String.format(Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationNr")+":",destinationsLines.size()+1),destinationNames);
 				final JPanel panel=(JPanel)data[0];
+				/* Ziel-Auswahl */
 				@SuppressWarnings("unchecked")
 				final JComboBox<String> comboBox=(JComboBox<String>)data[1];
 				mainPanel.add(panel);
+
+				/* Vielfachheit */
 				if (destinationsMultiplicitySpinners!=null) {
 					final JLabel label;
 					panel.add(label=new JLabel(Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationQuantity")+":"));
@@ -288,6 +357,27 @@ public class TeleportDestinationsPanel extends JPanel {
 					countSpinner.setEnabled(!readOnly);
 					destinationsMultiplicitySpinners.add(countField);
 				}
+
+				/* Bedingung */
+				if (destinationsConditionsFields!=null) {
+					final JLabel label;
+					panel.add(label=new JLabel(Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationCondition")+":"));
+					final JPlaceholderTextField conditionField=new JPlaceholderTextField();
+					conditionField.setPlaceholder(Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationCondition.Placeholder"));
+					conditionField.setColumns(20);
+					panel.add(conditionField);
+					label.setLabelFor(conditionField);
+					conditionField.setEnabled(!readOnly);
+					conditionField.addKeyListener(new KeyAdapter() {
+						@Override public void keyReleased(final KeyEvent e) {checkConditions();}
+					});
+					destinationsConditionsFields.add(conditionField);
+					final JButton expressionEditButton=ModelElementBaseDialog.getExpressionEditButton(this,conditionField,true,true,model,surface);
+					panel.add(expressionEditButton);
+					destinationsConditionsButtons.add(expressionEditButton);
+				}
+
+				/* Entfernen-Button */
 				final JButton button=new JButton();
 				button.setIcon(Images.EDIT_DELETE.getIcon());
 				button.setToolTipText(Language.tr("Surface.TeleportSourceMulti.Dialog.RemoveDestination"));
@@ -318,6 +408,9 @@ public class TeleportDestinationsPanel extends JPanel {
 				if (destinationsMultiplicity!=null) {
 					destinationsMultiplicitySpinners.get(i).setValue(destinationsMultiplicity.get(i));
 				}
+				if (destinationsConditions!=null) {
+					destinationsConditionsFields.get(i).setText(destinationsConditions.get(i));
+				}
 			}
 
 			mainPanel.setVisible(false);
@@ -326,6 +419,7 @@ public class TeleportDestinationsPanel extends JPanel {
 			updateDataRunning=false;
 		}
 
+		checkConditions();
 		fireDataChanged();
 	}
 
@@ -346,6 +440,8 @@ public class TeleportDestinationsPanel extends JPanel {
 		mainPanel.remove(destinationsLines.get(nr));
 		destinationsLines.remove(nr);
 		destinationsComboBoxes.remove(nr);
+		if (destinationsMultiplicitySpinners!=null) destinationsMultiplicitySpinners.remove(nr);
+		if (destinationsConditionsFields!=null) destinationsConditionsFields.remove(nr);
 
 		/* Spinner-Wert reduzieren */
 		updateDataRunning=true;
@@ -362,6 +458,32 @@ public class TeleportDestinationsPanel extends JPanel {
 				((JLabel)comp).setText(String.format(Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationNr")+":",++count));
 			}
 		}
+	}
+
+	/**
+	 * Prüft die Bedingungen.
+	 * @return	Gibt <code>true</code> zurück, wenn alle Bedingungen in Ordnung sind.
+	 */
+	private boolean checkConditions() {
+		if (destinationsConditionsFields==null) return true;
+
+		boolean ok=true;
+		for (int i=0;i<destinationsConditionsFields.size();i++) {
+			final JTextField field=destinationsConditionsFields.get(i);
+			final String condition=field.getText();
+			if (condition==null || condition.isBlank()) {
+				field.setBackground(NumberTools.getTextFieldDefaultBackground());
+				continue;
+			}
+			final int error=ExpressionMultiEval.check(condition,model.surface.getMainSurfaceVariableNames(model.getModelVariableNames(),false),model.userFunctions);
+			if (error>=0) {
+				field.setBackground(Color.RED);
+				ok=false;
+			} else {
+				field.setBackground(NumberTools.getTextFieldDefaultBackground());
+			}
+		}
+		return ok;
 	}
 
 	/**
@@ -401,6 +523,34 @@ public class TeleportDestinationsPanel extends JPanel {
 	}
 
 	/**
+	 * Prüft die Daten auf Plausibilität und Vollständigkeit.
+	 * @return	Gibt <code>true</code> zurück, wenn die Daten in Ordnung sind.
+	 */
+	public boolean checkData() {
+		updateData();
+
+		if (destinations.size()==0) {
+			MsgBox.error(this,Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationCount.ErrorTitle"),Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationCount.ErrorInfo"));
+			return false;
+		}
+		for (String dest: destinations) if (dest==null || dest.isBlank()) {
+			MsgBox.error(this,Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationValue.ErrorTitle"),Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationValue.ErrorInfo"));
+			return false;
+		}
+		if (destinationsMultiplicity!=null) {
+			for (Integer mul: destinationsMultiplicity) if (mul==null || mul<1) {
+				MsgBox.error(this,Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationQuantity.ErrorTitle"),Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationQuantity.ErrorInfo"));
+				return false;
+			}
+		}
+		if (!checkConditions()) {
+			MsgBox.error(this,Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationCondition.ErrorTitle"),Language.tr("Surface.TeleportSourceMulti.Dialog.DestinationCondition.ErrorInfo"));
+			return false;
+		}
+		return true;
+	}
+
+	/**
 	 * Liefert die gewählten Ziele
 	 * @return	Liste der gewählten Ziele
 	 */
@@ -417,5 +567,15 @@ public class TeleportDestinationsPanel extends JPanel {
 		updateData();
 		if (destinationsMultiplicity==null) return destinations.stream().map(s->Integer.valueOf(1)).collect(Collectors.toList());
 		return new ArrayList<>(destinationsMultiplicity);
+	}
+
+	/**
+	 * Liefert die gewählten optionalen Bedingungen
+	 * @return	Liste der gewählten optionalen Bedingungen
+	 */
+	public List<String> getDestinationsConditions() {
+		updateData();
+		if (destinationsConditions==null) return destinations.stream().map(s->(String)null).collect(Collectors.toList());
+		return new ArrayList<>(destinationsConditions);
 	}
 }
