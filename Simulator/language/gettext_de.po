@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:54+0100\n"
+"POT-Creation-Date: 2026-12-23 00:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15718,6 +15718,15 @@ msgstr "Nutzerdefinierte Java-Funktion"
 msgid "ModelSecurityCheck.UserFunction.Javascript"
 msgstr "Nutzerdefinierte Javascript-Funktion"
 
+msgid "NewClientTypeEdit.Condition.ErrorInfo"
+msgstr "Eine eingegebene Duplizieren-Bedingung ist ungültig."
+
+msgid "NewClientTypeEdit.Condition.ErrorTitle"
+msgstr "Ungültige Bedingung"
+
+msgid "NewClientTypeEdit.Condition.Placeholder"
+msgstr "Optionale Bedingung"
+
 msgid "NewClientTypeEdit.Edge"
 msgstr "Auslaufende Kante %d"
 
@@ -20873,6 +20882,9 @@ msgstr "Für Element id=%d wurde weder eine Verteilung noch ein Ausdruck zur Ver
 msgid "Simulation.Creator.DoubleUseOfDatabaseColumn"
 msgstr "Bei Element id=%d sollen mehrere Daten in die Tabellenspalte \"%s\" geschrieben werden."
 
+msgid "Simulation.Creator.DuplicateCondition"
+msgstr "Die Bedingung \"%s\" von Element id=%d enthält an Position %d einen Fehler."
+
 msgid "Simulation.Creator.EdgeToNoValidNextElement"
 msgstr "Von Element id=%d aus führt Übergangskante id=%d zu keinem gültigen Folgelement."
 
@@ -22098,7 +22110,7 @@ msgid "Simulation.Log.Duplicate.AssignInfo"
 msgstr "Typzuweisung für Kunde: id=%d \"%s\"->\"%s\", Station: %s"
 
 msgid "Simulation.Log.Duplicate.Info"
-msgstr "Kunden: id=%d%s, Station: %s"
+msgstr "Kunde: %s, Station: %s, Kundenobjekte: %s"
 
 msgid "Simulation.Log.EndOfSimulation"
 msgstr "Simulationsende"
@@ -22674,7 +22686,7 @@ msgid "Simulation.Log.TeleportMulti"
 msgstr "Duplizieren und Teleportieren"
 
 msgid "Simulation.Log.TeleportMulti.Info"
-msgstr "Kunde: %s, Station: %s, Kundeobjekte: %s"
+msgstr "Kunde: %s, Station: %s, Kundenobjekte: %s"
 
 msgid "Simulation.Log.Throughput"
 msgstr "Durchsatz"
@@ -38536,6 +38548,9 @@ msgstr "ModellElementFarbe"
 
 msgid "Surface.XML.Connection"
 msgstr "ModellElementVerbindung"
+
+msgid "Surface.XML.Connection.Condition"
+msgstr "Bedingung"
 
 msgid "Surface.XML.Connection.Element"
 msgstr "Element"

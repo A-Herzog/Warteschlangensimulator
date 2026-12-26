@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 10:54+0100\n"
+"POT-Creation-Date: 2026-12-23 00:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15696,6 +15696,15 @@ msgstr "User-defined Java function"
 msgid "ModelSecurityCheck.UserFunction.Javascript"
 msgstr "User-defined Javascript function"
 
+msgid "NewClientTypeEdit.Condition.ErrorInfo"
+msgstr "An entered duplicate condition is invalid."
+
+msgid "NewClientTypeEdit.Condition.ErrorTitle"
+msgstr "Invalid condition"
+
+msgid "NewClientTypeEdit.Condition.Placeholder"
+msgstr "Optional condition"
+
 msgid "NewClientTypeEdit.Edge"
 msgstr "Outgoing edge %d"
 
@@ -20835,6 +20844,9 @@ msgstr "For element id=%d no delay distribution or condition was specified."
 msgid "Simulation.Creator.DoubleUseOfDatabaseColumn"
 msgstr "At element id=%d multiple data are to be written in table column \"%s\"."
 
+msgid "Simulation.Creator.DuplicateCondition"
+msgstr "The condition \"%s\" at element id=%d is invalid at character %d."
+
 msgid "Simulation.Creator.EdgeToNoValidNextElement"
 msgstr "From element id=%d the connection edge id=%d is leading to no valid next element."
 
@@ -22060,7 +22072,7 @@ msgid "Simulation.Log.Duplicate.AssignInfo"
 msgstr "Type assignment for client: id=%d: \"%s\"->\"%s\", station: %s"
 
 msgid "Simulation.Log.Duplicate.Info"
-msgstr "clients: id=%d%s, station: %s"
+msgstr "Client: %s, station: %s, client objects: %s"
 
 msgid "Simulation.Log.EndOfSimulation"
 msgstr "End of simulation"
@@ -38483,6 +38495,9 @@ msgstr "ModelElementColor"
 
 msgid "Surface.XML.Connection"
 msgstr "ModelElementConnection"
+
+msgid "Surface.XML.Connection.Condition"
+msgstr "Condition"
 
 msgid "Surface.XML.Connection.Element"
 msgstr "Element"

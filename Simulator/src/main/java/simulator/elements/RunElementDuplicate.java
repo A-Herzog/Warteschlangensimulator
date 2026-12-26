@@ -16,6 +16,7 @@
 package simulator.elements;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import language.Language;
@@ -26,6 +27,7 @@ import simulator.events.StationLeaveEvent;
 import simulator.runmodel.RunDataClient;
 import simulator.runmodel.RunModel;
 import simulator.runmodel.SimulationData;
+import simulator.simparser.ExpressionMultiEval;
 import ui.modeleditor.coreelements.ModelElement;
 import ui.modeleditor.elements.ModelElementDuplicate;
 import ui.modeleditor.elements.ModelElementEdge;
@@ -48,6 +50,8 @@ public class RunElementDuplicate extends RunElement {
 	private int[] clientTypeIds;
 	/** Icons für die Kundentyp-Zuweisungen an den Ausgängen */
 	private String[] clientTypeIcons;
+	/** Zusätzlich pro Ausgang zu prüfende Bedingungen */
+	private String[] conditions;
 
 	/**
 	 * Konstruktor der Klasse
@@ -63,6 +67,7 @@ public class RunElementDuplicate extends RunElement {
 		final ModelElementDuplicate duplicateElement=(ModelElementDuplicate)element;
 		final RunElementDuplicate duplicate=new RunElementDuplicate(duplicateElement);
 
+		/* Auslaufende Kanten */
 		duplicate.connectionIds=new ArrayList<>();
 		for (ModelElementEdge edge: duplicateElement.getEdgesOut()) {
 			int id=findNextId(edge);
@@ -71,9 +76,23 @@ public class RunElementDuplicate extends RunElement {
 		}
 		if (duplicate.connectionIds.size()==0) return String.format(Language.tr("Simulation.Creator.NoEdgeOut"),element.getId());
 
+		/* Neue Kundentypen */
 		duplicate.clientTypeNames=duplicateElement.getChangedClientTypes().toArray(String[]::new);
 		duplicate.clientTypeIcons=new String[duplicate.clientTypeNames.length];
 		for (int i=0;i<duplicate.clientTypeIcons.length;i++) duplicate.clientTypeIcons[i]=editModel.clientData.getIcon(duplicate.clientTypeNames[i]);
+
+		/* Bedingungen */
+		if (duplicateElement.getConditions()==null) {
+			duplicate.conditions=new String[duplicate.clientTypeNames.length];
+		} else {
+			duplicate.conditions=duplicateElement.getConditions().toArray(String[]::new);
+		}
+		for (int i=0;i<duplicate.conditions.length;i++) {
+			final String condition=duplicate.conditions[i];
+			if (condition==null || condition.isBlank()) continue;
+			final int error=ExpressionMultiEval.check(condition,runModel.variableNames,runModel.modelUserFunctions);
+			if (error>=0) return String.format(Language.tr("Simulation.Creator.DuplicateCondition"),condition,element.getId(),error+1);
+		}
 
 		return duplicate;
 	}
@@ -112,7 +131,7 @@ public class RunElementDuplicate extends RunElement {
 		RunElementDuplicateData data;
 		data=(RunElementDuplicateData)(simData.runData.getStationData(this));
 		if (data==null) {
-			data=new RunElementDuplicateData(this,connections.length,simData);
+			data=new RunElementDuplicateData(this,connections.length,simData,conditions);
 			simData.runData.setStationData(this,data);
 		}
 		return data;
@@ -126,32 +145,54 @@ public class RunElementDuplicate extends RunElement {
 	@Override
 	public void processLeave(final SimulationData simData, final RunDataClient client) {
 		final RunElementDuplicateData data=getData(simData);
+		final double[] variableValues=simData.runData.variableValues;
 
-		data.newClientsList[0]=client;
+		boolean originalClientUsed=false;
+		Arrays.fill(data.newClientsList,null);
 
 		/* Clone erstellen */
-		for (int i=1;i<connections.length;i++) data.newClientsList[i]=simData.runData.clients.getClone(client,simData);
+		for (int i=0;i<connections.length;i++) {
+			if (data.conditions[i]!=null) {
+				if (!data.conditions[i].eval(variableValues,simData,client)) continue;
+			}
+
+			if (originalClientUsed) {
+				data.newClientsList[i]=simData.runData.clients.getClone(client,simData);
+			} else {
+				data.newClientsList[i]=client;
+				originalClientUsed=true;
+			}
+
+			/* Kundentypen zuweisen */
+			if (clientTypeIds!=null) {
+				final int nr=clientTypeIds[i];
+				if (nr>=0) {
+					final RunDataClient newClient=data.newClientsList[i];
+					newClient.changeType(nr,simData,id);
+					newClient.iconLast=newClient.icon;
+					newClient.icon=clientTypeIcons[i];
+
+					/* Logging */
+					if (simData.loggingActive) log(simData,Language.tr("Simulation.Log.Duplicate"),String.format(Language.tr("Simulation.Log.Duplicate.AssignInfo"),newClient.hashCode(),simData.runModel.clientTypes[newClient.typeLast],simData.runModel.clientTypes[nr],name));
+				}
+			}
+		}
+
+		if (!originalClientUsed) {
+			/* Keine einzige Weiterleitung */
+			RunElementDispose.processDispose(simData,client,false,this);
+			return;
+		}
 
 		/* Logging */
 		if (simData.loggingActive) {
 			final StringBuilder sb=new StringBuilder();
-			for (int i=1;i<connections.length;i++) {sb.append(", id="); sb.append(data.newClientsList[i].hashCode());}
-			log(simData,Language.tr("Simulation.Log.Duplicate"),String.format(Language.tr("Simulation.Log.Duplicate.Info"),client.hashCode(),sb.toString(),name));
-		}
-
-		/* Kundentypen zuweisen */
-		if (clientTypeIds!=null) for (int i=0;i<clientTypeIds.length;i++) {
-			final int nr=clientTypeIds[i];
-			if (nr>=0) {
-				/* Kundentyp zuweisen */
-				RunDataClient newClient=data.newClientsList[i];
-				newClient.changeType(nr,simData,id);
-				newClient.iconLast=newClient.icon;
-				newClient.icon=clientTypeIcons[i];
-
-				/* Logging */
-				if (simData.loggingActive) log(simData,Language.tr("Simulation.Log.Duplicate"),String.format(Language.tr("Simulation.Log.Duplicate.AssignInfo"),newClient.hashCode(),simData.runModel.clientTypes[newClient.typeLast],simData.runModel.clientTypes[nr],name));
+			for (int i=0;i<data.newClientsList.length;i++) if (data.newClientsList[i]!=null) {
+				if (sb.length()>0) sb.append(", ");
+				sb.append("id=");
+				sb.append(data.newClientsList[i].hashCode());
 			}
+			log(simData,Language.tr("Simulation.Log.Duplicate"),String.format(Language.tr("Simulation.Log.Duplicate.Info"),client.logInfo(simData),name,sb.toString()));
 		}
 
 		/* Kunden zu den nächsten Stationen leiten */

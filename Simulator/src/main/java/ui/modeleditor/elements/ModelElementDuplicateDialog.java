@@ -18,7 +18,6 @@ package ui.modeleditor.elements;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.io.Serializable;
-import java.util.List;
 
 import javax.swing.JComponent;
 import javax.swing.JPanel;
@@ -84,17 +83,21 @@ public class ModelElementDuplicateDialog extends ModelElementBaseDialog {
 	@Override
 	protected JComponent getContentPanel() {
 		final JPanel content=new JPanel(new BorderLayout());
-		final List<String> newClientTypeNames=(element instanceof ModelElementDuplicate)?((ModelElementDuplicate)element).getChangedClientTypes():null;
-		content.add(newClientTypes=new NewClientTypesPanel(newClientTypeNames,readOnly));
+		final ModelElementDuplicate duplicate=(ModelElementDuplicate)element;
+		content.add(newClientTypes=new NewClientTypesPanel(duplicate.getModel(),duplicate.getSurface(),duplicate.getChangedClientTypes(),duplicate.getConditions(),readOnly));
 		return content;
+	}
+
+	@Override
+	protected boolean checkData() {
+		return newClientTypes.checkData();
 	}
 
 	@Override
 	protected void storeData() {
 		super.storeData();
-
-		if (element instanceof ModelElementDuplicate) {
-			((ModelElementDuplicate)element).setChangedClientTypes(newClientTypes.getNewClientTypeNames());
-		}
+		final ModelElementDuplicate duplicate=(ModelElementDuplicate)element;
+		duplicate.setChangedClientTypes(newClientTypes.getNewClientTypeNames());
+		duplicate.setConditions(newClientTypes.getConditions());
 	}
 }

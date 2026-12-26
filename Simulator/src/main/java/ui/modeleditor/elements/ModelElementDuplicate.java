@@ -84,6 +84,11 @@ public class ModelElementDuplicate extends ModelElementBox implements ModelDataR
 	private List<String> newClientTypes=null;
 
 	/**
+	 * Liste mit optionalen Bedingungen für die Ausgänge (leere Strings stehen für "keine Bedingung")
+	 */
+	private List<String> conditions=null;
+
+	/**
 	 * Konstruktor der Klasse <code>ModelElementDuplicate</code>
 	 * @param model	Modell zu dem dieses Element gehören soll (kann später nicht mehr geändert werden)
 	 * @param surface	Zeichenfläche zu dem dieses Element gehören soll (kann später nicht mehr geändert werden)
@@ -157,16 +162,18 @@ public class ModelElementDuplicate extends ModelElementBox implements ModelDataR
 		if (!super.equalsModelElement(element)) return false;
 		if (!(element instanceof ModelElementDuplicate)) return false;
 
-		final List<ModelElementEdge> connectionsIn2=((ModelElementDuplicate)element).connectionsIn;
+		final ModelElementDuplicate other=(ModelElementDuplicate)element;
+
+		final List<ModelElementEdge> connectionsIn2=other.connectionsIn;
 		if (connectionsIn==null || connectionsIn2==null || connectionsIn.size()!=connectionsIn2.size()) return false;
 		for (int i=0;i<connectionsIn.size();i++) if (connectionsIn.get(i).getId()!=connectionsIn2.get(i).getId()) return false;
 
-		final List<ModelElementEdge> connectionsOut2=((ModelElementDuplicate)element).connectionsOut;
+		final List<ModelElementEdge> connectionsOut2=other.connectionsOut;
 		if (connectionsOut==null || connectionsOut2==null || connectionsOut.size()!=connectionsOut2.size()) return false;
 		for (int i=0;i<connectionsOut.size();i++) if (connectionsOut.get(i).getId()!=connectionsOut2.get(i).getId()) return false;
 
 		if (connectionsOut.size()>0) {
-			final List<String> newClientTypes2=((ModelElementDuplicate)element).newClientTypes;
+			final List<String> newClientTypes2=other.newClientTypes;
 			if (newClientTypes==null && newClientTypes2!=null) return false;
 			if (newClientTypes!=null && newClientTypes2==null) return false;
 			if (newClientTypes!=null && newClientTypes2!=null) {
@@ -176,6 +183,18 @@ public class ModelElementDuplicate extends ModelElementBox implements ModelDataR
 					if (newClientTypes.size()>i) name1=newClientTypes.get(i);
 					if (newClientTypes2.size()>i) name2=newClientTypes2.get(i);
 					if (!name1.equals(name2)) return false;
+				}
+			}
+			final List<String> conditions2=other.conditions;
+			if (conditions==null && conditions2!=null) return false;
+			if (conditions!=null && conditions2==null) return false;
+			if (conditions!=null && conditions2!=null) {
+				for (int i=0;i<connectionsOut.size();i++) {
+					String condition1="";
+					String condition2="";
+					if (conditions.size()>i) condition1=conditions.get(i);
+					if (conditions2.size()>i) condition2=conditions2.get(i);
+					if (!condition1.equals(condition2)) return false;
 				}
 			}
 		}
@@ -191,22 +210,24 @@ public class ModelElementDuplicate extends ModelElementBox implements ModelDataR
 	public void copyDataFrom(ModelElement element) {
 		super.copyDataFrom(element);
 		if (element instanceof ModelElementDuplicate) {
+			final ModelElementDuplicate copySource=(ModelElementDuplicate)element;
 
 			connectionsIn.clear();
-			final List<ModelElementEdge> connectionsIn2=((ModelElementDuplicate)element).connectionsIn;
+			final List<ModelElementEdge> connectionsIn2=copySource.connectionsIn;
 			if (connectionsIn2!=null) {
 				connectionsInIds=new ArrayList<>();
 				for (int i=0;i<connectionsIn2.size();i++) connectionsInIds.add(connectionsIn2.get(i).getId());
 			}
 
 			connectionsOut.clear();
-			final List<ModelElementEdge> connectionsOut2=((ModelElementDuplicate)element).connectionsOut;
+			final List<ModelElementEdge> connectionsOut2=copySource.connectionsOut;
 			if (connectionsOut2!=null) {
 				connectionsOutIds=new ArrayList<>();
 				for (int i=0;i<connectionsOut2.size();i++) connectionsOutIds.add(connectionsOut2.get(i).getId());
 			}
 
-			if (((ModelElementDuplicate)element).newClientTypes!=null) newClientTypes=new ArrayList<>(((ModelElementDuplicate)element).newClientTypes);
+			if (copySource.newClientTypes!=null) newClientTypes=new ArrayList<>(copySource.newClientTypes);
+			if (copySource.conditions!=null) conditions=new ArrayList<>(copySource.conditions);
 		}
 	}
 
@@ -254,6 +275,11 @@ public class ModelElementDuplicate extends ModelElementBox implements ModelDataR
 			while (newClientTypes.size()>connectionsOut.size()) newClientTypes.remove(newClientTypes.size()-1);
 			while (newClientTypes.size()<connectionsOut.size()) newClientTypes.add("");
 			updateEdgeLabel();
+		}
+
+		if (conditions!=null) {
+			while (conditions.size()>connectionsOut.size()) conditions.remove(conditions.size()-1);
+			while (conditions.size()<connectionsOut.size()) conditions.add("");
 		}
 	}
 
@@ -437,6 +463,7 @@ public class ModelElementDuplicate extends ModelElementBox implements ModelDataR
 			sub.setAttribute(Language.trPrimary("Surface.XML.Connection.Element"),""+element.getId());
 			sub.setAttribute(Language.trPrimary("Surface.XML.Connection.Type"),Language.trPrimary("Surface.XML.Connection.Type.Out"));
 			if (newClientTypes!=null && newClientTypes.size()>i && !newClientTypes.get(i).isBlank()) sub.setAttribute(Language.trPrimary("Surface.XML.Connection.NewClientType"),newClientTypes.get(i).trim());
+			if (conditions!=null && conditions.size()>i && !conditions.get(i).isBlank()) sub.setAttribute(Language.trPrimary("Surface.XML.Connection.Condition"),conditions.get(i).trim());
 		}
 	}
 
@@ -469,6 +496,12 @@ public class ModelElementDuplicate extends ModelElementBox implements ModelDataR
 					if (newClientTypes==null) newClientTypes=new ArrayList<>();
 					while (newClientTypes.size()<connectionsOutIds.size()-1) newClientTypes.add("");
 					newClientTypes.add(newClientType);
+				}
+				final String condition=Language.trAllAttribute("Surface.XML.Connection.Condition",node);
+				if (!condition.isBlank()) {
+					if (conditions==null) conditions=new ArrayList<>();
+					while (conditions.size()<connectionsOutIds.size()-1) conditions.add("");
+					conditions.add(condition);
 				}
 			}
 			return null;
@@ -564,6 +597,30 @@ public class ModelElementDuplicate extends ModelElementBox implements ModelDataR
 			if (changedClientTypes.get(i)==null) newClientTypes.add(""); else  newClientTypes.add(changedClientTypes.get(i).trim());
 		}
 		while (newClientTypes.size()<connectionsOut.size()) newClientTypes.add("");
+	}
+
+	/**
+	 * Liefert die Liste der Bedingungen, die bei Weiterleitung über die verschiedenen Ausgangskanten gelten sollen.
+	 * @return	Liste mit Bedingungen (Länge entspricht der Anzahl an Ausgangskanten; leere Strings stehen für "keine Bedingung"; Rückgabewert ist nie <code>null</code> und Einträge sind ebenfalls nie <code>null</code>)
+	 */
+	public List<String> getConditions() {
+		final List<String> result=new ArrayList<>();
+		if (conditions!=null) for (int i=0;i<Math.min(conditions.size(),connectionsOut.size());i++) result.add(conditions.get(i).trim());
+		while (result.size()<connectionsOut.size()) result.add("");
+		return result;
+	}
+
+	/**
+	 * Stellt die Bedingungen ein, die bei Weiterleitung über die verschiedenen Ausgangskanten gelten sollen.
+	 * @param changedConditions	Liste mit Bedingungen (leere Strings stehen für "keine Bedingung")
+	 */
+	public void setConditions(final List<String> changedConditions) {
+		if (conditions==null) conditions=new ArrayList<>();
+		conditions.clear();
+		if (changedConditions!=null) for (int i=0;i<Math.min(changedConditions.size(),connectionsOut.size());i++) {
+			if (changedConditions.get(i)==null) conditions.add(""); else  conditions.add(changedConditions.get(i).trim());
+		}
+		while (conditions.size()<connectionsOut.size()) conditions.add("");
 	}
 
 	/**
