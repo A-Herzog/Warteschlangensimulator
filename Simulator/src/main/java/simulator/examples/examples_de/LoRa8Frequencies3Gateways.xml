@@ -1,0 +1,823 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE Modell SYSTEM "https://a-herzog.github.io/Warteschlangensimulator/Simulator.dtd">
+<Modell xmlns="https://a-herzog.github.io" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://a-herzog.github.io https://a-herzog.github.io/Warteschlangensimulator/Simulator.xsd">
+  <!-- Diese Datei wurde mit Warteschlangensimulator erstellt. Download-Adresse: https://github.com/A-Herzog/Warteschlangensimulator -->
+  <ModellVersion>6.1.0</ModellVersion>
+  <ModellName>LoRa-Netzwerk mit 3 Gateways und 8 Sendefrequenzen</ModellName>
+  <ModellBeschreibung>Das Modell bildet ein LoRa-Funknetzwerk aus einer beliebig großen Anzahl an Sendern (definiert nur über deren
+Sendeabstände), 3 Empfangs-Gateways sowie jeweils 8 möglichen Sendefrequenzen ab.
+
+Die Aufteilung, welche Nodes von welchen Gateways empfangen werden können, ist im Fließbild festgelegt.
+Folgende Werte sind hingegen per Variable änderbar:
+- Anzahl an unabhängigen Frequenzen
+- Mittlere Sendeabstände (exponentiell verteilt)
+- Max. Anzahl Sendeversuchen pro Paket
+- Mittlere Sendedauer und Variationskoeffizient der Sendedauern (log-normalverteilt)
+- Minimaler und maximaler Abstand zwischen wiederholten Sendeversuchen (gleichverteilt)</ModellBeschreibung>
+  <ModellAutor>Alexander Herzog</ModellAutor>
+  <ModellKunden Aktiv="1">1000000</ModellKunden>
+  <ModellAufwaermphase>0.01</ModellAufwaermphase>
+  <ModellAbbruchzeit Aktiv="0">10:00:00:00</ModellAbbruchzeit>
+  <ModellElemente>
+    <ModellElementQuelle id="1">
+      <ModellElementName>Pakete</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="50" y="150"/>
+      <ModellElementVerbindung Element="48" Typ="Auslaufend"/>
+      <ModellElementAusdruck Zeitbasis="Sekunden">ExpDist(SendTimeE)</ModellElementAusdruck>
+      <ModellElementBatch Groesse="1"/>
+      <ModellElementVariablenzuweisung Variable="ClientData(1)">ClientNumber()</ModellElementVariablenzuweisung>
+      <ModellElementVariablenzuweisung Variable="ClientData(2)">randomIntRange(1;Frequencies)</ModellElementVariablenzuweisung>
+      <ModellElementVariablenzuweisung Variable="ClientData(3)">randomIntRange(1;3)</ModellElementVariablenzuweisung>
+    </ModellElementQuelle>
+    <ModellElementVerzweigen id="2">
+      <ModellElementName>Node</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="1000" y="245"/>
+      <ModellElementVerzweigungsmodus>Bedingung</ModellElementVerzweigungsmodus>
+      <ModellElementVerbindung Element="49" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="60" Typ="Einlaufend"/>
+      <ModellElementVerbindung Bedingung="ClientData(3)==1" Element="7" Typ="Auslaufend"/>
+      <ModellElementVerbindung Bedingung="ClientData(3)==2" Element="8" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="9" Typ="Auslaufend"/>
+    </ModellElementVerzweigen>
+    <ModellElementDuplizierenTeleportStart id="4">
+      <ModellElementGroesse h="30" w="30" x="1220" y="195"/>
+      <ModellElementVerbindung Element="7" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Gateway 1</ModellElementTeleportStartZuZiel>
+      <ModellElementTeleportStartZuZiel>Gateway 2</ModellElementTeleportStartZuZiel>
+    </ModellElementDuplizierenTeleportStart>
+    <ModellElementDuplizierenTeleportStart id="5">
+      <ModellElementGroesse h="30" w="30" x="1220" y="255"/>
+      <ModellElementVerbindung Element="8" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Gateway 1</ModellElementTeleportStartZuZiel>
+      <ModellElementTeleportStartZuZiel>Gateway 3</ModellElementTeleportStartZuZiel>
+    </ModellElementDuplizierenTeleportStart>
+    <ModellElementDuplizierenTeleportStart id="6">
+      <ModellElementGroesse h="30" w="30" x="1220" y="315"/>
+      <ModellElementVerbindung Element="9" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Gateway 2</ModellElementTeleportStartZuZiel>
+      <ModellElementTeleportStartZuZiel>Gateway 3</ModellElementTeleportStartZuZiel>
+    </ModellElementDuplizierenTeleportStart>
+    <ModellElementKante id="7">
+      <ModellElementName>Bedingung 1</ModellElementName>
+      <ModellElementVerbindung Element1="2" Element2="4" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="8">
+      <ModellElementName>Bedingung 2</ModellElementName>
+      <ModellElementVerbindung Element1="2" Element2="5" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="9">
+      <ModellElementName>Fall "sonst"</ModellElementName>
+      <ModellElementVerbindung Element1="2" Element2="6" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementTeleportZiel id="10">
+      <ModellElementName>Gateway 1</ModellElementName>
+      <ModellElementGroesse h="30" w="30" x="50" y="610"/>
+      <ModellElementVerbindung Element="12" Typ="Auslaufend"/>
+    </ModellElementTeleportZiel>
+    <ModellElementVerzoegerung id="11">
+      <ModellElementName>Gateway 1</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="300" y="600"/>
+      <ModellElementVerbindung Element="97" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="29" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="30" Typ="Auslaufend"/>
+      <ModellElementVerzoegerungKollisionClientDataIndex>2</ModellElementVerzoegerungKollisionClientDataIndex>
+      <ModellElementAusdruck Typ="Bedienzeit" Zeitbasis="Sekunden">LogNormalDist(TimeOnAirE;TimeOnAirE*TimeOnAirCV)</ModellElementAusdruck>
+    </ModellElementVerzoegerung>
+    <ModellElementTeleportZiel id="13">
+      <ModellElementName>Gateway 2</ModellElementName>
+      <ModellElementGroesse h="30" w="30" x="50" y="810"/>
+      <ModellElementVerbindung Element="98" Typ="Auslaufend"/>
+    </ModellElementTeleportZiel>
+    <ModellElementTeleportZiel id="14">
+      <ModellElementName>Gateway 3</ModellElementName>
+      <ModellElementGroesse h="30" w="30" x="50" y="1010"/>
+      <ModellElementVerbindung Element="100" Typ="Auslaufend"/>
+    </ModellElementTeleportZiel>
+    <ModellElementVerzoegerung id="15">
+      <ModellElementName>Gateway 2</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="300" y="800"/>
+      <ModellElementVerbindung Element="99" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="126" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="128" Typ="Auslaufend"/>
+      <ModellElementVerzoegerungKollisionClientDataIndex>2</ModellElementVerzoegerungKollisionClientDataIndex>
+      <ModellElementAusdruck Typ="Bedienzeit" Zeitbasis="Sekunden">LogNormalDist(TimeOnAirE;TimeOnAirE*TimeOnAirCV)</ModellElementAusdruck>
+    </ModellElementVerzoegerung>
+    <ModellElementVerzoegerung id="16">
+      <ModellElementName>Gateway 3</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="300" y="1000"/>
+      <ModellElementVerbindung Element="101" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="130" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="132" Typ="Auslaufend"/>
+      <ModellElementVerzoegerungKollisionClientDataIndex>2</ModellElementVerzoegerungKollisionClientDataIndex>
+      <ModellElementAusdruck Typ="Bedienzeit" Zeitbasis="Sekunden">LogNormalDist(TimeOnAirE;TimeOnAirE*TimeOnAirCV)</ModellElementAusdruck>
+    </ModellElementVerzoegerung>
+    <ModellElementVerzoegerung id="19">
+      <ModellElementName>Resend Delay</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="600" y="350"/>
+      <ModellElementVerbindung Element="83" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="57" Typ="Auslaufend"/>
+      <ModellElementAusdruck Typ="Bedienzeit" Zeitbasis="Sekunden">UniformDist(ResendDelayMin;ResendDelayMax)</ModellElementAusdruck>
+    </ModellElementVerzoegerung>
+    <ModellElementVariable id="20">
+      <ModellElementName>Repeat++</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="150" y="350"/>
+      <ModellElementVerbindung Element="31" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="41" Typ="Auslaufend"/>
+      <ModellElementVariablenzuweisung Variable="ClientData(4)">ClientData(4)+1</ModellElementVariablenzuweisung>
+    </ModellElementVariable>
+    <ModellElementText id="21">
+      <ModellElementGroesse h="19" w="40" x="1260" y="200"/>
+      <ModellElementTextzeile>&amp;rarr; 1+2</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="22">
+      <ModellElementGroesse h="19" w="40" x="1260" y="260"/>
+      <ModellElementTextzeile>&amp;rarr; 1+3</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="23">
+      <ModellElementGroesse h="19" w="40" x="1260" y="320"/>
+      <ModellElementTextzeile>&amp;rarr; 2+3</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementAnimationText id="24">
+      <ModellElementName>Anzahl an Frequenzen</ModellElementName>
+      <ModellElementGroesse h="30" w="95" x="250" y="220"/>
+      <ModellElementSchriftgrosse fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,195,195</ModellElementFarbe>
+      <ModellElementAnimationsmodus Art="Zahlenwert">Frequencies</ModellElementAnimationsmodus>
+    </ModellElementAnimationText>
+    <ModellElementTeleportZiel id="25">
+      <ModellElementName>Collision</ModellElementName>
+      <ModellElementGroesse h="30" w="30" x="50" y="360"/>
+      <ModellElementVerbindung Element="31" Typ="Auslaufend"/>
+    </ModellElementTeleportZiel>
+    <ModellElementTeleportStart id="26">
+      <ModellElementGroesse h="30" w="30" x="600" y="610"/>
+      <ModellElementVerbindung Element="124" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Success</ModellElementTeleportStartZuZiel>
+    </ModellElementTeleportStart>
+    <ModellElementTeleportZiel id="27">
+      <ModellElementName>Success</ModellElementName>
+      <ModellElementGroesse h="30" w="30" x="1400" y="160"/>
+      <ModellElementVerbindung Element="46" Typ="Auslaufend"/>
+    </ModellElementTeleportZiel>
+    <ModellElementTeleportStart id="28">
+      <ModellElementGroesse h="30" w="30" x="600" y="710"/>
+      <ModellElementVerbindung Element="125" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Collision</ModellElementTeleportStartZuZiel>
+    </ModellElementTeleportStart>
+    <ModellElementKante id="31">
+      <ModellElementVerbindung Element1="25" Element2="20" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementTeleportStart id="32">
+      <ModellElementGroesse h="30" w="30" x="601" y="810"/>
+      <ModellElementVerbindung Element="127" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Success</ModellElementTeleportStartZuZiel>
+    </ModellElementTeleportStart>
+    <ModellElementTeleportStart id="33">
+      <ModellElementGroesse h="30" w="30" x="600" y="910"/>
+      <ModellElementVerbindung Element="129" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Collision</ModellElementTeleportStartZuZiel>
+    </ModellElementTeleportStart>
+    <ModellElementTeleportStart id="36">
+      <ModellElementGroesse h="30" w="30" x="600" y="1010"/>
+      <ModellElementVerbindung Element="131" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Success</ModellElementTeleportStartZuZiel>
+    </ModellElementTeleportStart>
+    <ModellElementTeleportStart id="37">
+      <ModellElementGroesse h="30" w="30" x="600" y="1110"/>
+      <ModellElementVerbindung Element="133" Typ="Einlaufend"/>
+      <ModellElementTeleportStartZuZiel>Collision</ModellElementTeleportStartZuZiel>
+    </ModellElementTeleportStart>
+    <ModellElementVerzweigen id="40">
+      <ModellElementName>Repeat=&gt;Max</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="300" y="350"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerzweigungsmodus>Bedingung</ModellElementVerzweigungsmodus>
+      <ModellElementVerbindung Element="41" Typ="Einlaufend"/>
+      <ModellElementVerbindung Bedingung="ClientData(4)=&gt;MaxRepeat" Element="43" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="56" Typ="Auslaufend"/>
+    </ModellElementVerzweigen>
+    <ModellElementKante id="41">
+      <ModellElementVerbindung Element1="20" Element2="40" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementEnde id="42">
+      <ModellElementGroesse h="50" w="100" x="300" y="450"/>
+      <ModellElementVerbindung Element="43" Typ="Einlaufend"/>
+    </ModellElementEnde>
+    <ModellElementKante id="43">
+      <ModellElementName>Bedingung 1</ModellElementName>
+      <ModellElementVerbindung Element1="40" Element2="42" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementVerzweigen id="44">
+      <ModellElementName>Data success?</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="750" y="350"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerzweigungsmodus>Bedingung</ModellElementVerzweigungsmodus>
+      <ModellElementVerbindung Element="57" Typ="Einlaufend"/>
+      <ModellElementVerbindung Bedingung="DropDuplicatesValue(45;ClientData(1))==1" Element="59" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="60" Typ="Auslaufend"/>
+    </ModellElementVerzweigen>
+    <ModellElementDuplikateAusleiten id="45">
+      <ModellElementGroesse h="50" w="100" x="1650" y="150"/>
+      <ModellElementVerbindung Element="50" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="52" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="54" Typ="Auslaufend"/>
+      <ModellElementDuplikateAusleitenKundenDatenIndex>1</ModellElementDuplikateAusleitenKundenDatenIndex>
+      <ModellElementDuplikateAusleitenSpeicherzeit Zeiteinheit="Tage">1</ModellElementDuplikateAusleitenSpeicherzeit>
+    </ModellElementDuplikateAusleiten>
+    <ModellElementZaehler id="47">
+      <ModellElementName>Pakete empfangen</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="1500" y="150"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="46" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="50" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>NoGroup</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementZaehler id="3">
+      <ModellElementName>Daten gesendet</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="750" y="150"/>
+      <ModellElementVerbindung Element="67" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="49" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>NoGroup</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementKante id="49">
+      <ModellElementVerbindung Element1="3" Element2="2" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="46">
+      <ModellElementVerbindung Element1="27" Element2="47" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="50">
+      <ModellElementVerbindung Element1="47" Element2="45" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementZaehler id="51">
+      <ModellElementName>Daten empfangen</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="1800" y="100"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="52" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="55" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>NoGroup</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementKante id="52">
+      <ModellElementVerbindung Element1="45" Element2="51" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementEnde id="53">
+      <ModellElementGroesse h="50" w="100" x="1800" y="200"/>
+      <ModellElementVerbindung Element="54" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="55" Typ="Einlaufend"/>
+    </ModellElementEnde>
+    <ModellElementKante id="54">
+      <ModellElementName>Duplikate</ModellElementName>
+      <ModellElementVerbindung Element1="45" Element2="53" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="55">
+      <ModellElementVerbindung Element1="51" Element2="53" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="57">
+      <ModellElementVerbindung Element1="19" Element2="44" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementEnde id="58">
+      <ModellElementGroesse h="50" w="100" x="750" y="450"/>
+      <ModellElementVerbindung Element="59" Typ="Einlaufend"/>
+    </ModellElementEnde>
+    <ModellElementKante id="59">
+      <ModellElementName>Bedingung 1</ModellElementName>
+      <ModellElementVerbindung Element1="44" Element2="58" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="60">
+      <ModellElementName>Fall "sonst"</ModellElementName>
+      <ModellElementVerbindung Element1="44" Element2="2" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementText id="61">
+      <ModellElementGroesse h="21" w="262" x="50" y="100"/>
+      <ModellElementTextzeile>**Paketquelle** (Poisson-Ankunftstrom)</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Markdown="1" Symbole="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="62">
+      <ModellElementGroesse h="21" w="358" x="50" y="300"/>
+      <ModellElementTextzeile>**Sendewiederholungen** (gleichverteilte Abstände)</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Markdown="1" Symbole="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="63">
+      <ModellElementGroesse h="63" w="203" x="1000" y="150"/>
+      <ModellElementTextzeile>In Abhängigkeit vom Node</ModellElementTextzeile>
+      <ModellElementTextzeile>parallel zu verschiedenen</ModellElementTextzeile>
+      <ModellElementTextzeile>Gateways schicken</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="64">
+      <ModellElementGroesse h="21" w="308" x="50" y="550"/>
+      <ModellElementTextzeile>**Gateway 1** (log-normalverteilte Zeitdauern)</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Markdown="1" Symbole="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="65">
+      <ModellElementGroesse h="21" w="138" x="1400" y="100"/>
+      <ModellElementTextzeile>Erfassung Erfolge</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementUntermodell id="66">
+      <ModellElementName>Icon by Freq.</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="400" y="150"/>
+      <ModellElementUntermodellVerbindungen auslaufend="1" einlaufend="1"/>
+      <ModellElementVerbindung Element="48" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="67" Typ="Auslaufend"/>
+      <ModellElemente>
+        <ModellElementUntermodellEingang id="68">
+          <ModellElementName>Von id=1</ModellElementName>
+          <ModellElementGroesse h="50" w="100" x="50" y="400"/>
+          <ModellElementVerbindung Element="71" Typ="Auslaufend"/>
+        </ModellElementUntermodellEingang>
+        <ModellElementUntermodellAusgang id="69">
+          <ModellElementName>Zu id=3</ModellElementName>
+          <ModellElementGroesse h="50" w="100" x="1000" y="400"/>
+          <ModellElementVerbindung Element="78" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="79" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="80" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="114" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="115" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="116" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="117" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="118" Typ="Einlaufend"/>
+        </ModellElementUntermodellAusgang>
+        <ModellElementVerzweigen id="70">
+          <ModellElementGroesse h="50" w="100" x="200" y="400"/>
+          <ModellElementVerzweigungsmodus>Bedingung</ModellElementVerzweigungsmodus>
+          <ModellElementVerbindung Element="71" Typ="Einlaufend"/>
+          <ModellElementVerbindung Bedingung="ClientData(2)==1" Element="75" Typ="Auslaufend"/>
+          <ModellElementVerbindung Bedingung="ClientData(2)==2" Element="76" Typ="Auslaufend"/>
+          <ModellElementVerbindung Bedingung="ClientData(2)==3" Element="77" Typ="Auslaufend"/>
+          <ModellElementVerbindung Bedingung="ClientData(2)==4" Element="109" Typ="Auslaufend"/>
+          <ModellElementVerbindung Bedingung="ClientData(2)==5" Element="110" Typ="Auslaufend"/>
+          <ModellElementVerbindung Bedingung="ClientData(2)==6" Element="111" Typ="Auslaufend"/>
+          <ModellElementVerbindung Bedingung="ClientData(2)==7" Element="112" Typ="Auslaufend"/>
+          <ModellElementVerbindung Element="113" Typ="Auslaufend"/>
+        </ModellElementVerzweigen>
+        <ModellElementKante id="71">
+          <ModellElementVerbindung Element1="68" Element2="70" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementIcon id="72">
+          <ModellElementGroesse h="50" w="100" x="600" y="50"/>
+          <ModellElementVerbindung Element="75" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="79" Typ="Auslaufend"/>
+          <ModellElementIconName>folder-blue</ModellElementIconName>
+        </ModellElementIcon>
+        <ModellElementIcon id="73">
+          <ModellElementGroesse h="50" w="100" x="600" y="150"/>
+          <ModellElementVerbindung Element="76" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="80" Typ="Auslaufend"/>
+          <ModellElementIconName>folder-green</ModellElementIconName>
+        </ModellElementIcon>
+        <ModellElementIcon id="74">
+          <ModellElementGroesse h="50" w="100" x="600" y="250"/>
+          <ModellElementVerbindung Element="77" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="78" Typ="Auslaufend"/>
+          <ModellElementIconName>folder-purple</ModellElementIconName>
+        </ModellElementIcon>
+        <ModellElementKante id="75">
+          <ModellElementName>Bedingung 1</ModellElementName>
+          <ModellElementVerbindung Element1="70" Element2="72" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="76">
+          <ModellElementName>Bedingung 2</ModellElementName>
+          <ModellElementVerbindung Element1="70" Element2="73" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="77">
+          <ModellElementName>Bedingung 3</ModellElementName>
+          <ModellElementVerbindung Element1="70" Element2="74" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="78">
+          <ModellElementVerbindung Element1="74" Element2="69" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="79">
+          <ModellElementVerbindung Element1="72" Element2="69" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="80">
+          <ModellElementVerbindung Element1="73" Element2="69" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementIcon id="104">
+          <ModellElementGroesse h="50" w="100" x="600" y="350"/>
+          <ModellElementVerbindung Element="109" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="114" Typ="Auslaufend"/>
+          <ModellElementIconName>folder-orange</ModellElementIconName>
+        </ModellElementIcon>
+        <ModellElementIcon id="105">
+          <ModellElementGroesse h="50" w="100" x="600" y="450"/>
+          <ModellElementVerbindung Element="110" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="115" Typ="Auslaufend"/>
+          <ModellElementIconName>folder-pink</ModellElementIconName>
+        </ModellElementIcon>
+        <ModellElementIcon id="106">
+          <ModellElementGroesse h="50" w="100" x="600" y="555"/>
+          <ModellElementVerbindung Element="111" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="116" Typ="Auslaufend"/>
+          <ModellElementIconName>folder-red</ModellElementIconName>
+        </ModellElementIcon>
+        <ModellElementIcon id="107">
+          <ModellElementGroesse h="50" w="100" x="600" y="650"/>
+          <ModellElementVerbindung Element="112" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="117" Typ="Auslaufend"/>
+          <ModellElementIconName>folder</ModellElementIconName>
+        </ModellElementIcon>
+        <ModellElementIcon id="108">
+          <ModellElementGroesse h="50" w="100" x="600" y="745"/>
+          <ModellElementVerbindung Element="113" Typ="Einlaufend"/>
+          <ModellElementVerbindung Element="118" Typ="Auslaufend"/>
+          <ModellElementIconName>emoticon_smile</ModellElementIconName>
+        </ModellElementIcon>
+        <ModellElementKante id="109">
+          <ModellElementName>Bedingung 4</ModellElementName>
+          <ModellElementVerbindung Element1="70" Element2="104" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="110">
+          <ModellElementName>Bedingung 5</ModellElementName>
+          <ModellElementVerbindung Element1="70" Element2="105" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="111">
+          <ModellElementName>Bedingung 6</ModellElementName>
+          <ModellElementVerbindung Element1="70" Element2="106" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="112">
+          <ModellElementName>Bedingung 7</ModellElementName>
+          <ModellElementVerbindung Element1="70" Element2="107" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="113">
+          <ModellElementName>Fall "sonst"</ModellElementName>
+          <ModellElementVerbindung Element1="70" Element2="108" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="114">
+          <ModellElementVerbindung Element1="104" Element2="69" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="115">
+          <ModellElementVerbindung Element1="105" Element2="69" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="116">
+          <ModellElementVerbindung Element1="106" Element2="69" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="117">
+          <ModellElementVerbindung Element1="107" Element2="69" Typ="Kante"/>
+        </ModellElementKante>
+        <ModellElementKante id="118">
+          <ModellElementVerbindung Element1="108" Element2="69" Typ="Kante"/>
+        </ModellElementKante>
+      </ModellElemente>
+    </ModellElementUntermodell>
+    <ModellElementKante id="48">
+      <ModellElementName>Ankünfte (Pakete)</ModellElementName>
+      <ModellElementVerbindung Element1="1" Element2="66" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="67">
+      <ModellElementName>Ausgang 1</ModellElementName>
+      <ModellElementVerbindung Element1="66" Element2="3" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementAnimationText id="81">
+      <ModellElementName>Mittlere Sendezeit</ModellElementName>
+      <ModellElementGroesse h="30" w="106" x="50" y="1070"/>
+      <ModellElementSchriftgrosse fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,195,195</ModellElementFarbe>
+      <ModellElementAnimationsmodus Art="Zahlenwert">TimeOnAirE</ModellElementAnimationsmodus>
+      <ModellElementAnimationTextZusatz Posttext=" Sek." Symbole="1"/>
+    </ModellElementAnimationText>
+    <ModellElementDuplikateAusleiten id="82">
+      <ModellElementName>Multi collision?</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="450" y="350"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="56" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="83" Typ="Auslaufend"/>
+      <ModellElementVerbindung Element="85" Typ="Auslaufend"/>
+      <ModellElementDuplikateAusleitenKundenDatenIndex>1</ModellElementDuplikateAusleitenKundenDatenIndex>
+      <ModellElementDuplikateAusleitenSpeicherzeit Zeiteinheit="Sekunden">5</ModellElementDuplikateAusleitenSpeicherzeit>
+    </ModellElementDuplikateAusleiten>
+    <ModellElementKante id="56">
+      <ModellElementName>Fall "sonst"</ModellElementName>
+      <ModellElementVerbindung Element1="40" Element2="82" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="83">
+      <ModellElementVerbindung Element1="82" Element2="19" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementEnde id="84">
+      <ModellElementGroesse h="50" w="100" x="450" y="450"/>
+      <ModellElementVerbindung Element="85" Typ="Einlaufend"/>
+    </ModellElementEnde>
+    <ModellElementKante id="85">
+      <ModellElementName>Duplikate</ModellElementName>
+      <ModellElementVerbindung Element1="82" Element2="84" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementAnimationTortenDiagramm id="86">
+      <ModellElementGroesse h="100" w="100" x="1651" y="303"/>
+      <ModellElementLinienBreite>0</ModellElementLinienBreite>
+      <ModellElementLinienFarbe>0,0,0</ModellElementLinienFarbe>
+      <ModellElementSegmentBeschriftung>GrosseSegmente</ModellElementSegmentBeschriftung>
+      <ModellElementSegmentDarstellung>Ringsegment</ModellElementSegmentDarstellung>
+      <ModellElementDiagrammElement Segmentfarbe="0,180,0">Counter(51)/Counter(3)</ModellElementDiagrammElement>
+      <ModellElementDiagrammElement Segmentfarbe="255,0,0">1-Counter(51)/Counter(3)</ModellElementDiagrammElement>
+    </ModellElementAnimationTortenDiagramm>
+    <ModellElementText id="87">
+      <ModellElementGroesse h="21" w="255" x="1651" y="283"/>
+      <ModellElementTextzeile>Erfolgreiche Datenübertragungen</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementAnimationText id="88">
+      <ModellElementName>Mittlerer Abstand zwischen zwei Sendestarts</ModellElementName>
+      <ModellElementGroesse h="30" w="185" x="50" y="220"/>
+      <ModellElementSchriftgrosse fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,180,0</ModellElementFarbe>
+      <ModellElementAnimationsmodus Art="Zahlenwert">SendTimeE</ModellElementAnimationsmodus>
+      <ModellElementAnimationTextZusatz Posttext=" Sek." Symbole="1"/>
+    </ModellElementAnimationText>
+    <ModellElementAnimationText id="89">
+      <ModellElementName>Maximalanzahl an Sendeversuchen</ModellElementName>
+      <ModellElementGroesse h="30" w="148" x="150" y="420"/>
+      <ModellElementSchriftgrosse fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>255,165,0</ModellElementFarbe>
+      <ModellElementAnimationsmodus Art="Zahlenwert">MaxRepeat</ModellElementAnimationsmodus>
+    </ModellElementAnimationText>
+    <ModellElementAnimationTortenDiagramm id="90">
+      <ModellElementGroesse h="100" w="100" x="1400" y="300"/>
+      <ModellElementLinienBreite>0</ModellElementLinienBreite>
+      <ModellElementLinienFarbe>0,0,0</ModellElementLinienFarbe>
+      <ModellElementSegmentBeschriftung>GrosseSegmente</ModellElementSegmentBeschriftung>
+      <ModellElementSegmentDarstellung>Ringsegment</ModellElementSegmentDarstellung>
+      <ModellElementDiagrammElement Segmentfarbe="0,180,0">Counter(47)/(Counter(96)+Counter(17)+Counter(18))</ModellElementDiagrammElement>
+      <ModellElementDiagrammElement Segmentfarbe="255,0,0">1-Counter(47)/(Counter(96)+Counter(17)+Counter(18))</ModellElementDiagrammElement>
+    </ModellElementAnimationTortenDiagramm>
+    <ModellElementText id="91">
+      <ModellElementGroesse h="21" w="149" x="1400" y="280"/>
+      <ModellElementTextzeile>Erfolgreiche Pakete</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementAnimationText id="92">
+      <ModellElementName>Minimaler Wiederholabstand</ModellElementName>
+      <ModellElementGroesse h="30" w="119" x="600" y="420"/>
+      <ModellElementSchriftgrosse fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,195,195</ModellElementFarbe>
+      <ModellElementAnimationsmodus Art="Zahlenwert">ResendDelayMin</ModellElementAnimationsmodus>
+      <ModellElementAnimationTextZusatz Posttext=" Sek." Symbole="1"/>
+    </ModellElementAnimationText>
+    <ModellElementText id="93">
+      <ModellElementGroesse h="60" w="203" x="455" y="280"/>
+      <ModellElementTextzeile>Wenn ein Paket bei mehreren Gateways</ModellElementTextzeile>
+      <ModellElementTextzeile>kollidiert ist, dennoch nur einmal neu</ModellElementTextzeile>
+      <ModellElementTextzeile>senden (welches dann wieder an mehrere</ModellElementTextzeile>
+      <ModellElementTextzeile>Gateways geht).</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1">11</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="94">
+      <ModellElementGroesse h="60" w="85" x="750" y="280"/>
+      <ModellElementTextzeile>Wurde das Paket</ModellElementTextzeile>
+      <ModellElementTextzeile>mittlerweile von</ModellElementTextzeile>
+      <ModellElementTextzeile>id=45 erfolgreich</ModellElementTextzeile>
+      <ModellElementTextzeile>empfangen?</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1">11</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementZaehler id="96">
+      <ModellElementName>Paket gesendet 1</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="150" y="600"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="12" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="97" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>Gateway</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementKante id="12">
+      <ModellElementVerbindung Element1="10" Element2="96" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="97">
+      <ModellElementVerbindung Element1="96" Element2="11" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementZaehler id="17">
+      <ModellElementName>Paket gesendet 2</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="150" y="800"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="98" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="99" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>Gateway</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementZaehler id="18">
+      <ModellElementName>Paket gesendet 3</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="150" y="1000"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="100" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="101" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>Gateway</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementKante id="98">
+      <ModellElementVerbindung Element1="13" Element2="17" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="99">
+      <ModellElementVerbindung Element1="17" Element2="15" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="100">
+      <ModellElementVerbindung Element1="14" Element2="18" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="101">
+      <ModellElementVerbindung Element1="18" Element2="16" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementAnimationText id="102">
+      <ModellElementName>Variationskoeffizient der Sendezeiten</ModellElementName>
+      <ModellElementGroesse h="30" w="155" x="50" y="1120"/>
+      <ModellElementSchriftgrosse fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,195,195</ModellElementFarbe>
+      <ModellElementAnimationsmodus Art="Zahlenwert" Nachkommastellen="2">TimeOnAirCV</ModellElementAnimationsmodus>
+    </ModellElementAnimationText>
+    <ModellElementAnimationText id="103">
+      <ModellElementName>Maximaler Wiederholabstand</ModellElementName>
+      <ModellElementGroesse h="30" w="121" x="600" y="470"/>
+      <ModellElementSchriftgrosse fett="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,195,195</ModellElementFarbe>
+      <ModellElementAnimationsmodus Art="Zahlenwert">ResendDelayMax</ModellElementAnimationsmodus>
+      <ModellElementAnimationTextZusatz Posttext=" Sek." Symbole="1"/>
+    </ModellElementAnimationText>
+    <ModellElementAnimationTortenDiagramm id="119">
+      <ModellElementGroesse h="100" w="100" x="750" y="625"/>
+      <ModellElementLinienBreite>0</ModellElementLinienBreite>
+      <ModellElementLinienFarbe>0,0,0</ModellElementLinienFarbe>
+      <ModellElementSegmentBeschriftung>GrosseSegmente</ModellElementSegmentBeschriftung>
+      <ModellElementSegmentDarstellung>Ringsegment</ModellElementSegmentDarstellung>
+      <ModellElementDiagrammElement Segmentfarbe="0,180,0">Part(122)</ModellElementDiagrammElement>
+      <ModellElementDiagrammElement Segmentfarbe="255,0,0">Part(123)</ModellElementDiagrammElement>
+    </ModellElementAnimationTortenDiagramm>
+    <ModellElementAnimationTortenDiagramm id="120">
+      <ModellElementGroesse h="100" w="100" x="750" y="825"/>
+      <ModellElementLinienBreite>0</ModellElementLinienBreite>
+      <ModellElementLinienFarbe>0,0,0</ModellElementLinienFarbe>
+      <ModellElementSegmentBeschriftung>GrosseSegmente</ModellElementSegmentBeschriftung>
+      <ModellElementSegmentDarstellung>Ringsegment</ModellElementSegmentDarstellung>
+      <ModellElementDiagrammElement Segmentfarbe="0,180,0">Part(34)</ModellElementDiagrammElement>
+      <ModellElementDiagrammElement Segmentfarbe="255,0,0">Part(35)</ModellElementDiagrammElement>
+    </ModellElementAnimationTortenDiagramm>
+    <ModellElementAnimationTortenDiagramm id="121">
+      <ModellElementGroesse h="100" w="100" x="750" y="1025"/>
+      <ModellElementLinienBreite>0</ModellElementLinienBreite>
+      <ModellElementLinienFarbe>0,0,0</ModellElementLinienFarbe>
+      <ModellElementSegmentBeschriftung>GrosseSegmente</ModellElementSegmentBeschriftung>
+      <ModellElementSegmentDarstellung>Ringsegment</ModellElementSegmentDarstellung>
+      <ModellElementDiagrammElement Segmentfarbe="0,180,0">Part(38)</ModellElementDiagrammElement>
+      <ModellElementDiagrammElement Segmentfarbe="255,0,0">Part(39)</ModellElementDiagrammElement>
+    </ModellElementAnimationTortenDiagramm>
+    <ModellElementZaehler id="122">
+      <ModellElementName>Paket Erfolg 1</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="450" y="600"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="29" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="124" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>Gateway 1</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementZaehler id="123">
+      <ModellElementName>Paket Kollision 1</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="450" y="700"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="30" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="125" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>Gateway 1</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementKante id="29">
+      <ModellElementVerbindung Element1="11" Element2="122" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="30">
+      <ModellElementName>Kollision</ModellElementName>
+      <ModellElementVerbindung Element1="11" Element2="123" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="124">
+      <ModellElementVerbindung Element1="122" Element2="26" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="125">
+      <ModellElementVerbindung Element1="123" Element2="28" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementZaehler id="34">
+      <ModellElementName>Paket Erfolg 2</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="450" y="800"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="126" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="127" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>Gateway 2</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementZaehler id="35">
+      <ModellElementName>Paket Kollision 2</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="450" y="900"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="128" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="129" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>Gateway 2</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementKante id="126">
+      <ModellElementVerbindung Element1="15" Element2="34" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="127">
+      <ModellElementVerbindung Element1="34" Element2="32" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="128">
+      <ModellElementName>Kollision</ModellElementName>
+      <ModellElementVerbindung Element1="15" Element2="35" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="129">
+      <ModellElementVerbindung Element1="35" Element2="33" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementZaehler id="38">
+      <ModellElementName>Paket Erfolg 3</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="450" y="1000"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="130" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="131" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>Gateway 3</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementZaehler id="39">
+      <ModellElementName>Paket Kollision 3</ModellElementName>
+      <ModellElementGroesse h="50" w="100" x="450" y="1100"/>
+      <ModellElementBoxSchriftGross Groesse="11" Schriftart="Dialog" fett="1"/>
+      <ModellElementVerbindung Element="132" Typ="Einlaufend"/>
+      <ModellElementVerbindung Element="133" Typ="Auslaufend"/>
+      <ModellElementZaehlerGruppe>Gateway 3</ModellElementZaehlerGruppe>
+    </ModellElementZaehler>
+    <ModellElementKante id="130">
+      <ModellElementVerbindung Element1="16" Element2="38" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="131">
+      <ModellElementVerbindung Element1="38" Element2="36" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="132">
+      <ModellElementName>Kollision</ModellElementName>
+      <ModellElementVerbindung Element1="16" Element2="39" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementKante id="133">
+      <ModellElementVerbindung Element1="39" Element2="37" Typ="Kante"/>
+    </ModellElementKante>
+    <ModellElementText id="134">
+      <ModellElementGroesse h="21" w="308" x="50" y="750"/>
+      <ModellElementTextzeile>**Gateway 2** (log-normalverteilte Zeitdauern)</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Markdown="1" Symbole="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="135">
+      <ModellElementGroesse h="21" w="308" x="50" y="950"/>
+      <ModellElementTextzeile>**Gateway 3** (log-normalverteilte Zeitdauern)</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Markdown="1" Symbole="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="136">
+      <ModellElementGroesse h="21" w="255" x="750" y="600"/>
+      <ModellElementTextzeile>Erfolgreiche Pakete an Gateway 1</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="137">
+      <ModellElementGroesse h="21" w="255" x="750" y="800"/>
+      <ModellElementTextzeile>Erfolgreiche Pakete an Gateway 2</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="138">
+      <ModellElementGroesse h="21" w="255" x="750" y="1000"/>
+      <ModellElementTextzeile>Erfolgreiche Pakete an Gateway 3</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1" fett="1">16</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementAnimationText id="139">
+      <ModellElementName>Rechnerische Auslastung des Mediums</ModellElementName>
+      <ModellElementGroesse h="30" w="165" x="1100" y="400"/>
+      <ModellElementSchriftgrosse>14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>210,0,210</ModellElementFarbe>
+      <ModellElementAnimationsmodus Art="Prozentwert">TimeOnAirE/SendTimeE*2/3/Frequencies</ModellElementAnimationsmodus>
+      <ModellElementAnimationTextZusatz Pretext="&amp;rho;=" Symbole="1"/>
+    </ModellElementAnimationText>
+    <ModellElementText id="140">
+      <ModellElementGroesse h="19" w="178" x="1100" y="430"/>
+      <ModellElementTextzeile>&amp;rho;=E[S]/E[I]*2/3/#Frequenzen</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Symbole="1">14</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+    <ModellElementText id="141">
+      <ModellElementGroesse h="23" w="483" x="50" y="50"/>
+      <ModellElementTextzeile>LoRa-Netzwerk mit 3 Gateways und 8 Sendefrequenzen</ModellElementTextzeile>
+      <ModellElementSchriftgrosse Markdown="1" Symbole="1" fett="1">18</ModellElementSchriftgrosse>
+      <ModellElementFarbe>0,0,0</ModellElementFarbe>
+    </ModellElementText>
+  </ModellElemente>
+  <Ressourcen UntergeordnetePrioritaet="Zufaellig"/>
+  <KundentypenDaten>
+    <KundenDaten Icon="icon_package" Name="Kunden"/>
+    <KundenDaten Icon="icon_package" Name="Pakete"/>
+  </KundentypenDaten>
+  <InitialeVariable Name="SendTimeE">0,8</InitialeVariable>
+  <InitialeVariable Name="Frequencies">8</InitialeVariable>
+  <InitialeVariable Name="TimeOnAirE">2</InitialeVariable>
+  <InitialeVariable Name="TimeOnAirCV">0,01</InitialeVariable>
+  <InitialeVariable Name="MaxRepeat">3</InitialeVariable>
+  <InitialeVariable Name="ResendDelayMin">10</InitialeVariable>
+  <InitialeVariable Name="ResendDelayMax">20</InitialeVariable>
+  <ModellKantenNormal Breite="1" Farbe="0,0,0" Typ="0"/>
+  <ModellKantenSelektiert Breite="1" Typ="0"/>
+  <ModellElementVerbindungsdarstellungsart>Abgerundet abgewinkelt</ModellElementVerbindungsdarstellungsart>
+  <ModellElementVerbindungspfeil>Mittel</ModellElementVerbindungspfeil>
+</Modell>

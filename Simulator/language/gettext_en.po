@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 00:28+0100\n"
+"POT-Creation-Date: 2026-12-26 00:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6014,6 +6014,9 @@ msgstr "Law of large numbers"
 
 msgid "Examples.LimitedNumberOfClientsAtAStation"
 msgstr "Limited number of clients at a station"
+
+msgid "Examples.LoRa"
+msgstr "LoRa wireless network with 3 gateways and 8 transmission frequencies"
 
 msgid "Examples.LoadBalancer"
 msgstr "Load balancing strategies"

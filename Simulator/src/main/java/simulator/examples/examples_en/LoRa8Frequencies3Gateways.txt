@@ -1,0 +1,1 @@
+The model represents a LoRa wireless network consisting of any number of transmitters (defined solely by their transmission intervals), 3 receiving gateways, and 8 possible transmission frequencies each.

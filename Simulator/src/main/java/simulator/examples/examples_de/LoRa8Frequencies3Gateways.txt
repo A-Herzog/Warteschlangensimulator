@@ -1,0 +1,1 @@
+Das Modell bildet ein LoRa-Funknetzwerk aus einer beliebig großen Anzahl an Sendern (definiert nur über deren Sendeabstände), 3 Empfangs-Gateways sowie jeweils 8 möglichen Sendefrequenzen ab.

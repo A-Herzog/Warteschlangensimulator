@@ -291,6 +291,7 @@ public class EditModelExamples {
 		addExample(Language.trAll("Examples.Baustellenampel"),"Baustellenampel",ExampleType.TYPE_REAL_MODELS);
 		addExample(Language.trAll("Examples.EmergencyDepartment"),"EmergencyDepartment",ExampleType.TYPE_REAL_MODELS);
 		addExample(Language.trAll("Examples.MultiStageProduction"),"MultiStageProduction",ExampleType.TYPE_REAL_MODELS);
+		addExample(Language.trAll("Examples.LoRa"),"LoRa8Frequencies3Gateways",ExampleType.TYPE_REAL_MODELS);
 
 		/* Beispiele, die bestimmte Modellierungseigenschaften verdeutlichen */
 		addExample(Language.trAll("Examples.ClientTypePriorities"),"Kundentypen",ExampleType.TYPE_PROPERTIES,ExampleKeyWord.PRIORITIES);
