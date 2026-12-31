@@ -20,6 +20,7 @@ import simulator.coreelements.RunElementData;
 import simulator.runmodel.RunDataClient;
 import simulator.runmodel.SimulationData;
 import simulator.simparser.ExpressionCalc;
+import simulator.simparser.ExpressionMultiEval;
 
 /**
  * Laufzeitdaten eines <code>RunElementSplit</code>-Laufzeit-Objekts
@@ -32,6 +33,8 @@ public class RunElementSplitData extends RunElementData {
 	public final RunElementSourceRecord.SourceSetExpressions[] setData;
 	/** Ausdrücke zur Berechnung der Batch-Größen (kann <code>null</code> sein) */
 	public final ExpressionCalc[] batchSizes;
+	/** Zusätzliche Ankunftsbedingungen für die neuen Kunden (kann <code>null</code> sein) */
+	public final ExpressionMultiEval[] additionalArrivalConditions;
 
 	/**
 	 * Cache für das Array zum Übertragen der Kundendaten
@@ -51,19 +54,27 @@ public class RunElementSplitData extends RunElementData {
 	 * @param variableNames	Liste der global verfügbaren Variablennamen
 	 * @param setData	Ausdrücke für Zuweisungen von Zahlen-Eigenschaften zu neuen Kunden
 	 * @param batchSizes	Ausdrücke zur Berechnung der Batch-Größen (kann <code>null</code> sein)
+	 * @param additionalArrivalConditions	Zusätzliche Ankunftsbedingungen für die neuen Kunden (kann <code>null</code> sein)
 	 * @param simData	Simulationsdatenobjekt
 	 */
-	public RunElementSplitData(final RunElement station, final String[] variableNames, final RunElementSourceRecord.SourceSetExpressions[] setData, final String[] batchSizes, final SimulationData simData) {
+	public RunElementSplitData(final RunElement station, final String[] variableNames, final RunElementSourceRecord.SourceSetExpressions[] setData, final String[] batchSizes, final String[] additionalArrivalConditions, final SimulationData simData) {
 		super(station,simData);
 
 		this.setData=setData;
 
 		this.batchSizes=new ExpressionCalc[batchSizes.length];
-		for (int i=0;i<batchSizes.length;i++) if (batchSizes[i]==null) {
+		if (batchSizes!=null) for (int i=0;i<batchSizes.length;i++) if (batchSizes[i]==null) {
 			this.batchSizes[i]=null;
 		} else {
 			this.batchSizes[i]=new ExpressionCalc(variableNames,simData.runModel.modelUserFunctions);
 			this.batchSizes[i].parse(batchSizes[i]);
+		}
+		this.additionalArrivalConditions=new ExpressionMultiEval[additionalArrivalConditions.length];
+		if (additionalArrivalConditions!=null) for (int i=0;i<additionalArrivalConditions.length;i++) if (additionalArrivalConditions[i]==null) {
+			this.additionalArrivalConditions[i]=null;
+		} else {
+			this.additionalArrivalConditions[i]=new ExpressionMultiEval(variableNames,simData.runModel.modelUserFunctions);
+			this.additionalArrivalConditions[i].parse(additionalArrivalConditions[i]);
 		}
 	}
 }

@@ -82,7 +82,7 @@ public class ModelElementSourceMultiTableModelDialog extends BaseDialog {
 		recordPanel.setData(record,element);
 		if (setInitialTabIndex>=0) recordPanel.setActiveTabIndex(setInitialTabIndex);
 
-		setMinSizeRespectingScreensize(700,625);
+		setMinSizeRespectingScreensize(800,625);
 		pack();
 		setMaxSizeRespectingScreensize(1024,768);
 		setLocationRelativeTo(this.owner);

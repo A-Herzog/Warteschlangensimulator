@@ -230,7 +230,7 @@ public class RunElementSourceMulti extends RunElement implements StateChangeList
 
 				/* Zahlen und Strings zuweisen */
 				records[index].writeStringsToClient(newClient);
-				data.recordData[index].setData.writeNumbersToClient(simData,newClient,name);
+				data.recordData[index].setData.writeNumbersToClient(simData,newClient,newClient,name);
 
 				/* Statistikerfassung an/aus */
 				if (!records[index].isRecordInStatistics()) newClient.inStatistics=false;

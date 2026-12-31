@@ -1130,9 +1130,7 @@ public final class ModelElementSourceRecord implements Cloneable {
 			if (!Objects.equals(record.arrivalStartTimeBase,arrivalStartTimeBase)) return false;
 		}
 
-		if (hasOwnArrivals) {
-			if (!record.additionalArrivalCondition.equals(additionalArrivalCondition)) return false;
-		}
+		if (!record.additionalArrivalCondition.equals(additionalArrivalCondition)) return false;
 
 		if (!record.setRecord.equalsModelElementSetRecord(setRecord)) return false;
 
@@ -1330,8 +1328,10 @@ public final class ModelElementSourceRecord implements Cloneable {
 		}
 
 		if (batchSize!=null) {
-			node.appendChild(sub=doc.createElement(Language.trPrimary("Surface.Source.XML.Batch")));
-			sub.setAttribute(Language.trPrimary("Surface.Source.XML.Batch.Size"),batchSize);
+			if (!batchSize.equals("1")) {
+				node.appendChild(sub=doc.createElement(Language.trPrimary("Surface.Source.XML.Batch")));
+				sub.setAttribute(Language.trPrimary("Surface.Source.XML.Batch.Size"),batchSize);
+			}
 		} else {
 			node.appendChild(sub=doc.createElement(Language.trPrimary("Surface.Source.XML.Batch")));
 			final StringBuilder sb=new StringBuilder();
@@ -1349,11 +1349,9 @@ public final class ModelElementSourceRecord implements Cloneable {
 			}
 		}
 
-		if (hasOwnArrivals) {
-			if (!additionalArrivalCondition.isBlank()) {
-				node.appendChild(sub=doc.createElement(Language.trPrimary("Surface.Source.XML.Expression.AdditionalCondition")));
-				sub.setTextContent(additionalArrivalCondition);
-			}
+		if (!additionalArrivalCondition.isBlank()) {
+			node.appendChild(sub=doc.createElement(Language.trPrimary("Surface.Source.XML.Expression.AdditionalCondition")));
+			sub.setTextContent(additionalArrivalCondition);
 		}
 
 		setRecord.saveToXML(doc,node);

@@ -207,7 +207,7 @@ public class ModelElementSourceMultiTableModel extends JTableExtAbstractTableMod
 			sb.append(": ");
 			sb.append(record.getThresholdExpression());
 			sb.append(" ");
-			if (record.isThresholdDirectionUp()) Language.tr("Surface.MultiSourceTable.Info.NextThreshold.Up"); else Language.tr("Surface.MultiSourceTable.Info.NextThreshold.Down");
+			if (record.isThresholdDirectionUp()) sb.append(Language.tr("Surface.MultiSourceTable.Info.NextThreshold.Up")); else sb.append(Language.tr("Surface.MultiSourceTable.Info.NextThreshold.Down"));
 			sb.append(" ");
 			sb.append(NumberTools.formatNumber(record.getThresholdValue()));
 			break;
@@ -260,6 +260,13 @@ public class ModelElementSourceMultiTableModel extends JTableExtAbstractTableMod
 			sb.append(": ");
 			sb.append(NumberTools.formatNumber(record.getArrivalStart()));
 			sb.append(" ");
+		}
+
+		if (record.getAdditionalArrivalCondition()!=null && !record.getAdditionalArrivalCondition().isBlank()) {
+			sb.append(", ");
+			sb.append(Language.tr("Surface.MultiSourceTable.Info.AdditionalArrivalCondition"));
+			sb.append(": ");
+			sb.append(record.getAdditionalArrivalCondition());
 		}
 
 		return sb.toString();

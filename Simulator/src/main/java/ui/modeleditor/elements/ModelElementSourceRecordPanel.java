@@ -825,7 +825,7 @@ public final class ModelElementSourceRecordPanel extends JPanel {
 		/* Zusätzliche Bedingung */
 
 		tab=new JPanel(new BorderLayout(0,5));
-		if (hasOwnArrivals) tabs.add(Language.tr("Surface.Source.Dialog.AdditionalCondition"),tab);
+		tabs.add(Language.tr("Surface.Source.Dialog.AdditionalCondition"),tab);
 		tab.add(panel=new JPanel(),BorderLayout.NORTH);
 		panel.setLayout(new BoxLayout(panel,BoxLayout.PAGE_AXIS));
 		data=ModelElementBaseDialog.getInputPanel(Language.tr("Surface.Source.Dialog.AdditionalCondition.Label")+":","");
@@ -866,8 +866,8 @@ public final class ModelElementSourceRecordPanel extends JPanel {
 		if (hasOwnArrivals) {
 			tabs.setIconAt(index++,Images.MODELEDITOR_ELEMENT_SOURCE_PAGE_COUNT.getIcon());
 			tabs.setIconAt(index++,Images.MODELEDITOR_ELEMENT_SOURCE_PAGE_START.getIcon());
-			tabs.setIconAt(index++,Images.MODELEDITOR_ELEMENT_SOURCE_PAGE_ADDITIONAL_CONDITION.getIcon());
 		}
+		tabs.setIconAt(index++,Images.MODELEDITOR_ELEMENT_SOURCE_PAGE_ADDITIONAL_CONDITION.getIcon());
 		tabs.setIconAt(index++,Images.MODELEDITOR_ELEMENT_SOURCE_PAGE_SET_NUMBERS.getIcon());
 		tabs.setIconAt(index++,Images.MODELEDITOR_ELEMENT_SOURCE_PAGE_SET_TEXTS.getIcon());
 		tabs.setIconAt(index++,Images.MODELEDITORELEMENT_SOURCE_PAGE_STATISTICS.getIcon());
@@ -1610,21 +1610,19 @@ public final class ModelElementSourceRecordPanel extends JPanel {
 		}
 
 		/* Zusätzliche Bedingung */
-		if (hasOwnArrivals) {
-			if (additionalArrivalCondition.getText().isBlank()) {
-				additionalArrivalCondition.setBackground(NumberTools.getTextFieldDefaultBackground());
-			} else {
-				error=ExpressionMultiEval.check(additionalArrivalCondition.getText(),surface.getMainSurfaceVariableNames(model.getModelVariableNames(),false),model.userFunctions);
-				if (error>=0) {
-					additionalArrivalCondition.setBackground(Color.RED);
-					if (showErrorMessage) {
-						MsgBox.error(this,Language.tr("Surface.Source.Dialog.AdditionalCondition.Error.Title"),String.format(Language.tr("Surface.Source.Dialog.AdditionalCondition.Error.Info"),additionalArrivalCondition.getText(),error+1));
-						return false;
-					}
-					ok=false;
-				} else {
-					additionalArrivalCondition.setBackground(NumberTools.getTextFieldDefaultBackground());
+		if (additionalArrivalCondition.getText().isBlank()) {
+			additionalArrivalCondition.setBackground(NumberTools.getTextFieldDefaultBackground());
+		} else {
+			error=ExpressionMultiEval.check(additionalArrivalCondition.getText(),surface.getMainSurfaceVariableNames(model.getModelVariableNames(),false),model.userFunctions);
+			if (error>=0) {
+				additionalArrivalCondition.setBackground(Color.RED);
+				if (showErrorMessage) {
+					MsgBox.error(this,Language.tr("Surface.Source.Dialog.AdditionalCondition.Error.Title"),String.format(Language.tr("Surface.Source.Dialog.AdditionalCondition.Error.Info"),additionalArrivalCondition.getText(),error+1));
+					return false;
 				}
+				ok=false;
+			} else {
+				additionalArrivalCondition.setBackground(NumberTools.getTextFieldDefaultBackground());
 			}
 		}
 

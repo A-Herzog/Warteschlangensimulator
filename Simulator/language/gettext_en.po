@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:28+0100\n"
+"POT-Creation-Date: 2026-12-27 00:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33339,6 +33339,9 @@ msgstr "Ok & previous client type"
 
 msgid "Surface.MultiSourceTable.Edit"
 msgstr "Edit client source"
+
+msgid "Surface.MultiSourceTable.Info.AdditionalArrivalCondition"
+msgstr "Condition"
 
 msgid "Surface.MultiSourceTable.Info.ArrivalClientCount"
 msgstr "number of arriving clients"

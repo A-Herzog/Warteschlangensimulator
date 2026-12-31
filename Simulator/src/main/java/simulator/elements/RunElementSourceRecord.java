@@ -934,7 +934,7 @@ public class RunElementSourceRecord {
 	 * @param userFunctions	Modellspezifische nutzerdefinierte Funktionen
 	 * @return	Thread-lokales Objekt mit Zuweisungsobjekten
 	 * @see RunElementSourceRecord.SourceSetExpressions
-	 * @see RunElementSourceRecord.SourceSetExpressions#writeNumbersToClient(SimulationData, RunDataClient, String)
+	 * @see RunElementSourceRecord.SourceSetExpressions#writeNumbersToClient(SimulationData, RunDataClient, RunDataClient, String)
 	 */
 	public SourceSetExpressions getRuntimeExpressions(final String[] variableNames, final ExpressionCalcModelUserFunctions userFunctions) {
 		final SourceSetExpressions data=new SourceSetExpressions();
@@ -999,10 +999,11 @@ public class RunElementSourceRecord {
 		/**
 		 * Schreibt die Zuweisungen in ein neues Kundendatenobjekt
 		 * @param simData	Simulationsdatenobjekt
+		 * @param oldClient	Kundenobjekt aus dem ggf. Daten gelesen werden sollen (ClientData bezieht sich auf dieses Kundenobjekt)
 		 * @param client	Kundenobjekt in das die Daten geschrieben werden
 		 * @param stationName	Name der Station
 		 */
-		public void writeNumbersToClient(final SimulationData simData, final RunDataClient client, final String stationName) {
+		public void writeNumbersToClient(final SimulationData simData, final RunDataClient oldClient, final RunDataClient client, final String stationName) {
 			for (int i=0;i<variableIndex.length;i++) {
 
 				/* Zuweisungen durchführen */
@@ -1011,9 +1012,9 @@ public class RunElementSourceRecord {
 
 				switch (mode[i]) {
 				case MODE_EXPRESSION:
-					simData.runData.setClientVariableValues(client);
+					simData.runData.setClientVariableValues(oldClient);
 					try {
-						d=expressions[i].calc(simData.runData.variableValues,simData,client);
+						d=expressions[i].calc(simData.runData.variableValues,simData,oldClient);
 					} catch (MathCalcError e) {
 						simData.calculationErrorStation(expressions[i],stationName);
 						ok=false;

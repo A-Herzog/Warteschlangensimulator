@@ -27,6 +27,7 @@ import simulator.events.StationLeaveEvent;
 import simulator.runmodel.RunDataClient;
 import simulator.runmodel.RunModel;
 import simulator.runmodel.SimulationData;
+import simulator.simparser.ExpressionMultiEval;
 import ui.modeleditor.coreelements.ModelElement;
 import ui.modeleditor.elements.ModelElementSourceRecord;
 import ui.modeleditor.elements.ModelElementSplit;
@@ -105,11 +106,13 @@ public class RunElementSplit extends RunElementPassThrough {
 		if (data==null) {
 			final RunElementSourceRecord.SourceSetExpressions[] setData=new RunElementSourceRecord.SourceSetExpressions[records.length];
 			final String[] batchSizes=new String[records.length];
+			final String[] additionalArrivalConditions=new String[records.length];
 			for (int i=0;i<records.length;i++) {
 				setData[i]=records[i].getRuntimeExpressions(simData.runModel.variableNames,simData.runModel.modelUserFunctions);
 				batchSizes[i]=records[i].batchSize;
+				additionalArrivalConditions[i]=records[i].arrivalCondition;
 			}
-			data=new RunElementSplitData(this,simData.runModel.variableNames,setData,batchSizes,simData);
+			data=new RunElementSplitData(this,simData.runModel.variableNames,setData,batchSizes,additionalArrivalConditions,simData);
 			simData.runData.setStationData(this,data);
 		}
 		return data;
@@ -143,6 +146,8 @@ public class RunElementSplit extends RunElementPassThrough {
 	/**
 	 * Führt die eigentliche Verarbeitung durch.
 	 * @param simData	Simulationsdatenobjekt
+	 * @param data	Laufzeitdatenobjekt zu diesem Element
+	 * @param oldClient	An der Station eingetroffener Kunde
 	 * @param index	Index in {@link #records} gemäß dem der neue Kunde generiert werden soll
 	 * @param isWarmUpClient	Handelt es sich bei dem eingetroffenen Kunden um einen Warm-up-Kunden
 	 * @param isLastClient	Ist der eingetroffene Kunde als letzter Kunde markiert
@@ -150,9 +155,7 @@ public class RunElementSplit extends RunElementPassThrough {
 	 * @param userDataInUse	Ggf. einzustellende Nutzungsflags zu den numerischen Kundendaten (kann <code>null</code> sein)
 	 * @param userDataStrings	Ggf. einzustellende Text-Kundendaten (kann <code>null</code> sein)
 	 */
-	private void processArrivalEvent(final SimulationData simData, final int index, final boolean isWarmUpClient, final boolean isLastClient, final double[] userData, final boolean[] userDataInUse, final Map<String,String> userDataStrings) {
-		final RunElementSplitData data=getData(simData);
-
+	private void processArrivalEvent(final SimulationData simData, RunElementSplitData data, final RunDataClient oldClient, final int index, final boolean isWarmUpClient, final boolean isLastClient, final double[] userData, final boolean[] userDataInUse, final Map<String,String> userDataStrings) {
 		boolean batchArrivals=true;
 		final int batchSize;
 		if (data.batchSizes[index]!=null) {
@@ -186,7 +189,7 @@ public class RunElementSplit extends RunElementPassThrough {
 
 			/* Zahlen und Strings zuweisen */
 			records[index].writeStringsToClient(newClient);
-			data.setData[index].writeNumbersToClient(simData,newClient,name);
+			data.setData[index].writeNumbersToClient(simData,oldClient,newClient,name);
 
 			/* Statistikerfassung an/aus */
 			if (!records[index].isRecordInStatistics()) newClient.inStatistics=false;
@@ -215,11 +218,12 @@ public class RunElementSplit extends RunElementPassThrough {
 
 	@Override
 	public void processArrival(final SimulationData simData, final RunDataClient client) {
+		final RunElementSplitData data=getData(simData);
+
 		double[] userData=null;
 		boolean[] userDataInUse=null;
 		Map<String,String> userDataStrings=null;
 		if (copyClientData) {
-			final RunElementSplitData data=getData(simData);
 			userData=data.tempUserData=client.copyUserData(data.tempUserData);
 			userDataInUse=data.tempUserDataInUse=client.copyUserDataInUse(data.tempUserDataInUse);
 			userDataStrings=client.getUserDataStringsCopy();
@@ -229,9 +233,18 @@ public class RunElementSplit extends RunElementPassThrough {
 
 		if (parentId>=0) simData.runData.logClientLeavesStation(simData,simData.runModel.elementsFast[parentId],null,client);
 
-		client.isLastClient=false; /* Simulation erst beenden, wenn der Kunden (hier in Form seiner Nachfolger) das System verlassen hat. */
-		disposeOldClient(simData,client);
+		for (int index=0;index<records.length;index++) {
+			final ExpressionMultiEval additionalArrivalCondition=data.additionalArrivalConditions[index];
+			if (additionalArrivalCondition!=null) {
+				simData.runData.setClientVariableValues(client);
+				if (!data.additionalArrivalConditions[index].eval(simData.runData.variableValues,simData,client)) {
+					continue;
+				}
+			}
+			processArrivalEvent(simData,data,client,index,isWarmUp,isLastClient,userData,userDataInUse,userDataStrings);
+		}
 
-		for (int index=0;index<records.length;index++) processArrivalEvent(simData,index,isWarmUp,isLastClient,userData,userDataInUse,userDataStrings);
+		client.isLastClient=false; /* Simulation erst beenden, wenn der Kunde (hier in Form seiner Nachfolger) das System verlassen hat. */
+		disposeOldClient(simData,client);
 	}
 }
